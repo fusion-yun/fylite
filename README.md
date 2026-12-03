@@ -1,15 +1,17 @@
-# FyLite — 科学计算工作流与应用
+# FyLite — Scientific Workflows & Applications
+
+**English** | [简体中文](README.zh-CN.md)
 
 ![FyLite](docs/assets/brand/banner.svg)
 
-FyLite 面向托卡马克放电设计、剖面演化建模、磁平衡重构与综合诊断反演分析，提供**内置物理核的单文件静态 `fy` 命令行**、**轻量 Python >= 3.14 SDK** 与**离线浏览器统一工作台**。当前版本处于 **Alpha 预发布阶段（`v0.0.1-alpha.1`）**；默认合成装置与演示算例用于工程集成与科研试算，不构成实验装置运行安全验收。
+FyLite is a lightweight tokamak physics toolkit for discharge design, 1.5D transport evolution, 2D equilibrium reconstruction, and Bayesian diagnostic assimilation (UQ). It delivers a **single static `fy` CLI binary with embedded physics kernel**, a **pure-stdlib Python >= 3.14 SDK**, and an **offline unified browser workbench**. This release is an **Alpha pre-release (`v0.0.1-alpha.1`)**; built-in synthetic devices and demonstration cases target software integration and exploratory modeling and do not establish experimental machine qualification.
 
-## 快速安装（推荐：Release 单文件静态发行包）
+## Quick Install (Recommended: Static Release Bundle)
 
-FyLite 核心求解器（`fylite_kernel`）以非商用闭源二进制形式按 [LICENSE-BINARY](LICENSE-BINARY) 随 GitHub Release 分发；Python SDK、离线工作台与文档以 Apache-2.0（[LICENSE](LICENSE)）开源：
+FyLite's core solver (`fylite_kernel`) is distributed in noncommercial binary form under [LICENSE-BINARY](LICENSE-BINARY) via GitHub Releases, while the Python SDK, offline workbench, and documentation are open source under Apache-2.0 ([LICENSE](LICENSE)):
 
-1. 从本仓库 **Releases** 页面下载 `fylite-v0.0.1-alpha.1-linux-x86_64.tar.gz` 与 `SHA256SUMS`。
-2. 校验完整性并解压运行：
+1. Download `fylite-v0.0.1-alpha.1-linux-x86_64.tar.gz` and `SHA256SUMS` from the **Releases** page.
+2. Verify checksums, unpack, and run:
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
@@ -21,31 +23,31 @@ cd fylite-v0.0.1-alpha.1-linux-x86_64
 ./bin/fy --nobanner run 0d-design --device generic-d --ip_a 600000 --t_end_s 0.2 -o /tmp/fy-0d
 ```
 
-- **开箱单文件，零外部 `.so` 依赖**：`bin/fy` 已静态编入 `fylite_kernel`（ABI 163，全部 70 项代码条目）、`sp-data`（IMAS DD 4.1.1）、HDF5 / NetCDF / zlib 与 `fy diag`（在 x86_64 Linux 上 `ldd` 仅依赖核心系统库）。
-- **外部实验装置语料**：内置 `generic-d`、`generic-st` 与 `generic-iter` 三台合成参考装置；公开文献装置描述位于 [`facts/`](facts/README.md)，外部自有装置可通过 `--facts <dir>` 或 `$FY_FACTS_PATH` 挂载。
+- **Self-contained binary, zero extra `.so` dependencies**: `bin/fy` statically links `fylite_kernel` (ABI 163, all 70 code entries), `sp-data` (IMAS DD 4.1.1), HDF5 / NetCDF / zlib, and `fy diag` (`ldd` on x86_64 Linux depends only on core system libraries).
+- **External device corpora**: Ships with built-in synthetic reference devices `generic-d`, `generic-st`, and `generic-iter`; published literature device facts are indexed in [`facts/`](facts/README.md), and external device corpora can be mounted via `--facts <dir>` or `$FY_FACTS_PATH`.
 
-## 核心入口
+## Core Entry Points
 
-- **原生 `fy` 命令行**：单可执行文件集成物理建模、数据转换（JSON / JSON-LD / YAML / EQDSK / HDF5 / NetCDF / IMAS-HDF5 / Zarr / HTTPS / 只读 `mdsip`）、前置校验（COCOS 17、单位与探针角度）及 `fy diag` 综合同化与 UQ（详参 [命令行用法](docs/guide/cli.md)）。
-- **轻量 Python >= 3.14 SDK（[`python/`](python/pyproject.toml)）**：纯标准库封装，支持 `design_0d`、`evolve_15d`、`reconstruct`、`run_config`、`assimilate`、`uq` 与持久化 `FyClient` 会话，按需导出 NumPy / xarray（用法见 [Python 用法](docs/guide/python.md)）。
-- **离线统一工作台（[`delivery/`](delivery/portal/index.html)）**：由纯标准库脚本 [`tools/eq_delivery.py`](tools/eq_delivery.py) 启动本地回环 HTTP 门户 `/fylite/`（覆盖 **0D/1.5D 脉冲工作台** `/fylite/pulse/`、**磁平衡工作台** `/fylite/eq/` 与 **DIDA UQ 视图** `/fylite/dida/`），静态绘图库完全本地化（详见 [离线统一工作台](docs/guide/browser.md)）。
+- **Native `fy` CLI**: Single binary integrating physics simulation, format conversion (JSON / JSON-LD / YAML / EQDSK / HDF5 / NetCDF / IMAS-HDF5 / Zarr / HTTPS / read-only `mdsip`), pre-flight checks (COCOS 17, units, probe angles), and `fy diag` assimilation & UQ (see [CLI Guide](docs/guide/cli.md)).
+- **Lightweight Python >= 3.14 SDK ([`python/`](python/pyproject.toml))**: Pure standard-library client supporting `design_0d`, `evolve_15d`, `reconstruct`, `run_config`, `assimilate`, `uq`, and persistent `FyClient` sessions, with optional NumPy / xarray export (see [Python Guide](docs/guide/python.md)).
+- **Offline Unified Workbench ([`delivery/`](delivery/portal/index.html))**: Launched locally via pure-stdlib [`tools/eq_delivery.py`](tools/eq_delivery.py) serving `/fylite/` on loopback HTTP (covering the **0D/1.5D Pulse Workbench** `/fylite/pulse/`, **Equilibrium Workbench** `/fylite/eq/`, and **DIDA UQ Viewer** `/fylite/dida/`) with locally vendored plotting assets (see [Offline Unified Workbench](docs/guide/browser.md)).
 
-## 文档导航
+## Documentation
 
-- [文档总览](docs/INDEX.md) · [安装与运行](docs/guide/install.md) · [快速上手](docs/guide/quickstart.md) · [场景语料说明](scenario/README.md)
-- [命令行参考](docs/reference/cli.md) · [Python SDK 参考](docs/reference/api.md) · [数据层参考](docs/reference/data-layer.md) · [内核代码目录](docs/reference/kernels.md)
+- [Docs Overview](docs/INDEX.md) · [Installation & Running](docs/guide/install.md) · [Quickstart](docs/guide/quickstart.md) · [Scenario Corpus](scenario/README.md)
+- [CLI Reference](docs/reference/cli.md) · [Python SDK Reference](docs/reference/api.md) · [Data Layer Reference](docs/reference/data-layer.md) · [Kernel Directory](docs/reference/kernels.md)
 
-## 仓库目录结构
+## Repository Layout
 
-| 路径 | 职责 |
+| Path | Responsibility |
 | :--- | :--- |
-| `docs/` | 用户手册、参考手册与品牌图标资源 |
-| `python/` | 轻量纯标准库 Python >= 3.14 SDK（`fylite` 包） |
-| `delivery/` | 离线统一门户、前端页面、`EQ-B0-SOLOVEV` 算例与本地 vendored 资源 |
-| `scenario/`、`facts/` | 内置合成/公开文献装置事实目录与通用场景算例模板 |
-| `tools/` | 离线工作台宿主（`eq_delivery.py`）与标定证书校验器（`validate_calibration_cert.py`） |
+| `docs/` | User manual, reference manuals, and brand graphics |
+| `python/` | Pure-stdlib Python >= 3.14 SDK (`fylite` package) |
+| `delivery/` | Offline portal, workbench UIs, `EQ-B0-SOLOVEV` case, and vendored assets |
+| `scenario/`, `facts/` | Built-in synthetic & literature device facts and generic scenario templates |
+| `tools/` | Offline workbench HTTP server (`eq_delivery.py`) and calibration validator (`validate_calibration_cert.py`) |
 
-## 许可证与安全反馈
+## Licensing & Security
 
-开源部分遵循 [LICENSE](LICENSE)（Apache-2.0），预编译二进制内核遵循 [LICENSE-BINARY](LICENSE-BINARY)（PolyForm Noncommercial 1.0.0），第三方组件署名见 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)。  
-安全漏洞或异常报告请按 [SECURITY.md](SECURITY.md) 私信联系，并附 `fy --version`、`fy doctor --json` 与 `sha256sum`，切勿包含未经脱敏的受限实验数据。
+Open-source components are licensed under [LICENSE](LICENSE) (Apache-2.0); the precompiled embedded kernel is governed by [LICENSE-BINARY](LICENSE-BINARY) (PolyForm Noncommercial 1.0.0); third-party notices live in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).  
+For vulnerability or bug reports, follow [SECURITY.md](SECURITY.md) privately and attach `fy --version`, `fy doctor --json`, and `sha256sum` outputs without including restricted experimental data.
