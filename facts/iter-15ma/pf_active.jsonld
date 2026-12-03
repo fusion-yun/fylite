@@ -1,0 +1,268 @@
+{
+ "coil": [
+  {
+   "name": "CS3U",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 1.696,
+       "z": 5.435,
+       "width": 0.734,
+       "height": 2.12
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "CS2U",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 1.696,
+       "z": 3.265,
+       "width": 0.734,
+       "height": 2.12
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "CS1U",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 1.696,
+       "z": 1.095,
+       "width": 0.734,
+       "height": 2.12
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "CS1L",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 1.696,
+       "z": -1.075,
+       "width": 0.734,
+       "height": 2.12
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "CS2L",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 1.696,
+       "z": -3.245,
+       "width": 0.734,
+       "height": 2.12
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "CS3L",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 1.696,
+       "z": -5.415,
+       "width": 0.734,
+       "height": 2.12
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "PF1",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 3.9431,
+       "z": 7.5741,
+       "width": 0.959,
+       "height": 0.9841
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "PF2",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 8.2851,
+       "z": 6.5398,
+       "width": 0.5801,
+       "height": 0.7146
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "PF3",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 11.9919,
+       "z": 3.2752,
+       "width": 0.6963,
+       "height": 0.9538
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "PF4",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 11.963,
+       "z": -2.2336,
+       "width": 0.6382,
+       "height": 0.9538
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "PF5",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 8.3908,
+       "z": -6.7269,
+       "width": 0.8125,
+       "height": 0.9538
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  },
+  {
+   "name": "PF6",
+   "element": [
+    {
+     "geometry": {
+      "geometry_type": 2,
+      "rectangle": {
+       "r": 4.334,
+       "z": -7.4665,
+       "width": 1.559,
+       "height": 1.1075
+      }
+     },
+     "turns_with_sign": 1.0
+    }
+   ],
+   "current_limit_max": {
+    "value": 25000000.0,
+    "unit": "A",
+    "note": "regularization scale, not a rating ([TBD])"
+   }
+  }
+ ]
+}

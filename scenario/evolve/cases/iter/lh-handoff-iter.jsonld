@@ -1,0 +1,688 @@
+{
+ "@context": [
+  "../../../context.jsonld",
+  {
+   "@base": "../../../../../"
+  }
+ ],
+ "id": "cases/lh-handoff-iter",
+ "type": "fyo:ScenarioSpecification",
+ "title": {
+  "zh": "L-H 交接：Martin08 阈值与滞回（原生 code/evolve）",
+  "en": "The L-H handoff: Martin08 threshold with hysteresis (native code/evolve)"
+ },
+ "note": {
+  "zh": "★I-7（PCS-W5）：`code/evolve` 的 opt-in `lh_model = martin08` 每步读 P_sep = P_aux + P_α + P_ohm − P_rad，对 `zerod::p_lh_threshold`；L→H 于 P_sep > lh_on_factor·P_LH（1.0），H→L 于 P_sep < lh_off_factor·P_LH（0.8，滞回）；H 相开 EPED 台基，相位经 `lh_phase_out`/`lh_phase_in` 交续跑，逐步迹 `lh_phase`/`p_sep`/`p_lh` 进记录。本档在 ITER 预设上开一条梯形加热（0→2→6→8 s），让阈值被上穿再下穿。",
+  "en": "I-7 (PCS-W5): code/evolve opt-in lh_model = martin08 reads P_sep = P_aux + P_alpha + P_ohm - P_rad each step against zerod::p_lh_threshold; L->H at P_sep > lh_on_factor P_LH (1.0), H->L below lh_off_factor P_LH (0.8, hysteresis); the H phase switches the EPED pedestal on; the phase hands over as lh_phase_out / lh_phase_in and the per-step lh_phase / p_sep / p_lh traces go into the record. On the ITER preset a trapezoid heating waveform (0->2->6->8 s) crosses the threshold up and back down."
+ },
+ "prescribed_task_kind": "fyo:PhysicsModelingTask",
+ "prescribes_code": {
+  "id": "code/evolve",
+  "type": "spo:Code",
+  "name": "fylite",
+  "comment": "capability `evolve` of the fylite tool register (python/fylite/scenario/__init__.py TOOLS['evolve']); the parameter IRIs `code/evolve#<name>` are this capability's control vocabulary"
+ },
+ "about_discharge": {
+  "type": "fyo:Discharge",
+  "performed_on": {
+   "type": "fyo:Tokamak",
+   "title": {
+    "en": "ITER"
+   }
+  }
+ },
+ "inputs": [
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "core_profiles",
+    "port_direction": "output"
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "format_iri": "fyo:ImasHdf5Format",
+    "storage_uri": "imas/"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "equilibrium",
+    "port_direction": "output"
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "format_iri": "fyo:ImasHdf5Format",
+    "storage_uri": "imas/"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "summary",
+    "port_direction": "output"
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "format_iri": "fyo:ImasHdf5Format",
+    "storage_uri": "imas/"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "core_transport",
+    "port_direction": "output"
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "format_iri": "fyo:ImasHdf5Format",
+    "storage_uri": "imas/"
+   }
+  }
+ ],
+ "parameters": [
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#geometry",
+   "literal_value": "miller"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ch-heat",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ch-density",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ch-current",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dt",
+   "literal_value": 0.02
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#nsteps",
+   "literal_value": 400
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dttarget",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#nlev",
+   "literal_value": 31
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#te0",
+   "literal_value": 8
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ti0",
+   "literal_value": 8
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#peakt",
+   "literal_value": 1.5
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#peakn",
+   "literal_value": 0.4
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#edgete",
+   "literal_value": 3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#edgeti",
+   "literal_value": 3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#edgene",
+   "literal_value": 7.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#vloop",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#pe",
+   "literal_value": 70.0,
+   "comment": "MW：本档把加热抬到 P_LH 之上，让阈值被上穿/下穿（合成预算，不是 ITER 运行方案）。"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#pi",
+   "literal_value": 70.0,
+   "comment": "MW：本档把加热抬到 P_LH 之上，让阈值被上穿/下穿（合成预算，不是 ITER 运行方案）。"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dep",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#depw",
+   "literal_value": 0.35
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fuel",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#alpha",
+   "literal_value": false,
+   "comment": "关：本档的 L-H 预算要可控地上下穿（P_α 会一直把 P_sep 顶在阈值上方，见批内记录）。"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#brem",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ohmic",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#bootstrap",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#icd",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#zeff",
+   "literal_value": 2.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#species",
+   "literal_value": "Ne"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#cimp",
+   "literal_value": 1.1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dtfrac",
+   "literal_value": 0.375
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#closure",
+   "literal_value": "0"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#chiratio",
+   "literal_value": 1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dchi",
+   "literal_value": 0.3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#pinch",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dpc",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#useref",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#pedestal",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#sawtooth",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#sawmix",
+   "literal_value": 1.2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ip",
+   "literal_value": 15000
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#couple",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#relax",
+   "literal_value": 0.5
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#chi0",
+   "literal_value": 0.4
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ne0",
+   "literal_value": 10
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#amin",
+   "literal_value": 2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#rmaj",
+   "literal_value": 3.1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#kappa",
+   "literal_value": 1.86
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#delta",
+   "literal_value": 0.48
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#q95",
+   "literal_value": 3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#bunit",
+   "literal_value": 5.3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ch-momentum",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#torque",
+   "literal_value": 1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#prandtl",
+   "literal_value": 1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#edgepsin",
+   "literal_value": 0.95
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#freeiter",
+   "literal_value": 600
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#wave",
+   "literal_value": 1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#waveramp",
+   "literal_value": 0.2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#waveflat",
+   "literal_value": 1.5
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#waveend",
+   "literal_value": 2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#wavestart",
+   "literal_value": 0.1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#waveend2",
+   "literal_value": 0.1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#wavepower",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#wavevloop",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#wavefuel",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#resume",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beam",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beampower",
+   "literal_value": 4
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamenergy",
+   "literal_value": 60
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamrtan",
+   "literal_value": 1.26
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamz",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamwidth",
+   "literal_value": 0.1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamdir",
+   "literal_value": "1"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamstop",
+   "literal_value": "janev"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamf1",
+   "literal_value": 1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamf2",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamf3",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamshells",
+   "literal_value": 24
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#beamorbit",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lh",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhpower1",
+   "literal_value": 2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhnpar1lo",
+   "literal_value": 1.91
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhnpar1hi",
+   "literal_value": 2.43
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhpower2",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhnpar2lo",
+   "literal_value": 1.8
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhnpar2hi",
+   "literal_value": 2.23
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhuplo",
+   "literal_value": 1.8
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhuphi",
+   "literal_value": 2.2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhetacd",
+   "literal_value": 1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhxi",
+   "literal_value": 3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhwidth",
+   "literal_value": 0.05
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lhshells",
+   "literal_value": 24
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#quasi",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#turbevery",
+   "literal_value": 10
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#turbnrad",
+   "literal_value": 6
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#turbnky",
+   "literal_value": 6
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#turbrelax",
+   "literal_value": 0.5
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#couplefixed",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#degp",
+   "literal_value": 3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#degf",
+   "literal_value": 3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fmrhomin",
+   "literal_value": 0.2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fmiter",
+   "literal_value": 30
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fmtol",
+   "literal_value": 0.02
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fmdx",
+   "literal_value": 0.05
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fmdxmax",
+   "literal_value": 1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fmouter",
+   "literal_value": 1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fmotol",
+   "literal_value": 0.05
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fmorlx",
+   "literal_value": 0.5
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dchiz",
+   "literal_value": 0.3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#pinchz",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#zfuel",
+   "literal_value": 0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ipctl",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ipkp",
+   "literal_value": 2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ipki",
+   "literal_value": 3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#waveip",
+   "literal_value": false
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#lh_model",
+   "literal_value": "martin08",
+   "comment": "PCS-W5：按 Martin08 阈值 + 滞回逐步切台基（与 `pedestal` 互斥）。"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#wave_ramp",
+   "literal_value": 2.0,
+   "comment": "0→2 s 爬升。"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#wave_flat",
+   "literal_value": 6.0,
+   "comment": "2→6 s 平顶。"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#wave_end",
+   "literal_value": 8.0,
+   "comment": "6→8 s 下降。"
+  }
+ ],
+ "caveat": "★合成预算：n_e 作线平均代理、P_LH 用 Martin08 标度——阈值可达不代表真实装置可达；相位可续跑。"
+}

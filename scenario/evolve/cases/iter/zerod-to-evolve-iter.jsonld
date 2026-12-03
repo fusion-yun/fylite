@@ -1,0 +1,373 @@
+{
+ "@context": [
+  "../../../context.jsonld"
+ ],
+ "id": "cases/zerod-to-evolve-iter",
+ "type": "fyo:ScenarioSpecification",
+ "title": {
+  "zh": "起堆交接：0-D 层给 t < 1 s，1 s 起 1.5-D 接手（原生 stepped 链）",
+  "en": "The startup handoff: the 0-D layer serves t < 1 s, the 1.5-D takes over at 1 s (a native stepped chain)"
+ },
+ "note": {
+  "zh": "★I-7（PCS-W5 起堆段）：会话在 t < 1 s 没有平衡、没有 1.5-D 态，由 0-D 层给输出；1 s 起切成 1.5-D，初态 I_p = 0.25 MA、l_i(3) = 1.3。本链两步：`startup` —— `code/zerod` 在起堆窗口 [0, 1] s 上出数（相位表是脉冲自己的 t_ru 1 s / t_ft 8 s / t_end 10 s，波形在窗口里爬到交接值；六片里第 5 片就是 t = 1 s）；`evolve` —— `code/evolve` 以 `state_slice = 5` 从这一片接手（剖面按该片给定，ψ 由 q95 的解析 Miller 层给出）、`t_start` = 1 s、I_p 0.25 MA。★交接态是**一个自洽态**，不是两组数字：解析 Miller 层的 ψ 只由 q95 定，所以该态的安培定律边缘电流 `ip_edge` 随 B₀/q95 走、l_i(3) 随它的平方走；取 q95 = 13.424230、B₀ = 0.742959 T，态**自己带的电流就是 0.25 MA**（ip_edge 0.250000 MA），而 l_i(3) = 1.300000。B₀ 因此是**起堆环向场**：器件的平顶场（5.3 T）在这几何里放不下 0.25 MA 的等离子体（那组 ψ 在 q95 = 3 时对应约 8 MA）。0-D 层自己的 `li` 参数也取 1.3，两层在交接点上说的是同一个数。★`state_slice` 是本次为交接加的 opt-in：不设时旧规则不变（多片态文档按名拒绝）。★装置形状（R 6.2 / a 2.0 / κ 1.9 / δ 0.4）是文档化合成档，波形与 t < 1 s 的密度温度是规定档。",
+  "en": "I-7 (the PCS-W5 startup segment): below 1 s a session has no equilibrium and no 1.5-D state, so the 0-D layer answers; at 1 s the 1.5-D takes over from I_p = 0.25 MA, l_i(3) = 1.3. Two steps: `startup` — code/zerod over the startup window [0, 1] s (the pulse's own phase table t_ru 1 s / t_ft 8 s / t_end 10 s; the waveforms ramp to the handoff values inside the window, and of the six samples the fifth IS t = 1 s); `evolve` — code/evolve takes over from that sample with `state_slice = 5` (profiles as that sample gives them, psi from the analytic Miller tier at q95), t_start = 1 s and I_p = 0.25 MA. The handoff state is ONE self-consistent state, not two numbers: the analytic tier's psi comes from q95 alone, so the state's Ampere-law edge current `ip_edge` scales as B0/q95 and l_i(3) as its square; at q95 = 13.424230 and B0 = 0.742959 T the state CARRIES the stated 0.25 MA (ip_edge 0.250000 MA) and its l_i(3) is 1.300000. B0 is thus the startup toroidal field: the device's flattop field could not hold a 0.25 MA plasma in this geometry (that psi implies about 8 MA at q95 = 3). The 0-D layer's own `li` parameter is 1.3 too — the two layers say the same number at the handoff. `state_slice` is the opt-in added for this handoff; unset keeps the old rule (a multi-slice state document is refused by name). The device shape (R 6.2 / a 2.0 / kappa 1.9 / delta 0.4) is a documented synthetic value, and so are the waveforms and the sub-second density and temperature."
+ },
+ "prescribed_task_kind": "fyo:DischargeOperationDesignTask",
+ "about_discharge": {
+  "type": "fyo:Discharge",
+  "performed_on": {
+   "type": "fyo:Tokamak",
+   "title": {
+    "en": "ITER"
+   }
+  }
+ },
+ "fylite:steps": [
+  {
+   "id": "startup",
+   "type": "fyo:ScenarioSpecification",
+   "prescribes_code": {
+    "id": "code/zerod",
+    "type": "spo:Code"
+   },
+   "parameters": [
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#r0",
+     "literal_value": 6.2
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#a",
+     "literal_value": 2.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#kappa",
+     "literal_value": 1.9
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#delta",
+     "literal_value": 0.4
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#bt",
+     "literal_value": 0.742959
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#zeff",
+     "literal_value": 1.8
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#tite",
+     "literal_value": 0.9
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#pn",
+     "literal_value": 1.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#pt",
+     "literal_value": 1.5
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#edge_frac",
+     "literal_value": 0.05
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#dtf",
+     "literal_value": 0.5
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#n_rho",
+     "literal_value": 41
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#li",
+     "literal_value": 1.3
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#t_ru",
+     "literal_value": 1.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#t_ft",
+     "literal_value": 8.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#t_end",
+     "literal_value": 10.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#ip",
+     "literal_value": 250.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#ne",
+     "literal_value": 3.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#te",
+     "literal_value": 1.5
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#paux",
+     "literal_value": 20.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#t_on",
+     "literal_value": 0.2
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/zerod#t_off",
+     "literal_value": 8.0
+    }
+   ],
+   "inputs": [
+    {
+     "type": "spo:PortBinding",
+     "binds_port": "summary",
+     "bound_to": {
+      "@type": "fyo:summary",
+      "time": [
+       0.0,
+       0.2,
+       0.4,
+       0.6,
+       0.8,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evolve",
+   "type": "fyo:ScenarioSpecification",
+   "prescribes_code": {
+    "id": "code/evolve",
+    "type": "spo:Code"
+   },
+   "parameters": [
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#geometry",
+     "literal_value": "miller"
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#r0",
+     "literal_value": 6.2
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#amin",
+     "literal_value": 2.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#kappa",
+     "literal_value": 1.9
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#delta",
+     "literal_value": 0.4
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#bunit",
+     "literal_value": 0.742959
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#ip",
+     "literal_value": 250.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#q95",
+     "literal_value": 13.42423
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#nlev",
+     "literal_value": 41
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#current",
+     "literal_value": true
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#globals",
+     "literal_value": true
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#ohmic",
+     "literal_value": true
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#alpha",
+     "literal_value": true
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#state",
+     "literal_value": true
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#state_slice",
+     "literal_value": 5.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#t_start",
+     "literal_value": 1.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#te0",
+     "literal_value": 1.5
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#ti0",
+     "literal_value": 1.35
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#ne0",
+     "literal_value": 3.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#peakt",
+     "literal_value": 1.5
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#peakn",
+     "literal_value": 1.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#edgete",
+     "literal_value": 0.075
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#edgeti",
+     "literal_value": 0.0675
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#edgene",
+     "literal_value": 0.15
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#chi0",
+     "literal_value": 0.4
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#chiratio",
+     "literal_value": 1.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#zeff",
+     "literal_value": 1.8
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#dtfrac",
+     "literal_value": 0.5
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#dt",
+     "literal_value": 0.02
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#nsteps",
+     "literal_value": 50
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#wave",
+     "literal_value": true
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#wavepower",
+     "literal_value": true
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#pe",
+     "literal_value": 10.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#pi",
+     "literal_value": 10.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#wavestart",
+     "literal_value": 0.2
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#waveramp",
+     "literal_value": 0.4
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#waveflat",
+     "literal_value": 8.0
+    },
+    {
+     "type": "spo:ParameterSetting",
+     "sets_parameter": "code/evolve#waveend",
+     "literal_value": 10.0
+    }
+   ],
+   "inputs": [
+    {
+     "type": "spo:PortBinding",
+     "binds_port": "core_profiles",
+     "bound_to": {
+      "id": "#startup/core_profiles"
+     }
+    }
+   ]
+  }
+ ]
+}

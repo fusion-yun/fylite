@@ -1,0 +1,245 @@
+{
+  "@context": {
+    "fyo": "https://fusion-yun.github.io/fyo/latest/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@id": "urn:sparc:12t:device",
+  "@type": "fyo:DeviceDescription",
+  "_dd_version": "4",
+  "_machine": "SPARC-12T",
+  "provenance": {
+    "schema_owner": "spdata",
+    "source": "Creely A.J. et al. 2020 J. Plasma Phys. 86 865860502 (Overview of the SPARC tokamak); Sweeney R. et al. 2020 J. Plasma Phys. 86 865860507 (MHD equilibrium and instabilities in the SPARC tokamak)",
+    "license": "CC-BY-4.0 public literature parameters",
+    "note": "Canonical fyo/IMAS DD v4 hardware description (R0=1.85 m, a=0.57 m, B0=-12.2 T, Ip=8.7 MA, tungsten/boronized PFC first wall, HTS CS1-3 U/L + PF1-4 U/L + Div1-2 U/L coils, Inconel-625 double-shell vacuum vessel)."
+  },
+  "tf": {
+    "@type": "fyo:tf",
+    "ids_properties": {
+      "homogeneous_time": 1
+    },
+    "r0": 1.85,
+    "time": [0.0],
+    "b_field_phi_vacuum_r": {
+      "data": [-22.57],
+      "time": [0.0],
+      "unit": "T.m"
+    }
+  },
+  "pf_active": {
+    "@type": "fyo:pf_active",
+    "coil": [
+      {
+        "name": "CS1U",
+        "resistance": 0.000085,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 0.64, "z": 0.30, "width": 0.22, "height": 0.56 } },
+            "turns_with_sign": 160.0
+          }
+        ]
+      },
+      {
+        "name": "CS1L",
+        "resistance": 0.000085,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 0.64, "z": -0.30, "width": 0.22, "height": 0.56 } },
+            "turns_with_sign": 160.0
+          }
+        ]
+      },
+      {
+        "name": "CS2U",
+        "resistance": 0.000085,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 0.64, "z": 0.90, "width": 0.22, "height": 0.56 } },
+            "turns_with_sign": 160.0
+          }
+        ]
+      },
+      {
+        "name": "CS2L",
+        "resistance": 0.000085,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 0.64, "z": -0.90, "width": 0.22, "height": 0.56 } },
+            "turns_with_sign": 160.0
+          }
+        ]
+      },
+      {
+        "name": "CS3U",
+        "resistance": 0.000080,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 0.64, "z": 1.50, "width": 0.22, "height": 0.52 } },
+            "turns_with_sign": 144.0
+          }
+        ]
+      },
+      {
+        "name": "CS3L",
+        "resistance": 0.000080,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 0.64, "z": -1.50, "width": 0.22, "height": 0.52 } },
+            "turns_with_sign": 144.0
+          }
+        ]
+      },
+      {
+        "name": "PF1U",
+        "resistance": 0.000110,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 1.18, "z": 1.72, "width": 0.24, "height": 0.26 } },
+            "turns_with_sign": 108.0
+          }
+        ]
+      },
+      {
+        "name": "PF1L",
+        "resistance": 0.000110,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 1.18, "z": -1.72, "width": 0.24, "height": 0.26 } },
+            "turns_with_sign": 108.0
+          }
+        ]
+      },
+      {
+        "name": "PF2U",
+        "resistance": 0.000140,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 2.05, "z": 1.82, "width": 0.24, "height": 0.24 } },
+            "turns_with_sign": 96.0
+          }
+        ]
+      },
+      {
+        "name": "PF2L",
+        "resistance": 0.000140,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 2.05, "z": -1.82, "width": 0.24, "height": 0.24 } },
+            "turns_with_sign": 96.0
+          }
+        ]
+      },
+      {
+        "name": "PF3U",
+        "resistance": 0.000180,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 2.88, "z": 1.24, "width": 0.26, "height": 0.26 } },
+            "turns_with_sign": 112.0
+          }
+        ]
+      },
+      {
+        "name": "PF3L",
+        "resistance": 0.000180,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 2.88, "z": -1.24, "width": 0.26, "height": 0.26 } },
+            "turns_with_sign": 112.0
+          }
+        ]
+      },
+      {
+        "name": "PF4U",
+        "resistance": 0.000200,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 3.04, "z": 0.48, "width": 0.26, "height": 0.28 } },
+            "turns_with_sign": 128.0
+          }
+        ]
+      },
+      {
+        "name": "PF4L",
+        "resistance": 0.000200,
+        "element": [
+          {
+            "geometry": { "geometry_type": 2, "rectangle": { "r": 3.04, "z": -0.48, "width": 0.26, "height": 0.28 } },
+            "turns_with_sign": 128.0
+          }
+        ]
+      }
+    ],
+    "supply": [
+      { "name": "PS_CS1U", "current_limit_max": 45000.0, "voltage_limit_max": 2000.0 },
+      { "name": "PS_CS1L", "current_limit_max": 45000.0, "voltage_limit_max": 2000.0 },
+      { "name": "PS_CS2U", "current_limit_max": 45000.0, "voltage_limit_max": 2000.0 },
+      { "name": "PS_CS2L", "current_limit_max": 45000.0, "voltage_limit_max": 2000.0 },
+      { "name": "PS_CS3U", "current_limit_max": 45000.0, "voltage_limit_max": 2000.0 },
+      { "name": "PS_CS3L", "current_limit_max": 45000.0, "voltage_limit_max": 2000.0 },
+      { "name": "PS_PF1U", "current_limit_max": 40000.0, "voltage_limit_max": 1500.0 },
+      { "name": "PS_PF1L", "current_limit_max": 40000.0, "voltage_limit_max": 1500.0 },
+      { "name": "PS_PF2U", "current_limit_max": 40000.0, "voltage_limit_max": 1500.0 },
+      { "name": "PS_PF2L", "current_limit_max": 40000.0, "voltage_limit_max": 1500.0 },
+      { "name": "PS_PF3U", "current_limit_max": 40000.0, "voltage_limit_max": 1800.0 },
+      { "name": "PS_PF3L", "current_limit_max": 40000.0, "voltage_limit_max": 1800.0 },
+      { "name": "PS_PF4U", "current_limit_max": 42000.0, "voltage_limit_max": 1800.0 },
+      { "name": "PS_PF4L", "current_limit_max": 42000.0, "voltage_limit_max": 1800.0 }
+    ]
+  },
+  "wall": {
+    "@type": "fyo:wall",
+    "description_2d": [
+      {
+        "limiter": {
+          "unit": [
+            {
+              "name": "tungsten_first_wall",
+              "outline": {
+                "r": [1.24, 1.24, 1.38, 1.56, 1.72, 1.98, 2.24, 2.46, 2.46, 2.24, 1.98, 1.72, 1.56, 1.38, 1.24],
+                "z": [-0.88, 0.88, 1.18, 1.38, 1.42, 1.22, 0.92, 0.45, -0.45, -0.92, -1.22, -1.42, -1.38, -1.18, -0.88]
+              }
+            }
+          ]
+        },
+        "vessel": {
+          "unit": [
+            {
+              "name": "inconel625_inner_shell",
+              "element": [
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 1.16, "z": -0.60, "width": 0.03, "height": 0.55 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 1.16, "z": 0.00, "width": 0.03, "height": 0.60 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 1.16, "z": 0.60, "width": 0.03, "height": 0.55 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 1.52, "z": 1.46, "width": 0.48, "height": 0.03 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 2.12, "z": 1.28, "width": 0.48, "height": 0.03 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 2.54, "z": 0.58, "width": 0.03, "height": 0.58 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 2.54, "z": 0.00, "width": 0.03, "height": 0.56 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 2.54, "z": -0.58, "width": 0.03, "height": 0.58 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 2.12, "z": -1.28, "width": 0.48, "height": 0.03 } }, "resistivity": 1.29e-6 },
+                { "geometry": { "geometry_type": 2, "rectangle": { "r": 1.52, "z": -1.46, "width": 0.48, "height": 0.03 } }, "resistivity": 1.29e-6 }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "magnetics": {
+    "@type": "fyo:magnetics",
+    "flux_loop": [
+      { "name": "FL_IN_MID", "position": [{ "r": 1.21, "z": 0.00 }], "weight": 1.0 },
+      { "name": "FL_IN_UP",  "position": [{ "r": 1.28, "z": 0.95 }], "weight": 1.0 },
+      { "name": "FL_IN_LO",  "position": [{ "r": 1.28, "z": -0.95 }], "weight": 1.0 },
+      { "name": "FL_OUT_UP", "position": [{ "r": 2.49, "z": 0.60 }], "weight": 1.0 },
+      { "name": "FL_OUT_MID","position": [{ "r": 2.50, "z": 0.00 }], "weight": 1.0 },
+      { "name": "FL_OUT_LO", "position": [{ "r": 2.49, "z": -0.60 }], "weight": 1.0 }
+    ],
+    "b_field_pol_probe": [
+      { "name": "BP_IN_MID",  "position": [{ "r": 1.22, "z": 0.00 }], "poloidal_angle": 1.5707963267948966, "weight": 1.0 },
+      { "name": "BP_TOP",     "position": [{ "r": 1.85, "z": 1.40 }], "poloidal_angle": 0.0, "weight": 1.0 },
+      { "name": "BP_OUT_MID", "position": [{ "r": 2.48, "z": 0.00 }], "poloidal_angle": -1.5707963267948966, "weight": 1.0 },
+      { "name": "BP_BOT",     "position": [{ "r": 1.85, "z": -1.40 }], "poloidal_angle": 3.141592653589793, "weight": 1.0 }
+    ]
+  }
+}

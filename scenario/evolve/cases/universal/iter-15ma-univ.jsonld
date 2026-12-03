@@ -1,0 +1,706 @@
+{
+  "@id": "plan/iter-15ma-universal-pulse",
+  "@type": "spo:ComputationPlan",
+  "prescribes_code": {
+    "id": "code/universal_pulse"
+  },
+  "inputs": [
+    {
+      "binds_port": {
+        "port_name": "device",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "@id": "device/iter-15ma",
+        "name": "ITER-15MA",
+        "wall_material": "W",
+        "pf_active": {
+          "coil": [
+            {
+              "name": "CS3U",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 1.696,
+                      "z": 5.435,
+                      "width": 0.734,
+                      "height": 2.12
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "CS2U",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 1.696,
+                      "z": 3.265,
+                      "width": 0.734,
+                      "height": 2.12
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "CS1U",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 1.696,
+                      "z": 1.095,
+                      "width": 0.734,
+                      "height": 2.12
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "CS1L",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 1.696,
+                      "z": -1.075,
+                      "width": 0.734,
+                      "height": 2.12
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "CS2L",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 1.696,
+                      "z": -3.245,
+                      "width": 0.734,
+                      "height": 2.12
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "CS3L",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 1.696,
+                      "z": -5.415,
+                      "width": 0.734,
+                      "height": 2.12
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "PF1",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 3.9431,
+                      "z": 7.5741,
+                      "width": 0.959,
+                      "height": 0.9841
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "PF2",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 8.2851,
+                      "z": 6.5398,
+                      "width": 0.5801,
+                      "height": 0.7146
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "PF3",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 11.9919,
+                      "z": 3.2752,
+                      "width": 0.6963,
+                      "height": 0.9538
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "PF4",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 11.963,
+                      "z": -2.2336,
+                      "width": 0.6382,
+                      "height": 0.9538
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "PF5",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 8.3908,
+                      "z": -6.7269,
+                      "width": 0.8125,
+                      "height": 0.9538
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            },
+            {
+              "name": "PF6",
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 4.334,
+                      "z": -7.4665,
+                      "width": 1.559,
+                      "height": 1.1075
+                    }
+                  },
+                  "turns_with_sign": 1.0
+                }
+              ],
+              "current_limit_max": {
+                "value": 25000000.0,
+                "unit": "A",
+                "note": "regularization scale, not a rating ([TBD])"
+              }
+            }
+          ]
+        },
+        "wall": {
+          "description_2d": [
+            {
+              "limiter": {
+                "unit": [
+                  {
+                    "name": "ITER_first_wall",
+                    "outline": {
+                      "r": [
+                        4.0455,
+                        4.0455,
+                        4.0455,
+                        4.0455,
+                        4.0455,
+                        4.0455,
+                        4.0455,
+                        4.3109,
+                        4.9037,
+                        5.7538,
+                        6.587,
+                        7.4672,
+                        7.9338,
+                        8.2703,
+                        8.3944,
+                        8.3063,
+                        7.8987,
+                        7.2829,
+                        6.2665,
+                        6.171,
+                        5.9821,
+                        5.815,
+                        5.6842,
+                        5.6008,
+                        5.572,
+                        5.572,
+                        5.572,
+                        5.572,
+                        5.565,
+                        5.565,
+                        5.565,
+                        5.565,
+                        5.2727,
+                        5.2628,
+                        5.2529,
+                        5.1496,
+                        4.9982,
+                        4.8215,
+                        4.6456,
+                        4.5687,
+                        4.4918,
+                        4.1799,
+                        4.2457,
+                        4.3115,
+                        4.3773,
+                        4.4062,
+                        4.4064,
+                        4.467,
+                        4.5157,
+                        4.5066,
+                        4.4408,
+                        4.3257,
+                        4.1742,
+                        4.0455
+                      ],
+                      "z": [
+                        -2.5063,
+                        -1.5,
+                        -0.4836,
+                        0.5328,
+                        1.5492,
+                        2.5656,
+                        3.582,
+                        4.324,
+                        4.7115,
+                        4.5323,
+                        3.8934,
+                        3.0833,
+                        2.4024,
+                        1.6814,
+                        0.6329,
+                        -0.4215,
+                        -1.3417,
+                        -2.257,
+                        -3.0461,
+                        -3.235,
+                        -3.2822,
+                        -3.3823,
+                        -3.5265,
+                        -3.7024,
+                        -3.895,
+                        -3.896,
+                        -3.9956,
+                        -3.9961,
+                        -4.0962,
+                        -4.2494,
+                        -4.4026,
+                        -4.5559,
+                        -4.2636,
+                        -4.1244,
+                        -3.9852,
+                        -3.8382,
+                        -3.7414,
+                        -3.709,
+                        -3.746,
+                        -3.8276,
+                        -3.9092,
+                        -3.8847,
+                        -3.7497,
+                        -3.6148,
+                        -3.4799,
+                        -3.4048,
+                        -3.4043,
+                        -3.2801,
+                        -3.1139,
+                        -2.941,
+                        -2.7808,
+                        -2.6514,
+                        -2.5674,
+                        -2.5063
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "binds_port": {
+        "port_name": "pulse_schedule",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "start_s": 0.0,
+        "end_s": 400.0,
+        "channels": {
+          "ec": {
+            "kind": "ec_launcher",
+            "actuator": "gyrotron",
+            "waveforms": {
+              "power_w": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    500000.0
+                  ],
+                  [
+                    20.0,
+                    2000000.0
+                  ],
+                  [
+                    70.0,
+                    20000000.0
+                  ],
+                  [
+                    330.0,
+                    20000000.0
+                  ],
+                  [
+                    348.0,
+                    0.0
+                  ],
+                  [
+                    400.0,
+                    0.0
+                  ]
+                ]
+              },
+              "poloidal_angle_rad": {
+                "interpolation": "hold",
+                "samples": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    400.0,
+                    0.0
+                  ]
+                ]
+              },
+              "toroidal_angle_rad": {
+                "interpolation": "hold",
+                "samples": [
+                  [
+                    0.0,
+                    0.2
+                  ],
+                  [
+                    400.0,
+                    0.2
+                  ]
+                ]
+              }
+            }
+          },
+          "d_gas": {
+            "kind": "gas",
+            "actuator": "gas_d",
+            "species": "D",
+            "waveforms": {
+              "particles_per_s": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    1e+20
+                  ],
+                  [
+                    20.0,
+                    5e+20
+                  ],
+                  [
+                    70.0,
+                    2.4e+21
+                  ],
+                  [
+                    330.0,
+                    2e+21
+                  ],
+                  [
+                    355.0,
+                    0.0
+                  ],
+                  [
+                    400.0,
+                    0.0
+                  ]
+                ]
+              }
+            }
+          },
+          "t_gas": {
+            "kind": "gas",
+            "actuator": "gas_t",
+            "species": "T",
+            "waveforms": {
+              "particles_per_s": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    1e+20
+                  ],
+                  [
+                    20.0,
+                    5e+20
+                  ],
+                  [
+                    70.0,
+                    2.4e+21
+                  ],
+                  [
+                    330.0,
+                    2e+21
+                  ],
+                  [
+                    355.0,
+                    0.0
+                  ],
+                  [
+                    400.0,
+                    0.0
+                  ]
+                ]
+              }
+            }
+          },
+          "nbi": {
+            "kind": "nbi_energy_component",
+            "actuator": "hnb1",
+            "waveforms": {
+              "power_w": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    70.0,
+                    52000000.0
+                  ],
+                  [
+                    330.0,
+                    52000000.0
+                  ],
+                  [
+                    348.0,
+                    0.0
+                  ],
+                  [
+                    400.0,
+                    0.0
+                  ]
+                ]
+              },
+              "energy_ev": {
+                "interpolation": "hold",
+                "samples": [
+                  [
+                    0.0,
+                    1000000.0
+                  ],
+                  [
+                    400.0,
+                    1000000.0
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "binds_port": {
+        "port_name": "universal_launch",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "tier": "normal",
+        "shape": {
+          "r0_m": 6.2,
+          "z0_m": 0.52,
+          "a_m": 2.0,
+          "elongation": 1.7,
+          "delta_upper": 0.33,
+          "delta_lower": 0.33
+        },
+        "reference_field_t": 5.3,
+        "n_cells": 12,
+        "initial_ip_a": 150000.0,
+        "target_ip_waveform": [
+          [
+            0.0,
+            150000.0
+          ],
+          [
+            70.0,
+            15000000.0
+          ],
+          [
+            330.0,
+            15000000.0
+          ],
+          [
+            400.0,
+            500.0
+          ]
+        ],
+        "initial_te_ev": 1000.0,
+        "initial_ti_ev": 900.0,
+        "initial_ne_m3": 2.5e+19,
+        "impurities": [
+          [
+            "Ne",
+            0.0022
+          ],
+          [
+            "W",
+            1e-05
+          ]
+        ],
+        "wall_reflectivity": 0.8,
+        "mhd_schedule": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            70.0,
+            1.0
+          ],
+          [
+            330.0,
+            0.0
+          ],
+          [
+            400.0,
+            0.0
+          ]
+        ],
+        "gs_drift_tol": 0.25,
+        "divertor_ip_threshold_a": 1000000.0,
+        "superconducting_pf": true,
+        "coil_names": [
+          "CS3U",
+          "CS2U",
+          "CS1U",
+          "CS1L",
+          "CS2L",
+          "CS3L",
+          "PF1",
+          "PF2",
+          "PF3",
+          "PF4",
+          "PF5",
+          "PF6"
+        ]
+      }
+    },
+    {
+      "binds_port": {
+        "port_name": "universal_integration",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "initial_dt_s": 0.05,
+        "minimum_dt_s": 0.0001,
+        "maximum_dt_s": 10.0,
+        "maximum_steps": 2000,
+        "relative_tolerance": 0.35,
+        "absolute_tolerance": 1e-09,
+        "event_tolerance_s": 0.001
+      }
+    }
+  ]
+}

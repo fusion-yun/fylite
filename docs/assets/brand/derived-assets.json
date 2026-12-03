@@ -1,0 +1,16 @@
+{
+  "canonical_directory": "docs/assets/brand",
+  "note": "Deployment/package compatibility copies; update from canonical source when regenerating. Paths are repo-relative. Historical evidence is excluded.",
+  "copies": [
+    {
+      "path": "delivery/ui/assets/brand/favicon.png",
+      "source": "favicon.png",
+      "sha256": "d87ba0dd2c6ade10df3a3da3f65dcfa2b3e267152eb8f6c664b07d13868299e9"
+    },
+    {
+      "path": "delivery/ui/assets/brand/icon.svg",
+      "source": "icon.svg",
+      "sha256": "b0e102dae956813eb8a1dee319013c8548b63e24d157d9f0a92630b854143949"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "machine": "JT-60SA",
+  "schema": "fyo / IMAS DD v4 (canonical, spdata-owned boundary)",
+  "references": [
+    "Barabaschi P. et al. 2019 Nucl. Fusion 59 112005 (Progress of the JT-60SA project)",
+    "Giruzzi G. et al. 2020 Plasma Phys. Control. Fusion 62 014009 (JT-60SA Research Plan v4.0)",
+    "CEA/IRFM METIS acces/JT-60SA/jt60sawall.mat (27-point first-wall limiter coordinates)"
+  ],
+  "parameters": {
+    "r0_m": 2.96,
+    "a_m": 1.18,
+    "aspect_ratio": 2.5085,
+    "b0_t": -2.25,
+    "ip_ma": 5.5,
+    "wall_material": "Carbon / W divertor + SS316L double-wall vacuum vessel + Cu internal stabilizing plate"
+  }
+}

@@ -1,0 +1,75 @@
+name: 缺陷报告 · Bug report
+description: 结果异常、崩溃、校验拒绝错误或构建问题 · Wrong result, crash, validation mismatch, or build issue
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供准确的二进制与版本身份信息，以便维护者精确定位到对应构筑版本。
+        Accurate build and version metadata help maintainers reproduce your report.
+
+  - type: dropdown
+    id: artifact
+    attributes:
+      label: 哪一份制品 · Which artifact
+      options:
+        - 原生 fy 命令行（单文件静态版）· native fy CLI (static)
+        - Python 3.14 SDK (fylite)
+        - 离线统一工作台 · delivery offline workbench (/fylite/)
+        - 其它 · other (say so below)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本行 · Version output (`fy --version`)
+      description: |
+        请运行 `fy --nobanner --version` 与 `fy --nobanner doctor --json`，粘贴完整输出或关键字段。
+        Run `fy --nobanner --version` and `fy --nobanner doctor --json` and paste the version line.
+      placeholder: 0.0.1-alpha.1+... none cli static sp=0.4.1+... kernel=...
+    validations:
+      required: true
+
+  - type: input
+    id: sha256
+    attributes:
+      label: 二进制 sha256 · Binary sha256 (`sha256sum`)
+      description: |
+        请提供所运行 `fy` 二进制或 Release 压缩包的 `sha256sum` 结果。
+        Run `sha256sum <path-to-fy>` so we know the exact binary build.
+      placeholder: 0123456789abcdef...
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤 · Steps to reproduce
+      description: 请尽量提供使用内置装置（generic-d / generic-st / generic-iter）或标准配置文件的最小复现命令。
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望与实际 · Expected vs actual
+      description: |
+        物理量请附数值与 SI 单位；如发现 `fylite:trust_badge` 或拒绝 `stage` 异常，请附上原文。
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境 · Environment
+      placeholder: Ubuntu 22.04 x86_64 · Python 3.14 · Firefox/Chrome 141
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: 终端或浏览器控制台输出 · Terminal / console output
+      description: 命令行报错完整原文，或工作台页按 F12 看到的 Console 日志（可留空）。
+      render: text

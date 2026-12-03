@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fylite"
+version = "0.0.1a1"
+description = "Thin Python 3.14 SDK over the native Rust fy CLI and fy host JSON-lines bridge"
+readme = "../docs/guide/python.md"
+requires-python = ">=3.14"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+scientific = ["numpy", "xarray"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fylite*"]

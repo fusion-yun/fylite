@@ -1,0 +1,14 @@
+{
+ "until": 683.0,
+ "reached": 683.0,
+ "windows": 338,
+ "wall_s": 8900.11157113,
+ "beam_s": 130.20065907400152,
+ "ec_s": 2835.534630801004,
+ "ec_traces": 251,
+ "beam_calls": 335,
+ "ext_solves": 240,
+ "ext_skipped": 98,
+ "beam_held": 5,
+ "ec_held": 5
+}

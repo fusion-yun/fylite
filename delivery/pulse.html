@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FyLite · 0D/1.5D 统一脉冲工作台</title>
+  <link rel="stylesheet" href="/fylite/eq/ui/assets/eq.css">
+  <link rel="stylesheet" href="/fylite/eq/ui/assets/workflow.css?v=wp3c">
+  <style>
+    body { height: auto; overflow: auto; display: block; background: #edf1f5; }
+    .pulse-shell { max-width: 1200px; margin: 0 auto; padding: 14px 18px 36px; }
+    .pulse-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pulse-nav a { color: #17638b; text-decoration: none; font-weight: 600; font-size: 13px; padding: 3px 8px; border-radius: 4px; background: #e8f1f6; }
+    .pulse-tabs { display: flex; gap: 8px; margin: 12px 0; }
+    .pulse-tabs button[aria-selected="true"] { background: #1d70b8; color: #fff; border-color: #155a96; }
+    .pulse-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+    .pulse-card { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; }
+    .pulse-form-grid { display: grid; gap: 10px; }
+    .pulse-plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; }
+    .pulse-plots canvas { width: 100%; height: auto; border: 1px solid #d4dde5; border-radius: 4px; background: #fff; }
+    .plotly-host { width: 100%; height: 300px; border: 1px solid #d4dde5; border-radius: 4px; background: #fff; }
+    .pulse-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+    .pulse-slice-wrap { display: inline-flex; align-items: center; gap: 6px; }
+    .pulse-slice-wrap[hidden] { display: none; }
+    .pulse-kpis { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+    .pulse-kpi { background: #f4f7fa; border: 1px solid #d4dde5; border-radius: 4px; padding: 8px 12px; min-width: 150px; }
+    .pulse-kpi strong { display: block; font-size: 15px; margin-top: 2px; }
+    @media (max-width: 860px) { .pulse-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/fylite/">FyLite</a>
+    <h1>0D / 1.5D 统一脉冲工作台</h1>
+    <div class="pulse-nav">
+      <a href="/fylite/">统一门户</a>
+      <a href="/fylite/eq/">EQ 平衡工作台</a>
+      <a href="/fylite/dida/">fyDIDA 诊断与 UQ 工作台</a>
+    </div>
+  </header>
+
+  <div class="pulse-shell">
+    <div class="pulse-tabs" role="tablist" aria-label="脉冲建模模式">
+      <button id="mode-tab-0d" type="button" data-pulse-mode="0d-design" role="tab" aria-selected="true">0D 放电设计（Fast / 0d-design）</button>
+      <button id="mode-tab-15d" type="button" data-pulse-mode="1.5d-evolve" role="tab" aria-selected="false">1.5D 输运演化（Normal / 1.5d-evolve）</button>
+    </div>
+
+    <div id="trust-badge-bar" class="trust-badge-bar" role="status" hidden></div>
+    <p id="pulse-alert" role="alert" style="color:#9f1239;font-weight:600;"></p>
+
+    <div class="pulse-grid">
+      <section class="pulse-card">
+        <h2 id="pulse-mode-title">0D 放电设计参数</h2>
+        <p id="pulse-readiness" class="muted">正在连接脉冲执行后端…</p>
+        <form id="pulse-form" class="pulse-form-grid">
+          <label>内置标准装置
+            <select id="pulse-device" name="device">
+              <option value="generic-d">generic-d（常规高展弦比 D 形）</option>
+              <option value="generic-st">generic-st（紧环径比球形托卡马克）</option>
+              <option value="generic-iter">generic-iter（大型 D-T 等离子体）</option>
+            </select>
+          </label>
+          <label>等离子体电流 Ip（A）
+            <input id="pulse-ip" name="ip_a" type="number" step="any" min="1000" max="50000000" value="600000" required>
+          </label>
+          <label>环向磁场 B0（T）
+            <input id="pulse-b0" name="b0_t" type="number" step="any" min="0.2" max="20" value="2.5" required>
+          </label>
+          <label>脉冲结束时间 t_end（s）
+            <input id="pulse-tend" name="t_end_s" type="number" step="any" min="0.005" max="20" value="0.05" required>
+          </label>
+          <label>辅助加热功率 P_ec（W）
+            <input id="pulse-paux" name="p_aux_w" type="number" step="any" min="0" max="500000000" value="2000000" required>
+          </label>
+          <label id="pulse-closure-wrap">物理闭合预设（physics_closure）
+            <select id="pulse-closure" name="physics_closure">
+              <option value="standard">standard（基准 1.5D 输运）</option>
+              <option value="full">full（G-2/3/6/7/9 全物理闭合）</option>
+            </select>
+          </label>
+          <label id="pulse-burnthrough-wrap" hidden>
+            <input id="pulse-burnthrough" name="burnthrough" type="checkbox" style="width:auto"> 启用 0 s 击穿烧穿启动（G-13）
+          </label>
+          <button id="pulse-run" type="submit">执行脉冲计算</button>
+        </form>
+        <p class="muted">L1 强校验输入写入个人运行目录并调用 <code>fy run --json</code>；越界或不合法参数将 fail-closed 拒绝。</p>
+      </section>
+
+      <div>
+        <section class="pulse-card">
+          <h2>运行摘要与守恒/域内审计</h2>
+          <p id="pulse-run-identity" class="muted">尚无计算结果；提交参数后在此展示可信徽章、守恒残差与剖面图。</p>
+          <div id="pulse-kpis" class="pulse-kpis"></div>
+        </section>
+
+        <section class="pulse-card">
+          <h2>波形与末态径向剖面（Plotly.js / Canvas 2D）</h2>
+          <div class="pulse-toolbar">
+            <span id="pulse-slice-wrap" class="pulse-slice-wrap" hidden>
+              <label for="pulse-slice-slider" style="margin:0;">时间切片</label>
+              <input id="pulse-slice-slider" type="range" min="0" max="0" value="0" style="width:140px;">
+              <span id="pulse-slice-label" class="muted">末态</span>
+            </span>
+            <button id="pulse-pin-run" type="button" disabled>固定当前曲线对比</button>
+            <button id="pulse-clear-pins" type="button" disabled>清空对比</button>
+            <span id="pulse-pins-status" class="muted"></span>
+            <button id="pulse-export-csv" type="button" disabled>导出波形 CSV</button>
+            <button id="pulse-export-json" type="button" disabled>导出结果 JSON</button>
+          </div>
+          <div class="pulse-plots">
+            <figure>
+              <div id="pulse-plot-plotly" class="plotly-host" hidden></div>
+              <canvas id="pulse-plot" width="520" height="270" aria-label="脉冲时间演化波形"></canvas>
+              <figcaption id="pulse-plot-caption">Ip(t) 与储能/辐射功率时间演化</figcaption>
+            </figure>
+            <figure>
+              <div id="pulse-profile-plot-plotly" class="plotly-host" hidden></div>
+              <canvas id="pulse-profile-plot" width="520" height="270" aria-label="末态径向电子密度与温度剖面"></canvas>
+              <figcaption>末态 Te(ρN)、Ti(ρN) 与安全因子 q(ρN)</figcaption>
+            </figure>
+          </div>
+          <details style="margin-top:10px;">
+            <summary>原始 <code>fylite:trust_badge</code> 与 IDS 输出摘要</summary>
+            <pre id="pulse-raw" style="max-height:260px;overflow:auto;font-size:12px;"></pre>
+          </details>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="/fylite/eq/ui/assets/vendor/plotly-basic.min.js" defer></script>
+  <script src="/fylite/eq/ui/assets/workflow-config.js?v=wp3c" defer></script>
+  <script src="/fylite/eq/ui/assets/workflow-trust.js?v=wp3c" defer></script>
+  <script src="/fylite/eq/ui/assets/pulse-workbench.js?v=wp3c" defer></script>
+</body>
+</html>

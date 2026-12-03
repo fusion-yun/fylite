@@ -1,0 +1,56 @@
+# FyLite 文档 — 单一 MyST 目录源
+# 构建命令：cd docs && myst build --html（本地预览：myst start；严格模式：myst build --strict）
+version: 1
+project:
+  id: fylite-docs
+  title: FyLite 文档 (Documentation)
+  subtitle: 用户手册 · 场景算例 · 参考手册
+  authors:
+    - name: FuYun / FyLite maintainers
+  license:
+    content: CC-BY-4.0
+  numbering:
+    headings: true
+  toc:
+    - file: INDEX.md
+
+    - title: 用户手册 (User Guide)
+      children:
+        - file: guide/index.md
+        - file: guide/install.md
+        - file: guide/quickstart.md
+        - file: guide/cli.md
+        - file: guide/python.md
+        - file: guide/browser.md
+        - file: guide/input-modes.md
+        - file: guide/reading-results.md
+        - file: guide/limits.md
+        - file: guide/constraints.md
+        - file: guide/forward-and-evolution.md
+        - file: guide/reconstruction.md
+        - file: guide/stability-and-control.md
+
+    - title: 场景与算例 (Scenarios)
+      children:
+        - file: ../scenario/README.md
+        - file: ../scenario/evolve/evolve.md
+        - file: ../scenario/reconstruction/reconstruction.md
+
+    - title: 参考手册 (Reference)
+      children:
+        - file: reference/cli.md
+        - file: reference/api.md
+        - file: reference/data-layer.md
+        - file: reference/scenario.md
+        - file: reference/kernels.md
+        - file: reference/fidelity.md
+        - file: reference/benchmark.md
+        - file: reference/report-template.md
+        - file: reference/case-report.md
+
+    - file: ../ACKNOWLEDGEMENTS.md
+
+site:
+  title: FyLite Documentation
+  options:
+    logo: assets/brand/logo.svg

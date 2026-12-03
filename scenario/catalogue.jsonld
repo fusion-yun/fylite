@@ -1,0 +1,241 @@
+{
+  "@context": [
+    "context.jsonld",
+    {
+      "@base": "../../"
+    }
+  ],
+  "id": "cases/catalogue",
+  "type": "spo:InformationContentEntity",
+  "title": {
+    "zh": "算例语料目录",
+    "en": "The scenario corpus"
+  },
+  "note": {
+    "zh": "公开算例语料：涵盖通用演化预设与解析重构示例。配置文件本身不构成物理验收。",
+    "en": "Public scenario corpus covering evolution presets and analytic reconstruction examples. Configuration files alone do not establish experimental qualification."
+  },
+  "recorded": "2026-09-04",
+  "has_part": [
+    {
+      "id": "cases/evolve-default",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/common/evolve-default.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-arc",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/arc/evolve-fuse-arc.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-dtt",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/dtt/evolve-fuse-dtt.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-excite",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/excite/evolve-fuse-excite.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-fpp",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/fpp/evolve-fuse-fpp.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-iter",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/evolve-fuse-iter.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-kdemo",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/kdemo/evolve-fuse-kdemo.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-kstar",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/kstar/evolve-fuse-kstar.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-manta",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/manta/evolve-fuse-manta.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-fuse-sparc",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/sparc/evolve-fuse-sparc.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-iter-15ma",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/evolve-iter-15ma.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-iter-15ma-benchmark",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/evolve-iter-15ma-benchmark.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-jintrac-iter-15ma-flattop",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/evolve-jintrac-iter-15ma-flattop.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-jintrac-iter-15ma-rampup",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/evolve-jintrac-iter-15ma-rampup.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-jintrac-iter-5ma-lmode",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/evolve-jintrac-iter-5ma-lmode.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/evolve-jintrac-jet-58894",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/jet/evolve-jintrac-jet-58894.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/zerod-to-evolve-iter",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/zerod-to-evolve-iter.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/burn-species-iter",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/burn-species-iter.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/lh-handoff-iter",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "evolve/cases/iter/lh-handoff-iter.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "cases/tomography-native",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "reconstruction/tomography-native.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    }
+  ]
+}

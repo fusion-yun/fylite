@@ -1,0 +1,231 @@
+{
+ "@context": [
+  "../../../context.jsonld"
+ ],
+ "id": "cases/burn-species-iter",
+ "type": "fyo:ScenarioSpecification",
+ "title": {
+  "zh": "燃烧的物种推进：燃料烧得完、灰积得起（逐核素源账）",
+  "en": "The burning species march: fuel that exhausts, ash that accumulates (a per-nuclide source account)"
+ },
+ "note": {
+  "zh": "★I-9（逐核素源账）：`composition = species` 下 D、T、灰各自由成分从 n_e 闭合，燃烧因此动不了它们——「燃料是烧不完的，灰是不积累的」。本档打开 `burn_particles = 1`：D/T/灰成为被推进的状态，弹丸按混比加料、燃烧按每个外步起始态上的 n_D n_T⟨σv⟩ 消耗 D/T 并产生 He，逐核素记账。★两点是这条链的设计性质而不是巧合：①燃烧的离子电荷恰好守恒（1·(−R)+1·(−R)+2·(+R)=0），所以 n_e 不被燃烧移动；②粒子的 R 与 α 加热的功率是**同一个数读两次**（由该步实际用过的 α 功率剖面除以单次反应的 α 能量得到），所以核对能把两边对到 1e-9。★声明的降级：D/T **骑在密度通道上**——成分每步按 n_e 留下的电子预算给它俩定标（匹配杂质的电子再分配正是这个因子）；**灰不带输运**——它的水平由燃烧给出、原地积累，账里那一项因此恰为 0（模型没有灰的输运数据，不假装有）。★装置与剖面是文档化合成档：解析 Miller 几何的 ψ 由 q95 定，不按 I_p 定标（见 I-7 批的记录），故本档只主张粒子账，不主张 MHD 量。",
+  "en": "I-9 (the per-nuclide source account): with `composition = species` the composition closes D, T and the ash from n_e every step, so the burn cannot move them — 'fuel that cannot exhaust, ash that cannot accumulate'. This case turns on `burn_particles = 1`: D/T/He become advanced state, the pellet fuels them by the declared mix, the burn consumes D/T and produces He at the n_D n_T<sigma v> of the state each outer step starts from, and each nuclide is booked. Two properties are by construction, not coincidence: the burn's ionic charge is exactly zero (1*(-R) + 1*(-R) + 2*(+R) = 0), so n_e is untouched by burning; and the particles' R and the alpha heating's power are ONE number read twice (the alpha power profile the step actually used, divided by one reaction's alpha energy), so the check closes to 1e-9. Declared reduction: D and T ride on the density channel -- the composition scales their profile to the electron budget n_e leaves each step (a matched impurity's electron re-attribution is exactly that factor); the ash is NOT transported -- its level comes from the burn and it accumulates in place, which is why that term in the account is exactly zero (the model has no ash-transport data and does not pretend to). Device and profiles are documented synthetic values: the analytic Miller tier's psi comes from q95 and is not scaled to I_p (see the I-7 batch), so this case claims the particle account, not MHD quantities."
+ },
+ "prescribed_task_kind": "fyo:PhysicsModelingTask",
+ "about_discharge": {
+  "type": "fyo:Discharge",
+  "performed_on": {
+   "type": "fyo:Tokamak",
+   "title": {
+    "en": "ITER"
+   }
+  }
+ },
+ "prescribes_code": {
+  "id": "code/evolve",
+  "type": "spo:Code"
+ },
+ "parameters": [
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#geometry",
+   "literal_value": "miller"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#rmaj",
+   "literal_value": 3.1
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#amin",
+   "literal_value": 2.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#kappa",
+   "literal_value": 1.9
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#delta",
+   "literal_value": 0.4
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#bunit",
+   "literal_value": 5.3
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ip",
+   "literal_value": 15000.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#q95",
+   "literal_value": 3.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#nlev",
+   "literal_value": 41
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#te0",
+   "literal_value": 18.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ti0",
+   "literal_value": 18.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#edgete",
+   "literal_value": 1.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#edgeti",
+   "literal_value": 1.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ne0",
+   "literal_value": 10.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#edgene",
+   "literal_value": 1.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#peakt",
+   "literal_value": 1.5
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#peakn",
+   "literal_value": 0.5
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#zeff",
+   "literal_value": 2.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#alpha",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#brem",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ohmic",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#bootstrap",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#chi0",
+   "literal_value": 0.4
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#chiratio",
+   "literal_value": 1.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dtfrac",
+   "literal_value": 0.5
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dttarget",
+   "literal_value": 0.02
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#dt",
+   "literal_value": 0.02
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ch-heat",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ch-density",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ch-current",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fuel_rate",
+   "literal_value": 5e+20
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fuel_centre",
+   "literal_value": 0.7
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fuel_width",
+   "literal_value": 0.2
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#ash_fraction",
+   "literal_value": 0.01
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#fuel_mix",
+   "literal_value": "D:0.5,T:0.5"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#globals",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#burn_particles",
+   "literal_value": true
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#nsteps",
+   "literal_value": 100.0
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#composition",
+   "literal_value": "species"
+  },
+  {
+   "type": "spo:ParameterSetting",
+   "sets_parameter": "code/evolve#match_impurity",
+   "literal_value": "Ar"
+  }
+ ]
+}

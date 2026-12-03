@@ -1,0 +1,727 @@
+{
+  "@id": "plan/sparc-12t-universal-pulse",
+  "@type": "spo:ComputationPlan",
+  "prescribes_code": {
+    "id": "code/universal_pulse"
+  },
+  "inputs": [
+    {
+      "binds_port": {
+        "port_name": "device",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "@id": "device/sparc-12t",
+        "name": "SPARC-12T",
+        "wall_material": "W",
+        "pf_active": {
+          "coil": [
+            {
+              "name": "CS1U",
+              "resistance": 8.5e-05,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 0.64,
+                      "z": 0.3,
+                      "width": 0.22,
+                      "height": 0.56
+                    }
+                  },
+                  "turns_with_sign": 160.0
+                }
+              ]
+            },
+            {
+              "name": "CS1L",
+              "resistance": 8.5e-05,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 0.64,
+                      "z": -0.3,
+                      "width": 0.22,
+                      "height": 0.56
+                    }
+                  },
+                  "turns_with_sign": 160.0
+                }
+              ]
+            },
+            {
+              "name": "CS2U",
+              "resistance": 8.5e-05,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 0.64,
+                      "z": 0.9,
+                      "width": 0.22,
+                      "height": 0.56
+                    }
+                  },
+                  "turns_with_sign": 160.0
+                }
+              ]
+            },
+            {
+              "name": "CS2L",
+              "resistance": 8.5e-05,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 0.64,
+                      "z": -0.9,
+                      "width": 0.22,
+                      "height": 0.56
+                    }
+                  },
+                  "turns_with_sign": 160.0
+                }
+              ]
+            },
+            {
+              "name": "CS3U",
+              "resistance": 8e-05,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 0.64,
+                      "z": 1.5,
+                      "width": 0.22,
+                      "height": 0.52
+                    }
+                  },
+                  "turns_with_sign": 144.0
+                }
+              ]
+            },
+            {
+              "name": "CS3L",
+              "resistance": 8e-05,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 0.64,
+                      "z": -1.5,
+                      "width": 0.22,
+                      "height": 0.52
+                    }
+                  },
+                  "turns_with_sign": 144.0
+                }
+              ]
+            },
+            {
+              "name": "PF1U",
+              "resistance": 0.00011,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 1.18,
+                      "z": 1.72,
+                      "width": 0.24,
+                      "height": 0.26
+                    }
+                  },
+                  "turns_with_sign": 108.0
+                }
+              ]
+            },
+            {
+              "name": "PF1L",
+              "resistance": 0.00011,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 1.18,
+                      "z": -1.72,
+                      "width": 0.24,
+                      "height": 0.26
+                    }
+                  },
+                  "turns_with_sign": 108.0
+                }
+              ]
+            },
+            {
+              "name": "PF2U",
+              "resistance": 0.00014,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 2.05,
+                      "z": 1.82,
+                      "width": 0.24,
+                      "height": 0.24
+                    }
+                  },
+                  "turns_with_sign": 96.0
+                }
+              ]
+            },
+            {
+              "name": "PF2L",
+              "resistance": 0.00014,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 2.05,
+                      "z": -1.82,
+                      "width": 0.24,
+                      "height": 0.24
+                    }
+                  },
+                  "turns_with_sign": 96.0
+                }
+              ]
+            },
+            {
+              "name": "PF3U",
+              "resistance": 0.00018,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 2.88,
+                      "z": 1.24,
+                      "width": 0.26,
+                      "height": 0.26
+                    }
+                  },
+                  "turns_with_sign": 112.0
+                }
+              ]
+            },
+            {
+              "name": "PF3L",
+              "resistance": 0.00018,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 2.88,
+                      "z": -1.24,
+                      "width": 0.26,
+                      "height": 0.26
+                    }
+                  },
+                  "turns_with_sign": 112.0
+                }
+              ]
+            },
+            {
+              "name": "PF4U",
+              "resistance": 0.0002,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 3.04,
+                      "z": 0.48,
+                      "width": 0.26,
+                      "height": 0.28
+                    }
+                  },
+                  "turns_with_sign": 128.0
+                }
+              ]
+            },
+            {
+              "name": "PF4L",
+              "resistance": 0.0002,
+              "element": [
+                {
+                  "geometry": {
+                    "geometry_type": 2,
+                    "rectangle": {
+                      "r": 3.04,
+                      "z": -0.48,
+                      "width": 0.26,
+                      "height": 0.28
+                    }
+                  },
+                  "turns_with_sign": 128.0
+                }
+              ]
+            }
+          ],
+          "supply": [
+            {
+              "name": "PS_CS1U",
+              "current_limit_max": 45000.0,
+              "voltage_limit_max": 2000.0
+            },
+            {
+              "name": "PS_CS1L",
+              "current_limit_max": 45000.0,
+              "voltage_limit_max": 2000.0
+            },
+            {
+              "name": "PS_CS2U",
+              "current_limit_max": 45000.0,
+              "voltage_limit_max": 2000.0
+            },
+            {
+              "name": "PS_CS2L",
+              "current_limit_max": 45000.0,
+              "voltage_limit_max": 2000.0
+            },
+            {
+              "name": "PS_CS3U",
+              "current_limit_max": 45000.0,
+              "voltage_limit_max": 2000.0
+            },
+            {
+              "name": "PS_CS3L",
+              "current_limit_max": 45000.0,
+              "voltage_limit_max": 2000.0
+            },
+            {
+              "name": "PS_PF1U",
+              "current_limit_max": 40000.0,
+              "voltage_limit_max": 1500.0
+            },
+            {
+              "name": "PS_PF1L",
+              "current_limit_max": 40000.0,
+              "voltage_limit_max": 1500.0
+            },
+            {
+              "name": "PS_PF2U",
+              "current_limit_max": 40000.0,
+              "voltage_limit_max": 1500.0
+            },
+            {
+              "name": "PS_PF2L",
+              "current_limit_max": 40000.0,
+              "voltage_limit_max": 1500.0
+            },
+            {
+              "name": "PS_PF3U",
+              "current_limit_max": 40000.0,
+              "voltage_limit_max": 1800.0
+            },
+            {
+              "name": "PS_PF3L",
+              "current_limit_max": 40000.0,
+              "voltage_limit_max": 1800.0
+            },
+            {
+              "name": "PS_PF4U",
+              "current_limit_max": 42000.0,
+              "voltage_limit_max": 1800.0
+            },
+            {
+              "name": "PS_PF4L",
+              "current_limit_max": 42000.0,
+              "voltage_limit_max": 1800.0
+            }
+          ]
+        },
+        "wall": {
+          "description_2d": [
+            {
+              "limiter": {
+                "unit": [
+                  {
+                    "name": "tungsten_first_wall",
+                    "outline": {
+                      "r": [
+                        1.24,
+                        1.24,
+                        1.38,
+                        1.56,
+                        1.72,
+                        1.98,
+                        2.24,
+                        2.46,
+                        2.46,
+                        2.24,
+                        1.98,
+                        1.72,
+                        1.56,
+                        1.38,
+                        1.24
+                      ],
+                      "z": [
+                        -0.88,
+                        0.88,
+                        1.18,
+                        1.38,
+                        1.42,
+                        1.22,
+                        0.92,
+                        0.45,
+                        -0.45,
+                        -0.92,
+                        -1.22,
+                        -1.42,
+                        -1.38,
+                        -1.18,
+                        -0.88
+                      ]
+                    }
+                  }
+                ]
+              },
+              "vessel": {
+                "unit": [
+                  {
+                    "name": "inconel625_inner_shell",
+                    "element": [
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 1.16,
+                            "z": -0.6,
+                            "width": 0.03,
+                            "height": 0.55
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 1.16,
+                            "z": 0.0,
+                            "width": 0.03,
+                            "height": 0.6
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 1.16,
+                            "z": 0.6,
+                            "width": 0.03,
+                            "height": 0.55
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 1.52,
+                            "z": 1.46,
+                            "width": 0.48,
+                            "height": 0.03
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 2.12,
+                            "z": 1.28,
+                            "width": 0.48,
+                            "height": 0.03
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 2.54,
+                            "z": 0.58,
+                            "width": 0.03,
+                            "height": 0.58
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 2.54,
+                            "z": 0.0,
+                            "width": 0.03,
+                            "height": 0.56
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 2.54,
+                            "z": -0.58,
+                            "width": 0.03,
+                            "height": 0.58
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 2.12,
+                            "z": -1.28,
+                            "width": 0.48,
+                            "height": 0.03
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      },
+                      {
+                        "geometry": {
+                          "geometry_type": 2,
+                          "rectangle": {
+                            "r": 1.52,
+                            "z": -1.46,
+                            "width": 0.48,
+                            "height": 0.03
+                          }
+                        },
+                        "resistivity": 1.29e-06
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "binds_port": {
+        "port_name": "pulse_schedule",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "start_s": 0.0,
+        "end_s": 20.0,
+        "channels": {
+          "icrf": {
+            "kind": "icrh_launcher",
+            "actuator": "icrh",
+            "waveforms": {
+              "power_w": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    500000.0
+                  ],
+                  [
+                    1.0,
+                    2000000.0
+                  ],
+                  [
+                    4.0,
+                    22000000.0
+                  ],
+                  [
+                    14.0,
+                    22000000.0
+                  ],
+                  [
+                    15.5,
+                    0.0
+                  ],
+                  [
+                    20.0,
+                    0.0
+                  ]
+                ]
+              }
+            }
+          },
+          "d_gas": {
+            "kind": "gas",
+            "actuator": "gas_d",
+            "species": "D",
+            "waveforms": {
+              "particles_per_s": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    5e+19
+                  ],
+                  [
+                    1.0,
+                    1.8e+20
+                  ],
+                  [
+                    4.0,
+                    6.5e+20
+                  ],
+                  [
+                    12.5,
+                    5.5e+20
+                  ],
+                  [
+                    14.0,
+                    0.0
+                  ],
+                  [
+                    20.0,
+                    0.0
+                  ]
+                ]
+              }
+            }
+          },
+          "t_gas": {
+            "kind": "gas",
+            "actuator": "gas_t",
+            "species": "T",
+            "waveforms": {
+              "particles_per_s": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    5e+19
+                  ],
+                  [
+                    1.0,
+                    1.8e+20
+                  ],
+                  [
+                    4.0,
+                    6.5e+20
+                  ],
+                  [
+                    12.5,
+                    5.5e+20
+                  ],
+                  [
+                    14.0,
+                    0.0
+                  ],
+                  [
+                    20.0,
+                    0.0
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "binds_port": {
+        "port_name": "universal_launch",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "tier": "normal",
+        "shape": {
+          "r0_m": 1.85,
+          "z0_m": 0.0,
+          "a_m": 0.57,
+          "elongation": 1.97,
+          "delta_upper": 0.54,
+          "delta_lower": 0.54
+        },
+        "reference_field_t": -12.2,
+        "n_cells": 12,
+        "initial_ip_a": 200000.0,
+        "target_ip_waveform": [
+          [
+            0.0,
+            200000.0
+          ],
+          [
+            4.0,
+            8700000.0
+          ],
+          [
+            14.0,
+            8700000.0
+          ],
+          [
+            20.0,
+            500.0
+          ]
+        ],
+        "initial_te_ev": 1500.0,
+        "initial_ti_ev": 1400.0,
+        "initial_ne_m3": 1.2e+19,
+        "impurities": [
+          [
+            "Ne",
+            0.0015
+          ]
+        ],
+        "wall_reflectivity": 0.8,
+        "gs_drift_tol": 0.25,
+        "divertor_ip_threshold_a": 600000.0,
+        "superconducting_pf": true,
+        "coil_names": [
+          "CS1U",
+          "CS1L",
+          "CS2U",
+          "CS2L",
+          "CS3U",
+          "CS3L",
+          "PF1U",
+          "PF1L",
+          "PF2U",
+          "PF2L",
+          "PF3U",
+          "PF3L",
+          "PF4U",
+          "PF4L"
+        ]
+      }
+    },
+    {
+      "binds_port": {
+        "port_name": "universal_integration",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "initial_dt_s": 0.02,
+        "minimum_dt_s": 0.0001,
+        "maximum_dt_s": 2.0,
+        "maximum_steps": 2000,
+        "relative_tolerance": 0.35,
+        "absolute_tolerance": 1e-09,
+        "event_tolerance_s": 0.001
+      }
+    }
+  ]
+}

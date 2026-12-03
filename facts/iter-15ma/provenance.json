@@ -1,0 +1,16 @@
+{
+ "equilibrium": {
+  "source": "Zenodo 17062700 (ITER Organization), iter_scenario_53298_seq1_DD4.nc, CC-BY 4.0",
+  "sha256": "6837a0c0f56f8feea880fe4c89aae95397de237cfca0033f0b434c26a32c4f8e"
+ },
+ "coils_and_limiter": {
+  "source": "OpenFUSIONToolkit TokaMaker example src/examples/TokaMaker/ITER/ITER_geom.json (LGPL-3.0)",
+  "sha256": "2b25cfe0744a94fe5edd8ad7b2e158293b20e87d525b48954a3a350a2a134bb2",
+  "excluded": [
+   "VSU",
+   "VSL"
+  ]
+ },
+ "ratings": "[TBD]: one regularization scale per coil; over-rating reports are not rating checks",
+ "generator": "tools/eq_layer/iter_machine.py"
+}

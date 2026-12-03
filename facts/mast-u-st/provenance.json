@@ -1,0 +1,16 @@
+{
+  "machine": "MAST-U-ST",
+  "schema": "fyo / IMAS DD v4 (canonical, spdata-owned boundary)",
+  "references": [
+    "Harrison J.R. et al. 2019 Nucl. Fusion 59 112011 (Overview of new MAST physics in anticipation of first results from MAST Upgrade, CC-BY-4.0)",
+    "Fishpool G. et al. 2013 J. Nucl. Mater. 438 S356 (MAST-upgrade divertor facility and assessing performance of long-legged divertors)"
+  ],
+  "parameters": {
+    "r0_m": 0.85,
+    "a_m": 0.65,
+    "aspect_ratio": 1.3077,
+    "b0_t": -0.65,
+    "ip_ma": 1.0,
+    "wall_material": "Fine-grain graphite PFCs + Super-X divertor chamber with SS316L cylindrical vacuum vessel (eta = 0.74e-6 ohm.m)"
+  }
+}

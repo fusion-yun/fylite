@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "none",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true
+  },
+  "include": [
+    "ui/assets/workflow-config.js",
+    "ui/assets/workflow-trust.js",
+    "ui/assets/workflow-report.js",
+    "ui/assets/workflow.js",
+    "ui/assets/pulse-workbench.js"
+  ]
+}

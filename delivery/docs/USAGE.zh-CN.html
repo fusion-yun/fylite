@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../ui/assets/eq.css"><title>FyLite 工作台使用方法</title>
+<h1>FyLite v0.0.1-alpha.1 · 工作台使用方法</h1>
+<p>本工作台提供内置合成装置 0D/1.5D 脉冲设计（<code>/fylite/pulse/</code>）、<code>EQ-B0-SOLOVEV</code> 固定边界合成平衡（<code>/fylite/eq/</code>）与 DIDA UQ 离线审阅视图（<code>/fylite/dida/</code>）。默认以单 Unix 用户直接执行于回环地址 <code>127.0.0.1</code>。</p>
+<section><h2>1．验证二进制</h2><pre>./bin/fy --version
+./bin/fy --nobanner doctor --json</pre></section>
+<section><h2>2．启动工作台服务</h2><pre>mkdir -p "$HOME/fylite-cases"
+python3.14 tools/eq_delivery.py serve --personal-root "$HOME/fylite-cases" --backend direct --port 8765</pre><p>远端访问时建立本地 SSH 隧道：</p><pre>ssh -N -L 8765:127.0.0.1:8765 &lt;user&gt;@&lt;remote-host&gt;</pre><p>随后浏览器打开 <code>http://127.0.0.1:8765/fylite/</code>。</p></section>
+<section><h2>3．在个人目录运行 <code>EQ-B0-SOLOVEV</code></h2><p>在平衡页面选定网格（33 / 65 / 129）与个人保存路径（如 <code>~/fylite-cases/my-solovev/case.json</code>），另存后提交计算，并对照收敛残差、<code>fylite:trust_badge</code> 与解析参考值审查输出。</p></section>
+</html>

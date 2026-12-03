@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<!--
+  fyDIDA Air-Gapped Workbench (Single-File Offline HTML)
+  ======================================================
+  - 100% self-contained single-file HTML/CSS/Canvas/JS.
+  - Zero external <script src>, <link href>, web fonts, or fetch(http...) calls.
+  - Primary schema: fydida.door_record/1 + spo:ComputationPlan / fyo:ScenarioSpecification
+    + spo:ComputationRecord + IDS .fyo.jsonld bundle (equilibrium, core_profiles,
+    core_transport, core_sources), with backward compatibility for fydida.reconstruction/1.
+  - Enforces MEM-008 anti-leakage gate: Fit-Only [LOCKED] by default.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>fyDIDA Air-Gapped Workbench · Kinetic Equilibrium &amp; UQ Studio</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0f4c81;
+    --primary-soft: #e0effb;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 13.5px; line-height: 1.45;
+    overflow-x: hidden;
+  }
+  code, pre, .mono { font-family: var(--mono); font-size: 12px; }
+  .hidden { display: none !important; }
+
+  header.topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: #0b1623; color: #f8fafc;
+    padding: 10px 16px; border-bottom: 1px solid #1e293b;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: linear-gradient(135deg, #1d70b8, #0f766e);
+    color: #fff; font-weight: 700; padding: 5px 10px; border-radius: 6px;
+    font-size: 13px; letter-spacing: 0.3px; white-space: nowrap;
+  }
+  .brand-title { font-weight: 600; font-size: 14.5px; }
+  .brand-sub { font-size: 11px; color: #94a3b8; }
+
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-btn {
+    background: #172536; color: #cbd5e1; border: 1px solid #334155;
+    padding: 6px 11px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.5px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-btn:hover { background: #23374f; color: #fff; }
+  .nav-btn.active { background: #1d70b8; color: #fff; border-color: #60a5fa; }
+
+  .top-badges { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); border-color: #86efac; }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); border-color: #fcd34d; }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); border-color: #fca5a5; }
+  .pill-info { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+  .pill-lock { background: #064e3b; color: #6ee7b7; border-color: #10b981; }
+  .pill-unlock { background: #451a03; color: #fcd34d; border-color: #f59e0b; }
+
+  .btn {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover:not(:disabled) { background: #e2e8f0; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover:not(:disabled) { background: #0c3d68; }
+  .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .btn-teal:hover:not(:disabled) { background: #0b5c56; }
+  .btn-warn { background: #b45309; color: #fff; border-color: #92400e; }
+  .btn-warn:hover:not(:disabled) { background: #92400e; }
+  .btn-sm { padding: 3px 8px; font-size: 11.5px; }
+
+  .subbar {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .drop-zone {
+    border: 1.5px dashed #64748b; border-radius: 6px; padding: 5px 11px;
+    background: var(--surface-2); font-size: 12px; color: var(--muted);
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .drop-zone.dragover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+  main.container { max-width: 1540px; margin: 0 auto; padding: 14px 16px 36px; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; box-shadow: var(--shadow); margin-bottom: 14px; min-width: 0;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .panel h3 { margin: 12px 0 8px; font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-pre { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 14px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpi-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px;
+    padding: 9px 11px; min-width: 0;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  .kpi-val { font-size: 16px; font-weight: 700; font-family: var(--mono); margin-top: 2px; word-break: break-word; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 9px; }
+  .field { display: flex; flex-direction: column; gap: 3px; }
+  .field label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  select, input[type="text"], input[type="number"], textarea {
+    font-family: inherit; font-size: 12.5px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px;
+  }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; white-space: nowrap; }
+  th { background: var(--surface-2); font-weight: 600; color: var(--muted); position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+
+  .canvas-wrap {
+    border: 1px solid var(--border); border-radius: 6px; background: #ffffff;
+    padding: 6px; overflow: hidden;
+  }
+  canvas.plot-canvas { display: block; width: 100%; height: auto; }
+  .plotly-host { width: 100%; height: 350px; }
+  .code-box {
+    background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 6px;
+    overflow: auto; max-height: 240px; font-family: var(--mono); font-size: 11.5px; white-space: pre;
+  }
+  .alert {
+    padding: 10px 12px; border-radius: 6px; border: 1px solid; font-size: 12.5px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .alert-lock { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+  .alert-unlock { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+  .alert-info { background: var(--primary-soft); border-color: #93c5fd; color: #1e3a8a; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 90;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal {
+    background: var(--surface); border-radius: 10px; max-width: 580px; width: 100%;
+    padding: 18px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3); border: 1px solid var(--border);
+  }
+  @media (max-width: 980px) {
+    .grid-2, .grid-pre { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">fyDIDA Workbench</span>
+    <div>
+      <div class="brand-title">Air-Gapped Kinetic Equilibrium &amp; UQ Workbench</div>
+      <div class="brand-sub">Single-File Offline Studio · spo:ComputationPlan · fydida.door_record/1 · IDS .fyo.jsonld</div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Workbench Views">
+    <button id="tab-v1" class="nav-btn active" data-view="v1" type="button">View 1: Pre-Process</button>
+    <button id="tab-v2" class="nav-btn" data-view="v2" type="button">View 2: 2D Equilibrium</button>
+    <button id="tab-v3" class="nav-btn" data-view="v3" type="button">View 3: 1D Profiles + UQ</button>
+    <button id="tab-v4" class="nav-btn" data-view="v4" type="button">View 4: Identifiability &amp; Stage C/K</button>
+    <button id="tab-v5" class="nav-btn" data-view="v5" type="button">View 5: Provenance &amp; Audit</button>
+  </nav>
+  <div class="top-badges">
+    <a id="portal-link" href="/fylite/" class="pill pill-info" style="text-decoration:none;">← FyLite Portal</a>
+    <span id="trust-badge" class="pill pill-info">Trust: --</span>
+    <span id="airgap-badge" class="pill pill-info">Air-Gapped · Canvas 2D</span>
+    <span id="schema-badge" class="pill pill-ok">fydida.door_record/1</span>
+    <span id="mem008-badge" class="pill pill-lock">Fit-Only [LOCKED]</span>
+    <button id="btn-mem008-toggle" class="btn btn-sm btn-warn" type="button">Unlock Holdout</button>
+  </div>
+</header>
+
+<div class="subbar">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <label id="drop-zone" class="drop-zone" tabindex="0">
+      <span>+ Drop or Select Bundle (<code>plan.jsonld</code>, <code>record.jsonld</code>, <code>entry.fyo.jsonld</code>, IDS <code>*.fyo.jsonld</code>, legacy JSON)</span>
+      <input id="file-input" type="file" accept=".json,.jsonld,application/json,application/ld+json" multiple class="hidden" />
+    </label>
+    <button id="btn-open-paste" class="btn btn-sm" type="button">Paste JSON / Bundle</button>
+    <button id="btn-load-demo" class="btn btn-primary btn-sm" type="button">Load Built-in Demo</button>
+  </div>
+  <div id="bundle-summary" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);"></div>
+</div>
+
+<main class="container">
+  <div id="global-kpis" class="kpi-row"></div>
+
+  <!-- ==================== VIEW 1: PRE-PROCESS PLAN STUDIO ==================== -->
+  <section id="view-v1" class="view-section">
+    <div class="grid-pre">
+      <div>
+        <div class="panel">
+          <h2>View 1 · Pre-Process Fy Input Studio (<code>spo:ComputationPlan</code> / <code>fyo:ScenarioSpecification</code>)</h2>
+          <div class="form-grid">
+            <div class="field"><label>Plan ID</label><input id="plan-id" type="text" /></div>
+            <div class="field"><label>JSON-LD Type</label>
+              <select id="plan-type">
+                <option value="fyo:ScenarioSpecification">fyo:ScenarioSpecification</option>
+                <option value="spo:ComputationPlan">spo:ComputationPlan</option>
+              </select>
+            </div>
+            <div class="field"><label>Prescribed Code (<code>prescribes_code.id</code>)</label>
+              <select id="plan-code">
+                <option value="code/dida_assimilate">code/dida_assimilate</option>
+                <option value="code/dida_reconstruct">code/dida_reconstruct</option>
+                <option value="code/dida_uq">code/dida_uq</option>
+              </select>
+            </div>
+            <div class="field"><label>Device</label><input id="plan-device" type="text" /></div>
+            <div class="field"><label>Shot</label><input id="plan-shot" type="number" step="1" /></div>
+            <div class="field"><label>Time (ns)</label><input id="plan-time-ns" type="number" step="1" /></div>
+            <div class="field"><label>Basis</label>
+              <select id="plan-basis">
+                <option value="mtanh">mtanh</option>
+                <option value="bspline">bspline</option>
+                <option value="c1_hermite">c1_hermite</option>
+              </select>
+            </div>
+            <div class="field"><label>n_radial_basis</label><input id="plan-nbasis" type="number" min="2" max="32" step="1" /></div>
+            <div class="field"><label>Bootstrap Model</label>
+              <select id="plan-bs-model">
+                <option value="sauter">sauter</option>
+                <option value="redl">redl</option>
+              </select>
+            </div>
+            <div class="field"><label>Bootstrap Coupling</label>
+              <select id="plan-bs-coupling">
+                <option value="post_hoc">post_hoc</option>
+                <option value="picard">picard</option>
+              </select>
+            </div>
+            <div class="field"><label>Max Iterations</label><input id="plan-max-iter" type="number" min="1" step="1" /></div>
+            <div class="field"><label>Grad Tol</label><input id="plan-grad-tol" type="text" /></div>
+          </div>
+
+          <h3>Parameters (<code>parameters[]</code>: <code>sets_parameter</code> + <code>literal_value</code>)</h3>
+          <div id="plan-params-table" class="table-wrap"></div>
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <button id="btn-add-param" class="btn btn-sm" type="button">+ Add Parameter</button>
+          </div>
+
+          <h3>Inputs &amp; Observations Role Assignment (Fit vs Holdout)</h3>
+          <div id="plan-obs-counts" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;"></div>
+          <div id="plan-obs-table" class="table-wrap" style="max-height:310px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Plan Validation Status</h2>
+          <div id="plan-validation-badges" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+        <div class="panel">
+          <h2>Export <code>plan.jsonld</code> &amp; Raw JSON-LD Editor</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <button id="btn-export-plan" class="btn btn-primary" type="button">Export plan.jsonld</button>
+            <button id="btn-apply-plan-raw" class="btn btn-teal" type="button">Apply Raw JSON-LD</button>
+            <span id="plan-raw-status" style="font-size:12px;color:var(--muted);align-self:center;"></span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">CLI reference: <code id="plan-cli-ref">fy run plan.jsonld</code></div>
+          <textarea id="plan-raw-textarea" rows="16" class="mono" style="width:100%;font-size:11.5px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: 2D EQUILIBRIUM ==================== -->
+  <section id="view-v2" class="view-section hidden">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <h2 style="margin:0;">View 2 · 2D Equilibrium Heatmap, LCFS &amp; Diagnostic Chords (1:1 Physical Aspect)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <label for="eq-field-select" style="font-size:12px;font-weight:600;">2D Field:</label>
+          <select id="eq-field-select">
+            <option value="psi_N" selected>psi_N (Normalized Poloidal Flux from psi_wb)</option>
+            <option value="j_tor">j_tor (Toroidal Current Density j_tor_a_m2)</option>
+          </select>
+          <label style="font-size:12px;"><input id="eq-show-contours" type="checkbox" checked /> Flux Contours</label>
+          <label style="font-size:12px;"><input id="eq-show-lcfs" type="checkbox" checked /> LCFS</label>
+          <label style="font-size:12px;"><input id="eq-show-chords" type="checkbox" checked /> Chords</label>
+        </div>
+      </div>
+      <div class="grid-2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,0.6fr);">
+        <div class="canvas-wrap">
+          <canvas id="canvas-eq-2d" class="plot-canvas" width="760" height="540"></canvas>
+        </div>
+        <div>
+          <div id="eq-2d-kpis" class="kpi-row" style="grid-template-columns:1fr 1fr;"></div>
+          <h3>Diagnostic Chords &amp; Flux Landmarks</h3>
+          <div id="eq-chords-table" class="table-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== VIEW 3: 1D PROFILES + UQ + ENVELOPE ==================== -->
+  <section id="view-v3" class="view-section hidden">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <h2 style="margin:0;">View 3 · 1D Profiles, Simultaneous/Marginal 95% UQ &amp; Multi-Model Epistemic Envelope</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <label for="prof-1d-select" style="font-size:12px;font-weight:600;">Profile Quantity:</label>
+          <select id="prof-1d-select">
+            <option value="te" selected>T_e (eV) + UQ + Multi-Model Envelope</option>
+            <option value="ne">n_e (m^-3) + UQ + Multi-Model Envelope</option>
+            <option value="ti">T_i (eV) + UQ</option>
+            <option value="pressure_th_pa">p_th (Pa) + UQ</option>
+            <option value="q">q (Safety Factor)</option>
+            <option value="j_tor">j_tor (A/m^2)</option>
+            <option value="j_bootstrap">j_bootstrap (A/m^2) + Multi-Model Envelope</option>
+            <option value="j_ohmic">j_ohmic (A/m^2)</option>
+          </select>
+          <label for="mme-qty-select" style="font-size:12px;font-weight:600;">Envelope Qty:</label>
+          <select id="mme-qty-select">
+            <option value="te" selected>te</option>
+            <option value="ne">ne</option>
+            <option value="j_bootstrap">j_bootstrap</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="prof-uq-kpis" class="kpi-row"></div>
+
+      <div class="grid-2">
+        <div class="canvas-wrap">
+          <canvas id="canvas-prof-1d" class="plot-canvas" width="720" height="380"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas-prof-mme" class="plot-canvas" width="720" height="380"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="canvas-wrap">
+          <canvas id="canvas-prof-grad" class="plot-canvas" width="720" height="340"></canvas>
+        </div>
+        <div>
+          <h3>Multi-Model Ensemble Weights &amp; Holdout Status</h3>
+          <div id="mme-weights-table" class="table-wrap" style="margin-bottom:10px;"></div>
+          <div id="v3-mem008-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: IDENTIFIABILITY & STAGE C / K ==================== -->
+  <section id="view-v4" class="view-section hidden">
+    <div class="panel">
+      <h2>View 4 · Fisher Identifiability, UQ Convergence (NUTS / STL-ADVI), Stage C &amp; Stage K</h2>
+      <div id="v4-convergence-kpis" class="kpi-row"></div>
+      <div id="stage-c-kpis" class="kpi-row"></div>
+
+      <div class="grid-2">
+        <div class="canvas-wrap">
+          <canvas id="canvas-fisher-waterfall" class="plot-canvas" width="720" height="360"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas-fisher-shares" class="plot-canvas" width="720" height="360"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="canvas-wrap">
+          <canvas id="canvas-stage-c" class="plot-canvas" width="720" height="360"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas-stage-k" class="plot-canvas" width="720" height="360"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div>
+          <h3>Fisher Eigen-Directions &amp; Parameter Contraction</h3>
+          <div id="fisher-params-table" class="table-wrap" style="max-height:260px;overflow-y:auto;"></div>
+        </div>
+        <div>
+          <h3>Stage K Conservative Transport Global Residuals</h3>
+          <div id="stage-k-residuals" class="kpi-row" style="grid-template-columns:repeat(3,1fr);"></div>
+          <div id="uq-advi-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 5: PROVENANCE, QUALIFICATION & MEM-008 ==================== -->
+  <section id="view-v5" class="view-section hidden">
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Provenance (<code>record.jsonld</code>) &amp; Carried State</h2>
+        <div id="record-provenance-box" class="table-wrap"></div>
+      </div>
+      <div class="panel">
+        <h2>Shot Qualification Ledger &amp; Negative Controls</h2>
+        <div id="qualification-box" class="table-wrap"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Fit Observations (<code>observations_fit</code>)</h2>
+      <div id="obs-fit-table" class="table-wrap" style="max-height:300px;overflow-y:auto;"></div>
+    </div>
+
+    <div class="panel">
+      <h2>MEM-008 Holdout Verification Gate (<code>schur_holdout</code> &amp; <code>observations_holdout</code>)</h2>
+      <div id="mem008-holdout-panel"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Paste JSON / Bundle Modal -->
+<div id="paste-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:700px;">
+    <h3 style="margin-top:0;">Paste Fy JSON-LD Document or Bundle Object</h3>
+    <p style="font-size:12px;color:var(--muted);margin-top:4px;">
+      Paste either a single JSON document (<code>plan.jsonld</code>, <code>entry.fyo.jsonld</code>, <code>record.jsonld</code>, IDS <code>.fyo.jsonld</code>, or legacy <code>fydida.reconstruction/1</code>)
+      OR a bundle object <code>{"plan":..., "record":..., "entry":..., "equilibrium":..., "core_profiles":..., "core_transport":..., "core_sources":...}</code>.
+    </p>
+    <textarea id="paste-textarea" rows="12" class="mono" style="width:100%;"></textarea>
+    <div id="paste-err" style="color:var(--danger);font-size:12px;margin-top:6px;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button id="btn-paste-cancel" class="btn" type="button">Cancel</button>
+      <button id="btn-paste-apply" class="btn btn-primary" type="button">Load Pasted JSON</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEM-008 Anti-Leakage Unlock Modal -->
+<div id="unlock-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unlock-modal-title">
+  <div class="modal">
+    <h3 id="unlock-modal-title" style="margin-top:0;">MEM-008 Anti-Leakage Gate: Unlock Holdout Audit?</h3>
+    <p style="font-size:12.5px;line-height:1.55;">
+      The workbench is currently in <strong>Fit-Only [LOCKED]</strong> mode, hiding <code>schur_holdout</code> conditional chi-square,
+      conditional innovations, and <code>observations_holdout</code> predictions.
+      Only unlock for read-only verification after model hyperparameters and priors are frozen.
+    </p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button id="btn-cancel-unlock" class="btn" type="button">Keep [LOCKED]</button>
+      <button id="btn-confirm-unlock" class="btn btn-warn" type="button">Unlock Holdout [UNLOCKED]</button>
+    </div>
+  </div>
+</div>
+<script defer src="/fylite/eq/ui/assets/vendor/plotly-basic.min.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+
+  function fmtNum(v, digits = 4) {
+    if (v === null || v === undefined || v === "") return "-";
+    const n = Number(v);
+    if (!Number.isFinite(n)) return String(v);
+    if (n === 0) return "0";
+    const abs = Math.abs(n);
+    if (abs >= 1e5 || abs < 1e-3) return n.toExponential(Math.max(2, digits - 1));
+    return Number(n.toPrecision(digits)).toString();
+  }
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function cloneJson(o) {
+    return JSON.parse(JSON.stringify(o));
+  }
+
+  function downloadJson(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/ld+json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  }
+
+  const state = {
+    activeView: "v1",
+    holdoutUnlocked: false,
+    schemaLabel: "fydida.door_record/1",
+    plan: null,
+    record: null,
+    entry: null,
+    doorRecord: null,
+    ids: { equilibrium: null, core_profiles: null, core_transport: null, core_sources: null }
+  };
+
+  function buildDemoBundle() {
+    const nr = 25, nz = 25, n1d = 21, nTr = 13;
+    const grid_r_m = Array.from({ length: nr }, (_, i) => 1.25 + (1.45 * i) / (nr - 1));
+    const grid_z_m = Array.from({ length: nz }, (_, j) => -0.75 + (1.5 * j) / (nz - 1));
+    const r0 = 2.02, z0 = 0.0, a0 = 0.61, kappa = 1.15;
+    const psi_wb = [], j_tor_a_m2 = [];
+    const psi2d = [], j2d = [];
+    for (let ir = 0; ir < nr; ir++) {
+      const rowP = [], rowJ = [];
+      for (let iz = 0; iz < nz; iz++) {
+        const dr = (grid_r_m[ir] - r0) / a0, dz = (grid_z_m[iz] - z0) / (a0 * kappa);
+        const r2 = dr * dr + dz * dz;
+        const p = 0.54 - 0.56 * r2;
+        const j = r2 <= 1.0 ? 5.95e5 * Math.pow(1 - r2, 1.3) : 0.0;
+        psi_wb.push(p); j_tor_a_m2.push(j);
+        rowP.push(p); rowJ.push(j);
+      }
+      psi2d.push(rowP); j2d.push(rowJ);
+    }
+    const lcfs_r_m = [], lcfs_z_m = [];
+    for (let k = 0; k < 64; k++) {
+      const th = (2 * Math.PI * k) / 64;
+      lcfs_r_m.push(r0 + a0 * Math.cos(th));
+      lcfs_z_m.push(z0 + a0 * kappa * Math.sin(th));
+    }
+    const rho = Array.from({ length: n1d }, (_, i) => i / (n1d - 1));
+    const psiNorm = rho.map((x) => x * x);
+    const neMean = rho.map((x) => 4.2e19 * (1 - 0.85 * Math.pow(x, 2.2)) + 0.45e19);
+    const teMean = rho.map((x) => 2500 * Math.pow(1 - 0.92 * x * x, 1.5) + 45);
+    const tiMean = teMean.map((v) => v * 0.74);
+    const pThMean = rho.map((_, i) => neMean[i] * (teMean[i] + tiMean[i]) * 1.602176634e-19);
+    const qProf = rho.map((x) => 2.1 + 1.95 * Math.pow(x, 2.2));
+    const jBootS = rho.map((x) => 5.6e5 * Math.exp(-Math.pow((x - 0.25) / 0.22, 2)) + 9e4 * Math.exp(-Math.pow((x - 0.82) / 0.1, 2)));
+    const jBootR = jBootS.map((v, i) => v * (1.06 - 0.05 * Math.sin(i * 0.4)));
+    const jOhm = rho.map((x) => 1.1e6 * Math.pow(1 - x * x, 1.8) + 2000);
+    const jDriven = rho.map((x) => 1.5e5 * (1 - 0.9 * x));
+    const jTor1d = rho.map((_, i) => 0.45 * jOhm[i] + 0.35 * jBootS[i] + 0.2 * jDriven[i]);
+    const mkUq = (arr, frac) => ({
+      nominal_probability: 0.95, draw_count: 80, empirical_simultaneous_mass: 0.95,
+      mean: arr,
+      marginal_lower: arr.map((v) => v * (1 - frac)),
+      marginal_upper: arr.map((v) => v * (1 + frac)),
+      simultaneous_lower: arr.map((v) => v * (1 - frac * 1.45)),
+      simultaneous_upper: arr.map((v) => v * (1 + frac * 1.45))
+    });
+    const mkMme = (arr, ids, w) => {
+      const ale = arr.map((v) => Math.abs(v) * 0.045);
+      const epi = arr.map((v) => Math.abs(v) * 0.032);
+      const tot = arr.map((_, i) => Math.hypot(ale[i], epi[i]));
+      return {
+        model_ids: ids, normalized_weights: w, ensemble_mean: arr,
+        aleatoric_std: ale, epistemic_std: epi, total_std: tot,
+        envelope_lower_95: arr.map((v, i) => v - 1.96 * tot[i]),
+        envelope_upper_95: arr.map((v, i) => v + 1.96 * tot[i])
+      };
+    };
+    const rhoTr = Array.from({ length: nTr }, (_, i) => i / (nTr - 1));
+    const planObs = [
+      { id: "ip", family: "magnetics", role: "fit", measured: 300000, sigma: 8000, unit: "A" },
+      { id: "bp-out", family: "magnetics", role: "fit", measured: -0.08, sigma: 0.02, unit: "T" },
+      { id: "chord-ne", family: "interferometer", role: "fit", measured: 3.4e19, sigma: 2e18, unit: "m^-2" },
+      { id: "chord-pol", family: "polarimeter", role: "fit", measured: -0.03, sigma: 0.015, unit: "rad" },
+      { id: "ts-te-0", family: "thomson_scattering", role: "fit", measured: 2400, sigma: 120, unit: "eV" },
+      { id: "ts-ne-0", family: "thomson_scattering", role: "fit", measured: 4.0e19, sigma: 2e18, unit: "m^-3" },
+      { id: "cxrs-ti-0", family: "charge_exchange", role: "fit", measured: 1800, sigma: 108, unit: "eV" },
+      { id: "holdout-te-05", family: "thomson_scattering", role: "holdout", measured: 1450, sigma: 80, unit: "eV" }
+    ];
+    const plan = {
+      "@context": { "@version": 1.1, fyo: "https://fusion-yun.github.io/fyo/latest/", spo: "https://fusion-yun.github.io/spo/latest/" },
+      id: "plan/demo_door_uq",
+      type: "fyo:ScenarioSpecification",
+      prescribes_code: { id: "code/dida_uq", type: "spo:Code" },
+      parameters: [
+        { type: "spo:ParameterSetting", sets_parameter: "setting#coupled_m_d_k", literal_value: true },
+        { type: "spo:ParameterSetting", sets_parameter: "setting#bootstrap_coupling", literal_value: "post_hoc" },
+        { type: "spo:ParameterSetting", sets_parameter: "setting#uq_method", literal_value: "multi_chain_nuts" },
+        { type: "spo:ParameterSetting", sets_parameter: "setting#nuts_draws", literal_value: 40 },
+        { type: "spo:ParameterSetting", sets_parameter: "setting#nuts_chains", literal_value: 2 }
+      ],
+      inputs: [{
+        type: "spo:PortBinding",
+        binds_port: { type: "spo:PortDefinition", port_name: "request", port_direction: "in" },
+        bound_to: {
+          device: "synthetic-tok", shot: 99001, time_ns: 4200000000, basis: "mtanh", n_radial_basis: 6,
+          coupled_m_d_k: true, bootstrap_model: "sauter", bootstrap_coupling: "post_hoc",
+          max_iterations: 5, grad_tol: 1e-3, observations: planObs
+        }
+      }]
+    };
+    const record = {
+      id: "run/demo-door-uq", type: "spo:ComputationRecord", run_state: "succeeded",
+      started_at: "2026-11-29T11:50:27Z", ended_at: "2026-11-29T11:52:35Z",
+      executed_code: { id: "code/dida_uq", type: "spo:Code", name: "fylite", comment: "kernel entry dida_uq" },
+      environment: { app_version: "0.0.1", platform: "linux", kernel_sha256: "demo-sha256" },
+      "fylite:state": { code: "code/dida_uq", entry: "dida_uq", documents: { equilibrium: "equilibrium.fyo.jsonld", core_profiles: "core_profiles.fyo.jsonld" } }
+    };
+    const entry = {
+      "@id": "run/demo-door-uq/entry", "@type": "fyo:entry",
+      record: {
+        schema: "fydida.door_record/1", device: "synthetic-tok", shot: 99001, time_ns: 4200000000,
+        basis: "mtanh", uq_method: "multi_chain_nuts", mem008_fit_only_locked: true,
+        stages: { converged: true, iterations: 5, normalized_gradient: 1.4e-4, adjoint_chord_grad_norm: 12.4 },
+        observations_fit: planObs.filter((o) => o.role === "fit").map((o, i) => ({
+          ...o, predicted: o.measured * (1 + (i % 2 === 0 ? 0.015 : -0.02)), irls_weight: 1.0,
+          whitened_residual: (i % 2 === 0 ? -0.4 : 0.7), outlier_flagged: false
+        })),
+        observations_holdout: planObs.filter((o) => o.role === "holdout").map((o) => ({
+          ...o, predicted: 1525, irls_weight: 1.0, whitened_residual: -0.9375, outlier_flagged: false
+        })),
+        outliers: [],
+        qualification: {
+          device: "synthetic-tok", shot: 99001, time_ns: 4200000000,
+          stages: [
+            { stage: "M", status: "qualified", qualified_inputs: ["eq-synth"], blocking_reasons: [] },
+            { stage: "D", status: "qualified", qualified_inputs: ["magnetics", "thomson_scattering", "interferometer", "polarimeter", "charge_exchange"], blocking_reasons: [] },
+            { stage: "K", status: "qualified", qualified_inputs: ["external_heating_and_particle_sources"], blocking_reasons: [] }
+          ],
+          negative_controls: [{ id: "mem008_holdout_zero_leakage", passed: true, detail: "fit_rows=7, holdout_rows=1" }]
+        },
+        fisher_identifiability: {
+          parameter_count: 10, effective_dof: 7.42, total_fisher_trace: 48200.5, condition_number_posterior: 9420.1,
+          directions: [
+            { index: 0, eigenvalue: 26500, dof_contribution: 0.999, dominant_parameter: "te/p1", classification: "data_identifiable" },
+            { index: 1, eigenvalue: 13200, dof_contribution: 0.998, dominant_parameter: "ti/p1", classification: "data_identifiable" },
+            { index: 2, eigenvalue: 3100, dof_contribution: 0.994, dominant_parameter: "ne/p1", classification: "data_identifiable" },
+            { index: 3, eigenvalue: 620, dof_contribution: 0.96, dominant_parameter: "te/ped", classification: "data_identifiable" },
+            { index: 4, eigenvalue: 110, dof_contribution: 0.88, dominant_parameter: "ne/ped", classification: "data_identifiable" },
+            { index: 5, eigenvalue: 18, dof_contribution: 0.72, dominant_parameter: "ti/ped", classification: "weakly_identifiable" },
+            { index: 6, eigenvalue: 2.8, dof_contribution: 0.45, dominant_parameter: "eq/p_scale", classification: "weakly_identifiable" },
+            { index: 7, eigenvalue: 0.55, dof_contribution: 0.25, dominant_parameter: "eq/ff_scale", classification: "prior_dominated" },
+            { index: 8, eigenvalue: 0.14, dof_contribution: 0.11, dominant_parameter: "ne/sol", classification: "prior_dominated" },
+            { index: 9, eigenvalue: 0.04, dof_contribution: 0.058, dominant_parameter: "ti/sol", classification: "prior_dominated" }
+          ],
+          diagnostic_shares: [
+            { diagnostic_name: "thomson_scattering", fisher_trace: 33100, share_fraction: 0.687, dof_trace: 4.8 },
+            { diagnostic_name: "charge_exchange", fisher_trace: 14800, share_fraction: 0.307, dof_trace: 2.3 },
+            { diagnostic_name: "interferometer", fisher_trace: 220, share_fraction: 0.0046, dof_trace: 0.2 },
+            { diagnostic_name: "magnetics", fisher_trace: 80, share_fraction: 0.0017, dof_trace: 0.12 }
+          ],
+          parameters: [
+            { name: "te/p1", prior_std: 0.5, posterior_std: 0.014, variance_contraction_fraction: 0.999, active_bound_clamped: false },
+            { name: "ti/p1", prior_std: 0.5, posterior_std: 0.021, variance_contraction_fraction: 0.998, active_bound_clamped: false },
+            { name: "ne/p1", prior_std: 0.5, posterior_std: 0.032, variance_contraction_fraction: 0.996, active_bound_clamped: false },
+            { name: "eq/ff_scale", prior_std: 0.5, posterior_std: 0.44, variance_contraction_fraction: 0.22, active_bound_clamped: false }
+          ]
+        },
+        uq: {
+          method_label: "multi_chain_nuts",
+          nuts: { r_hat_max: 1.04, ess_bulk_min: 112.0, ess_tail_min: 74.5, mean_accept_rate: 0.87, total_divergences: 0, retained_draws_per_chain: 40 },
+          schur_holdout: { fit_count: 7, holdout_count: 1, conditional_chi_square: 0.879, degrees_of_freedom: 1, reduced_chi_square: 0.879, conditional_innovation: [-0.9375] }
+        },
+        multi_model_envelope: {
+          te: mkMme(teMean, ["mtanh+sauter", "bspline+sauter", "c1_hermite+sauter"], [0.85, 0.09, 0.06]),
+          ne: mkMme(neMean, ["mtanh+sauter", "bspline+sauter", "c1_hermite+sauter"], [0.85, 0.09, 0.06]),
+          j_bootstrap: mkMme(jBootS, ["mtanh+sauter", "mtanh+redl", "bspline+sauter"], [0.45, 0.45, 0.10])
+        },
+        stage_c_closure: {
+          model_used: "sauter1999", coupling_mode: "post_hoc", converged: true, iterations: 0, final_residual_rel: 0.0,
+          i_total_a: 300000, i_bootstrap_a: 128055, i_bootstrap_sauter_a: 128055, i_bootstrap_redl_a: 140203,
+          i_ohmic_a: 138697, i_driven_a: 33248, bootstrap_fraction: 0.427, non_inductive_fraction: 0.538, v_loop_v: 0.151,
+          j_bootstrap_sauter_a_m2: jBootS, j_bootstrap_redl_a_m2: jBootR, j_ohmic_a_m2: jOhm, j_driven_a_m2: jDriven
+        },
+        transport_balance: {
+          present: true, cell_rho_n: rhoTr.slice(0, -1),
+          d_n_m2_s: rhoTr.map(() => 0.05),
+          chi_e_m2_s: rhoTr.map((x) => 0.08 + 1.6 * Math.pow(x, 1.5)),
+          chi_i_m2_s: rhoTr.map((x) => 0.06 + 1.15 * Math.pow(x, 1.5)),
+          particle_global_residual: -1.2e18, electron_heat_global_residual: -4.2e4, ion_heat_global_residual: -2.1e4
+        },
+        profiles_uq: {
+          rho_n: rho, ne: mkUq(neMean, 0.055), te: mkUq(teMean, 0.06), ti: mkUq(tiMean, 0.075), pressure_th_pa: mkUq(pThMean, 0.08)
+        },
+        equilibrium_2d: { grid_r_m, grid_z_m, psi_wb, j_tor_a_m2, lcfs_r_m, lcfs_z_m },
+        chords: [
+          { id: "chord-ne", family: "interferometer", role: "fit", r1: 1.3, z1: 0.0, r2: 2.7, z2: 0.0 },
+          { id: "chord-pol", family: "polarimeter", role: "fit", r1: 1.3, z1: 0.08, r2: 2.7, z2: 0.08 }
+        ]
+      }
+    };
+    const equilibrium = {
+      "@type": "fyo:equilibrium",
+      time_slice: [{
+        profiles_2d: [{ grid: { dim1: grid_r_m, dim2: grid_z_m }, psi: psi2d, j_tor: j2d }],
+        profiles_1d: { psi: [0.54, -0.02], psi_norm: [0, 1], q: [2.1, 4.05] },
+        boundary: { outline: { r: lcfs_r_m, z: lcfs_z_m } }
+      }]
+    };
+    const core_profiles = {
+      "@type": "fyo:core_profiles",
+      profiles_1d: [{
+        grid: { psi_norm: psiNorm, rho_tor_norm: rho },
+        electrons: { density: neMean, temperature: teMean },
+        t_i_average: tiMean, pressure_thermal: pThMean, q: qProf,
+        j_tor: jTor1d, j_bootstrap: jBootS, j_ohmic: jOhm, j_non_inductive: jBootS.map((v, i) => v + jDriven[i])
+      }]
+    };
+    const core_transport = {
+      "@type": "fyo:core_transport",
+      profiles_1d: {
+        grid_d: { rho_tor_norm: rhoTr },
+        electrons: { particles: { d: rhoTr.map(() => 0.05) }, energy: { d: rhoTr.map((x) => 0.08 + 1.6 * Math.pow(x, 1.5)) } },
+        total_ion_energy: { d: rhoTr.map((x) => 0.06 + 1.15 * Math.pow(x, 1.5)) }
+      }
+    };
+    const core_sources = {
+      "@type": "fyo:core_sources",
+      profiles_1d: { grid: { psi_norm: psiNorm }, electrons: { energy: rho.map((x) => 1.8e5 * (1 - 0.9 * x)) }, j_parallel: jDriven }
+    };
+    return { plan, record, entry, equilibrium, core_profiles, core_transport, core_sources };
+  }
+  // === Canvas 2D Charting Engine (100% Air-Gapped, Zero External Dependencies) ===
+  function setupCanvas(canvasId) {
+    const c = $(canvasId);
+    if (!c) return null;
+    const w = c.width || 720, h = c.height || 360;
+    const ctx = c.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    return { c, ctx, w, h };
+  }
+
+  function niceTicks(minV, maxV, count = 5) {
+    if (!Number.isFinite(minV) || !Number.isFinite(maxV)) return [0, 1];
+    if (Math.abs(maxV - minV) < 1e-18) return [minV - 1, minV, minV + 1];
+    const span = maxV - minV;
+    const rawStep = span / Math.max(2, count);
+    const pow10 = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const frac = rawStep / pow10;
+    const niceFrac = frac <= 1.2 ? 1 : frac <= 2.5 ? 2 : frac <= 5.5 ? 5 : 10;
+    const step = niceFrac * pow10;
+    const start = Math.ceil(minV / step) * step;
+    const ticks = [];
+    for (let v = start; v <= maxV + 1e-9 * step; v += step) ticks.push(Number(v.toPrecision(8)));
+    return ticks.length ? ticks : [minV, maxV];
+  }
+
+  function drawAxesFrame(ctx, box, xMin, xMax, yMin, yMax, title, xLabel, yLabel, hideXTicks = false) {
+    const { x, y, w, h } = box;
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+    ctx.font = "11px ui-monospace, Menlo, Consolas, monospace";
+    const xTicks = hideXTicks ? [] : niceTicks(xMin, xMax, 5);
+    const yTicks = niceTicks(yMin, yMax, 5);
+    const sx = (v) => x + ((v - xMin) / (xMax - xMin || 1)) * w;
+    const sy = (v) => y + h - ((v - yMin) / (yMax - yMin || 1)) * h;
+    for (const xt of xTicks) {
+      const px = sx(xt);
+      if (px < x - 1 || px > x + w + 1) continue;
+      ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px, y + h); ctx.stroke();
+      ctx.fillStyle = "#475569"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(fmtNum(xt, 3), px, y + h + 5);
+    }
+    for (const yt of yTicks) {
+      const py = sy(yt);
+      if (py < y - 1 || py > y + h + 1) continue;
+      ctx.beginPath(); ctx.moveTo(x, py); ctx.lineTo(x + w, py); ctx.stroke();
+      ctx.fillStyle = "#475569"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(fmtNum(yt, 3), x - 6, py);
+    }
+    ctx.strokeStyle = "#64748b";
+    ctx.strokeRect(x, y, w, h);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText(title || "", x, 10);
+    ctx.font = "11.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillStyle = "#334155";
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    ctx.fillText(xLabel || "", x + w / 2, y + h + 34);
+    ctx.save();
+    ctx.translate(14, y + h / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText(yLabel || "", 0, 0);
+    ctx.restore();
+    return { sx, sy };
+  }
+
+  function drawLegend(ctx, items, startX, startY) {
+    ctx.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    let cx = startX, cy = startY;
+    for (const it of items) {
+      const tw = ctx.measureText(it.label).width + 26;
+      if (cx + tw > 700) { cx = startX; cy += 16; }
+      ctx.fillStyle = it.color;
+      if (it.band) {
+        ctx.globalAlpha = 0.25; ctx.fillRect(cx, cy + 1, 14, 10); ctx.globalAlpha = 1;
+        ctx.strokeStyle = it.color; ctx.strokeRect(cx, cy + 1, 14, 10);
+      } else {
+        ctx.fillRect(cx, cy + 5, 14, 3);
+      }
+      ctx.fillStyle = "#1e293b"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillText(it.label, cx + 18, cy);
+      cx += tw;
+    }
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = String(hex || "#0f4c81").replace("#", "");
+    const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");
+    const r = parseInt(full.slice(0, 2), 16) || 15;
+    const g = parseInt(full.slice(2, 4), 16) || 76;
+    const b = parseInt(full.slice(4, 6), 16) || 129;
+    return `rgba(${r},${g},${b},${alpha ?? 0.16})`;
+  }
+
+  function ensurePlotlyHost(canvasId, canvas) {
+    const hostId = `${canvasId}-plotly`;
+    let host = $(hostId);
+    if (!host && canvas && canvas.parentNode) {
+      host = document.createElement("div");
+      host.id = hostId;
+      host.className = "plotly-host";
+      canvas.parentNode.insertBefore(host, canvas);
+    }
+    return host;
+  }
+
+  function drawLineChart(canvasId, { title, xLabel, yLabel, bands = [], series = [], refLines = [] }) {
+    const canvas = $(canvasId);
+    const plotly = window.Plotly;
+    if (plotly && typeof plotly.react === "function" && canvas) {
+      const host = ensurePlotlyHost(canvasId, canvas);
+      if (host) {
+        canvas.style.display = "none";
+        host.style.display = "block";
+        const traces = [];
+        for (const b of bands) {
+          if (!b?.x || !b?.lo || !b?.hi) continue;
+          const n = Math.min(b.x.length, b.lo.length, b.hi.length);
+          const bx = [], blo = [], bhi = [];
+          for (let i = 0; i < n; i++) {
+            if (Number.isFinite(b.x[i]) && Number.isFinite(b.lo[i]) && Number.isFinite(b.hi[i])) {
+              bx.push(b.x[i]); blo.push(b.lo[i]); bhi.push(b.hi[i]);
+            }
+          }
+          if (bx.length < 2) continue;
+          traces.push({
+            x: bx, y: bhi, type: "scatter", mode: "lines",
+            line: { width: 0, color: b.color || "#0f4c81" },
+            hoverinfo: "skip", showlegend: false, name: `${b.label || "Band"} upper`,
+          });
+          traces.push({
+            x: bx, y: blo, type: "scatter", mode: "lines",
+            line: { width: 0, color: b.color || "#0f4c81" },
+            fill: "tonexty", fillcolor: hexToRgba(b.color || "#0f4c81", b.alpha ?? 0.16),
+            name: b.label || "Uncertainty Band",
+          });
+        }
+        for (const s of series) {
+          if (!s?.x || !s?.y) continue;
+          const n = Math.min(s.x.length, s.y.length);
+          const sxVals = [], syVals = [];
+          for (let i = 0; i < n; i++) {
+            if (Number.isFinite(s.x[i]) && Number.isFinite(s.y[i])) {
+              sxVals.push(s.x[i]); syVals.push(s.y[i]);
+            }
+          }
+          if (!sxVals.length) continue;
+          const trace = {
+            x: sxVals, y: syVals, type: "scatter",
+            mode: s.markers ? "lines+markers" : "lines",
+            name: s.label || yLabel,
+            line: { color: s.color || "#0f4c81", width: s.width || 2.2, dash: s.dash?.length ? "dash" : "solid" },
+          };
+          if (s.markers) trace.marker = { size: 5 };
+          traces.push(trace);
+        }
+        const shapes = refLines
+          .filter((rl) => rl.y !== undefined || rl.x !== undefined)
+          .map((rl) => rl.y !== undefined
+            ? { type: "line", xref: "paper", x0: 0, x1: 1, yref: "y", y0: rl.y, y1: rl.y, line: { color: rl.color || "#94a3b8", width: 1.2, dash: "dot" } }
+            : { type: "line", xref: "x", x0: rl.x, x1: rl.x, yref: "paper", y0: 0, y1: 1, line: { color: rl.color || "#94a3b8", width: 1.2, dash: "dot" } });
+        plotly.react(host, traces, {
+          title: { text: title || "", font: { size: 13 } },
+          margin: { l: 60, r: 16, t: 44, b: 68 },
+          paper_bgcolor: "#ffffff",
+          plot_bgcolor: "#ffffff",
+          hovermode: "x unified",
+          xaxis: { title: xLabel || "", gridcolor: "#e2e8f0" },
+          yaxis: { title: yLabel || "", gridcolor: "#e2e8f0" },
+          legend: { orientation: "h", y: -0.28 },
+          shapes,
+        }, { responsive: true, displaylogo: false });
+        return;
+      }
+    }
+    const existingHost = $(`${canvasId}-plotly`);
+    if (existingHost) existingHost.style.display = "none";
+    if (canvas) canvas.style.display = "block";
+    const setup = setupCanvas(canvasId);
+    if (!setup) return;
+    const { ctx, w, h } = setup;
+    const box = { x: 68, y: 46, w: w - 92, h: h - 92 };
+    const xs = [], ys = [];
+    for (const b of bands) {
+      if (!b?.x || !b?.lo || !b?.hi) continue;
+      for (let i = 0; i < b.x.length; i++) {
+        if (Number.isFinite(b.x[i])) xs.push(b.x[i]);
+        if (Number.isFinite(b.lo[i])) ys.push(b.lo[i]);
+        if (Number.isFinite(b.hi[i])) ys.push(b.hi[i]);
+      }
+    }
+    for (const s of series) {
+      if (!s?.x || !s?.y) continue;
+      for (let i = 0; i < Math.min(s.x.length, s.y.length); i++) {
+        if (Number.isFinite(s.x[i]) && Number.isFinite(s.y[i])) { xs.push(s.x[i]); ys.push(s.y[i]); }
+      }
+    }
+    if (!xs.length || !ys.length) {
+      ctx.fillStyle = "#64748b"; ctx.font = "13px sans-serif";
+      ctx.fillText(`${title || "Chart"}: No finite data`, 32, h / 2);
+      return;
+    }
+    let xMin = Math.min(...xs), xMax = Math.max(...xs);
+    let yMin = Math.min(...ys), yMax = Math.max(...ys);
+    if (xMin === xMax) { xMin -= 0.5; xMax += 0.5; }
+    if (yMin === yMax) { yMin -= 1; yMax += 1; }
+    const padY = (yMax - yMin) * 0.07;
+    yMin -= padY; yMax += padY;
+    const { sx, sy } = drawAxesFrame(ctx, box, xMin, xMax, yMin, yMax, title, xLabel, yLabel);
+
+    ctx.save();
+    ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+    for (const rl of refLines) {
+      ctx.strokeStyle = rl.color || "#94a3b8";
+      ctx.setLineDash(rl.dash || [4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      if (rl.y !== undefined) { ctx.moveTo(box.x, sy(rl.y)); ctx.lineTo(box.x + box.w, sy(rl.y)); }
+      if (rl.x !== undefined) { ctx.moveTo(sx(rl.x), box.y); ctx.lineTo(sx(rl.x), box.y + box.h); }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    for (const b of bands) {
+      const n = Math.min(b.x.length, b.lo.length, b.hi.length);
+      if (n < 2) continue;
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const px = sx(b.x[i]), py = sy(b.hi[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      for (let i = n - 1; i >= 0; i--) ctx.lineTo(sx(b.x[i]), sy(b.lo[i]));
+      ctx.closePath();
+      ctx.fillStyle = b.color || "#0f4c81";
+      ctx.globalAlpha = b.alpha ?? 0.16;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    for (const s of series) {
+      const n = Math.min(s.x.length, s.y.length);
+      if (n < 1) continue;
+      ctx.strokeStyle = s.color || "#0f4c81";
+      ctx.lineWidth = s.width || 2.2;
+      ctx.setLineDash(s.dash || []);
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < n; i++) {
+        if (!Number.isFinite(s.x[i]) || !Number.isFinite(s.y[i])) continue;
+        const px = sx(s.x[i]), py = sy(s.y[i]);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (s.markers) {
+        ctx.fillStyle = s.color || "#0f4c81";
+        for (let i = 0; i < n; i++) {
+          if (!Number.isFinite(s.x[i]) || !Number.isFinite(s.y[i])) continue;
+          ctx.beginPath(); ctx.arc(sx(s.x[i]), sy(s.y[i]), 2.6, 0, 2 * Math.PI); ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+    const legItems = [
+      ...bands.filter((b) => b.label).map((b) => ({ label: b.label, color: b.color || "#0f4c81", band: true })),
+      ...series.filter((s) => s.label).map((s) => ({ label: s.label, color: s.color || "#0f4c81" }))
+    ];
+    drawLegend(ctx, legItems, box.x, 27);
+  }
+
+  function drawBarChart(canvasId, { title, yLabel, labels = [], values = [], colors = [], overlay = null }) {
+    const setup = setupCanvas(canvasId);
+    if (!setup) return;
+    const { ctx, w, h } = setup;
+    const rotateLbls = values.length > 6;
+    const box = { x: 68, y: 46, w: w - 92, h: h - (rotateLbls ? 114 : 92) };
+    if (!values.length) {
+      ctx.fillStyle = "#64748b"; ctx.font = "13px sans-serif";
+      ctx.fillText(`${title || "Bar Chart"}: No data`, 32, h / 2);
+      return;
+    }
+    let yMin = Math.min(0, ...values.filter(Number.isFinite));
+    let yMax = Math.max(0, ...values.filter(Number.isFinite));
+    if (yMin === yMax) { yMin -= 1; yMax += 1; }
+    const pad = (yMax - yMin) * 0.1;
+    if (yMin < 0) yMin -= pad;
+    yMax += pad;
+    const { sy } = drawAxesFrame(ctx, box, 0, values.length, yMin, yMax, title, "", yLabel, true);
+    const yZero = sy(0);
+    const slotW = box.w / values.length;
+    const barW = Math.max(4, Math.min(48, slotW * 0.68));
+    values.forEach((v, i) => {
+      if (!Number.isFinite(v)) return;
+      const bx = box.x + (i + 0.5) * slotW - barW / 2;
+      const yv = sy(v);
+      const top = Math.min(yZero, yv), bh = Math.max(2, Math.abs(yZero - yv));
+      ctx.fillStyle = colors[i] || "#0f4c81";
+      ctx.fillRect(bx, top, barW, bh);
+      ctx.fillStyle = "#334155";
+      ctx.font = "10px ui-monospace, monospace";
+      const lbl = String(labels[i] ?? i).slice(0, rotateLbls ? 10 : 14);
+      const lx = box.x + (i + 0.5) * slotW;
+      const ly = box.y + box.h + 7;
+      if (rotateLbls) {
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(-0.58);
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(lbl, 0, 0);
+        ctx.restore();
+      } else {
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(lbl, lx, ly);
+      }
+    });
+    if (overlay && overlay.values && overlay.values.length === values.length) {
+      const oMax = Math.max(1e-9, ...overlay.values.filter(Number.isFinite));
+      ctx.strokeStyle = overlay.color || "#b91c1c";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      overlay.values.forEach((ov, i) => {
+        const px = box.x + (i + 0.5) * slotW;
+        const py = box.y + box.h - (ov / oMax) * box.h * 0.9;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      drawLegend(ctx, [{ label: overlay.label || "Overlay", color: overlay.color || "#b91c1c" }], box.x, 27);
+    }
+  }
+  function colormapRgb(t, diverging) {
+    const c = Math.max(0, Math.min(1, t));
+    if (diverging) {
+      if (c < 0.5) {
+        const s = c * 2;
+        return [Math.round(25 + 220 * s), Math.round(70 + 175 * s), Math.round(170 + 75 * s)];
+      }
+      const s = (c - 0.5) * 2;
+      return [Math.round(245 - 55 * s), Math.round(245 - 195 * s), Math.round(245 - 210 * s)];
+    }
+    // Sequential YlGnBu-like (gold -> teal -> deep navy)
+    if (c < 0.5) {
+      const s = c * 2;
+      return [Math.round(12 + 30 * s), Math.round(35 + 125 * s), Math.round(95 + 65 * s)];
+    }
+    const s = (c - 0.5) * 2;
+    return [Math.round(42 + 205 * s), Math.round(160 + 68 * s), Math.round(160 - 95 * s)];
+  }
+
+  function drawEquilibrium2D(canvasId, { gridR, gridZ, mat, psiNMat, fieldMode, lcfsR, lcfsZ, chords, axisR, axisZ, showContours, showLcfs, showChords }) {
+    const setup = setupCanvas(canvasId);
+    if (!setup) return;
+    const { ctx, w, h } = setup;
+    if (!gridR?.length || !gridZ?.length || !mat?.length) {
+      ctx.fillStyle = "#64748b"; ctx.font = "13px sans-serif";
+      ctx.fillText("No 2D equilibrium grid loaded", 32, h / 2);
+      return;
+    }
+    const rMin = gridR[0], rMax = gridR[gridR.length - 1];
+    const zMin = gridZ[0], zMax = gridZ[gridZ.length - 1];
+    const dR = Math.max(1e-6, rMax - rMin), dZ = Math.max(1e-6, zMax - zMin);
+    const maxW = w - 150, maxH = h - 88;
+    const scale = Math.min(maxW / dR, maxH / dZ);
+    const pw = Math.max(60, Math.round(dR * scale));
+    const ph = Math.max(60, Math.round(dZ * scale));
+    const box = { x: 66, y: 42, w: pw, h: ph };
+
+    let vMin = Infinity, vMax = -Infinity;
+    for (const row of mat) for (const v of row) if (Number.isFinite(v)) { vMin = Math.min(vMin, v); vMax = Math.max(vMax, v); }
+    const diverging = fieldMode === "j_tor";
+    if (diverging) {
+      const m = Math.max(Math.abs(vMin), Math.abs(vMax), 1e-9);
+      vMin = -m; vMax = m;
+    } else if (fieldMode === "psi_N") {
+      vMin = Math.min(0, vMin); vMax = Math.max(1.2, Math.min(2.5, vMax));
+    }
+    const title = fieldMode === "j_tor" ? "2D Toroidal Current Density j_tor (A/m^2) + LCFS" : "2D Normalized Poloidal Flux psi_N + LCFS & Chords";
+    const { sx, sy } = drawAxesFrame(ctx, box, rMin, rMax, zMin, zMax, title, "R (m)", "Z (m)");
+
+    // Bilinear heatmap via offscreen canvas
+    const off = document.createElement("canvas");
+    off.width = pw; off.height = ph;
+    const octx = off.getContext("2d");
+    const img = octx.createImageData(pw, ph);
+    const nr = gridR.length, nz = gridZ.length;
+    for (let py = 0; py < ph; py++) {
+      const zVal = zMax - (py / Math.max(1, ph - 1)) * dZ;
+      const fz = ((zVal - zMin) / dZ) * (nz - 1);
+      const iz0 = Math.max(0, Math.min(nz - 2, Math.floor(fz)));
+      const tz = fz - iz0;
+      for (let px = 0; px < pw; px++) {
+        const rVal = rMin + (px / Math.max(1, pw - 1)) * dR;
+        const fr = ((rVal - rMin) / dR) * (nr - 1);
+        const ir0 = Math.max(0, Math.min(nr - 2, Math.floor(fr)));
+        const tr = fr - ir0;
+        const v00 = mat[ir0][iz0], v10 = mat[ir0 + 1][iz0], v01 = mat[ir0][iz0 + 1], v11 = mat[ir0 + 1][iz0 + 1];
+        const v = (1 - tr) * (1 - tz) * v00 + tr * (1 - tz) * v10 + (1 - tr) * tz * v01 + tr * tz * v11;
+        const t = vMax > vMin ? (v - vMin) / (vMax - vMin) : 0.5;
+        const [cr, cg, cb] = colormapRgb(t, diverging);
+        const offIdx = (py * pw + px) * 4;
+        img.data[offIdx] = cr; img.data[offIdx + 1] = cg; img.data[offIdx + 2] = cb; img.data[offIdx + 3] = 235;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.drawImage(off, box.x, box.y);
+
+    // Marching squares contours on psiNMat
+    ctx.save();
+    ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+    if (showContours && psiNMat) {
+      const levels = [0.15, 0.3, 0.5, 0.7, 0.85, 1.0];
+      ctx.strokeStyle = diverging ? "rgba(15,23,42,0.45)" : "rgba(255,255,255,0.65)";
+      ctx.lineWidth = 1.1;
+      for (const lvl of levels) {
+        ctx.beginPath();
+        for (let ir = 0; ir < nr - 1; ir++) {
+          for (let iz = 0; iz < nz - 1; iz++) {
+            const p0 = psiNMat[ir][iz], p1 = psiNMat[ir + 1][iz], p2 = psiNMat[ir + 1][iz + 1], p3 = psiNMat[ir][iz + 1];
+            const pts = [];
+            const interp = (a, b, rA, zA, rB, zB) => {
+              if ((a < lvl && b >= lvl) || (b < lvl && a >= lvl)) {
+                const f = (lvl - a) / (b - a || 1e-12);
+                pts.push([rA + f * (rB - rA), zA + f * (zB - zA)]);
+              }
+            };
+            interp(p0, p1, gridR[ir], gridZ[iz], gridR[ir + 1], gridZ[iz]);
+            interp(p1, p2, gridR[ir + 1], gridZ[iz], gridR[ir + 1], gridZ[iz + 1]);
+            interp(p2, p3, gridR[ir + 1], gridZ[iz + 1], gridR[ir], gridZ[iz + 1]);
+            interp(p3, p0, gridR[ir], gridZ[iz + 1], gridR[ir], gridZ[iz]);
+            if (pts.length >= 2) { ctx.moveTo(sx(pts[0][0]), sy(pts[0][1])); ctx.lineTo(sx(pts[1][0]), sy(pts[1][1])); }
+          }
+        }
+        ctx.stroke();
+      }
+    }
+    if (showLcfs && lcfsR?.length > 2 && lcfsZ?.length > 2) {
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i < lcfsR.length; i++) {
+        const px = sx(lcfsR[i]), py = sy(lcfsZ[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+    if (showChords && chords?.length) {
+      for (const ch of chords) {
+        if (!state.holdoutUnlocked && ch.role === "holdout") continue;
+        ctx.strokeStyle = ch.family === "polarimeter" ? "#f59e0b" : "#10b981";
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([6, 3]);
+        ctx.beginPath();
+        ctx.moveTo(sx(ch.r1), sy(ch.z1));
+        ctx.lineTo(sx(ch.r2), sy(ch.z2));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const lx = Math.max(box.x + 8, sx(ch.r1) + 14);
+        const ly = sy(ch.z1) - 5;
+        ctx.font = "bold 10.5px ui-monospace, monospace";
+        ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+        ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 3;
+        ctx.strokeText(ch.id, lx, ly);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText(ch.id, lx, ly);
+      }
+    }
+    if (Number.isFinite(axisR) && Number.isFinite(axisZ)) {
+      const ax = sx(axisR), ay = sy(axisZ);
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ax - 6, ay); ctx.lineTo(ax + 6, ay); ctx.moveTo(ax, ay - 6); ctx.lineTo(ax, ay + 6); ctx.stroke();
+      ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(ax - 6, ay); ctx.lineTo(ax + 6, ay); ctx.moveTo(ax, ay - 6); ctx.lineTo(ax, ay + 6); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Colorbar
+    const cbX = box.x + box.w + 14, cbW = 16;
+    for (let y = 0; y < box.h; y++) {
+      const [cr, cg, cb] = colormapRgb(1 - y / Math.max(1, box.h - 1), diverging);
+      ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+      ctx.fillRect(cbX, box.y + y, cbW, 1);
+    }
+    ctx.strokeStyle = "#64748b"; ctx.strokeRect(cbX, box.y, cbW, box.h);
+    ctx.fillStyle = "#334155"; ctx.font = "10.5px ui-monospace, monospace"; ctx.textAlign = "left";
+    ctx.fillText(fmtNum(vMax, 3), cbX + cbW + 5, box.y + 4);
+    ctx.fillText(fmtNum(0.5 * (vMin + vMax), 3), cbX + cbW + 5, box.y + box.h / 2);
+    ctx.fillText(fmtNum(vMin, 3), cbX + cbW + 5, box.y + box.h - 6);
+  }
+  // === Bundle Ingestion & Legacy Compatibility ===
+  function parseIfString(x) {
+    if (typeof x === "string") return JSON.parse(x);
+    return x || null;
+  }
+
+  function normalizeLegacyReconstruction(d) {
+    const k = d.stages?.K || d.stages?.D || d.stages?.M || {};
+    const prod = k.product || d.stages?.D?.product || d.stages?.M?.product || {};
+    const map = prod.map || {};
+    const prof = k.estimated_profiles || d.stages?.D?.estimated_profiles || {};
+    const rho = prof.electron_temperature?.rho_n || prof.electron_density?.rho_n || [];
+    const mkUq = (item) => item?.values ? ({
+      mean: item.values,
+      marginal_lower: item.uq_95?.marginal?.lower || item.uq_95?.marginal_lower || item.values,
+      marginal_upper: item.uq_95?.marginal?.upper || item.uq_95?.marginal_upper || item.values,
+      simultaneous_lower: item.uq_95?.simultaneous?.lower || item.uq_95?.simultaneous_lower || item.values,
+      simultaneous_upper: item.uq_95?.simultaneous?.upper || item.uq_95?.simultaneous_upper || item.values
+    }) : null;
+    const neo = k.neoclassical || {};
+    const tp = k.transport_profiles || {};
+    return {
+      schema: d.schema || "fydida.reconstruction/1",
+      device: d.device || d.metadata?.device || "legacy-device",
+      shot: d.shot ?? d.metadata?.shot ?? 0,
+      time_ns: d.time_ns ?? Math.round((d.time_s || 0) * 1e9),
+      basis: d.basis || "legacy",
+      uq_method: "legacy",
+      mem008_fit_only_locked: true,
+      stages: { converged: k.status === "converged", iterations: k.iterations ?? 0, normalized_gradient: k.normalized_gradient ?? 0 },
+      observations_fit: (k.observations || []).flatMap((blk) => (blk.target || []).map((m, i) => ({
+        id: blk.channel_ids?.[i] || `${blk.id}-${i}`, family: blk.id, role: "fit", measured: m,
+        predicted: blk.prediction?.[i], sigma: blk.sigma?.[i], whitened_residual: blk.whitened_residual?.[i],
+        irls_weight: blk.robust_weights?.[i] ?? 1.0, unit: blk.units?.[i] || ""
+      }))),
+      observations_holdout: (d.independent_holdout?.observations || []).map((o, i) => ({
+        id: o.id || `holdout-${i}`, family: o.family || "holdout", role: "holdout",
+        measured: o.measured, predicted: o.predicted, sigma: o.sigma, whitened_residual: o.whitened_residual, unit: o.unit || ""
+      })),
+      qualification: { device: d.device, shot: d.shot, stages: [], negative_controls: [] },
+      stage_c_closure: {
+        model_used: neo.model_used || "sauter1999", coupling_mode: neo.coupling_mode || "legacy",
+        i_total_a: neo.i_total_a ?? 0, i_bootstrap_a: neo.i_bootstrap_a ?? 0,
+        i_bootstrap_sauter_a: neo.i_bootstrap_sauter_a ?? neo.i_bootstrap_a ?? 0,
+        i_bootstrap_redl_a: neo.i_bootstrap_redl_a ?? neo.i_bootstrap_a ?? 0,
+        i_ohmic_a: neo.i_ohmic_a ?? 0, i_driven_a: neo.i_driven_a ?? 0,
+        bootstrap_fraction: neo.bootstrap_fraction ?? 0,
+        j_bootstrap_sauter_a_m2: neo.j_bootstrap_sauter_a_m2 || [], j_bootstrap_redl_a_m2: neo.j_bootstrap_redl_a_m2 || [],
+        j_ohmic_a_m2: neo.j_ohmic_a_m2 || [], j_driven_a_m2: neo.j_driven_a_m2 || []
+      },
+      transport_balance: {
+        present: Boolean(tp.rho_n),
+        cell_rho_n: tp.rho_n || [],
+        d_n_m2_s: tp.d_n_m2_s || [],
+        chi_e_m2_s: tp.chi_e_m2_s || tp.chi_eff_m2_s || [],
+        chi_i_m2_s: tp.chi_i_m2_s || []
+      },
+      profiles_uq: {
+        rho_n: rho, ne: mkUq(prof.electron_density), te: mkUq(prof.electron_temperature),
+        ti: mkUq(prof.ion_temperature), pressure_th_pa: mkUq(prof.total_pressure)
+      },
+      equilibrium_2d: {
+        grid_r_m: map.grid_r || [], grid_z_m: map.grid_z || [],
+        psi_wb: Array.isArray(map.psi_2d?.[0]) ? map.psi_2d.flat() : (map.psi_2d || []),
+        j_tor_a_m2: Array.isArray(map.j_tor_2d_a_m2?.[0]) ? map.j_tor_2d_a_m2.flat() : (map.j_tor_2d_a_m2 || []),
+        lcfs_r_m: prod.boundary?.r || [], lcfs_z_m: prod.boundary?.z || []
+      },
+      chords: []
+    };
+  }
+
+  window.loadFyBundle = function loadFyBundle(bundle) {
+    if (!bundle || typeof bundle !== "object") throw new Error("Bundle must be an object");
+    if (bundle.plan !== undefined) state.plan = parseIfString(bundle.plan);
+    if (bundle.record !== undefined) state.record = parseIfString(bundle.record);
+    if (bundle.entry !== undefined) state.entry = parseIfString(bundle.entry);
+    if (bundle.equilibrium !== undefined) state.ids.equilibrium = parseIfString(bundle.equilibrium);
+    if (bundle.core_profiles !== undefined) state.ids.core_profiles = parseIfString(bundle.core_profiles);
+    if (bundle.core_transport !== undefined) state.ids.core_transport = parseIfString(bundle.core_transport);
+    if (bundle.core_sources !== undefined) state.ids.core_sources = parseIfString(bundle.core_sources);
+
+    const entRec = state.entry?.record || (state.entry?.schema === "fydida.door_record/1" ? state.entry : null);
+    if (entRec) {
+      state.doorRecord = entRec;
+      state.schemaLabel = entRec.schema || "fydida.door_record/1";
+    } else if (bundle.reconstruction) {
+      const leg = parseIfString(bundle.reconstruction);
+      state.doorRecord = normalizeLegacyReconstruction(leg);
+      state.schemaLabel = leg.schema || "fydida.reconstruction/1";
+    }
+    state.holdoutUnlocked = false;
+    updateAll();
+    return { schema: state.schemaLabel, mem008Locked: !state.holdoutUnlocked };
+  };
+
+  function ingestDocument(doc) {
+    if (!doc || typeof doc !== "object") return;
+    if (doc.plan || doc.entry || doc.record || doc.equilibrium || doc.core_profiles) {
+      window.loadFyBundle(doc);
+      return;
+    }
+    const tp = doc["@type"] || doc.type;
+    if (tp === "fyo:ScenarioSpecification" || tp === "spo:ComputationPlan") {
+      state.plan = doc;
+    } else if (tp === "spo:ComputationRecord") {
+      state.record = doc;
+    } else if (tp === "fyo:entry" || doc.schema === "fydida.door_record/1" || doc.record?.schema === "fydida.door_record/1") {
+      state.entry = doc;
+      state.doorRecord = doc.record || doc;
+      state.schemaLabel = state.doorRecord.schema || "fydida.door_record/1";
+      state.holdoutUnlocked = false;
+    } else if (tp === "fyo:equilibrium") {
+      state.ids.equilibrium = doc;
+    } else if (tp === "fyo:core_profiles") {
+      state.ids.core_profiles = doc;
+    } else if (tp === "fyo:core_transport") {
+      state.ids.core_transport = doc;
+    } else if (tp === "fyo:core_sources") {
+      state.ids.core_sources = doc;
+    } else if (doc.schema === "fydida.reconstruction/1" || doc.stages?.M || doc.stages?.D || doc.stages?.K) {
+      state.doorRecord = normalizeLegacyReconstruction(doc);
+      state.schemaLabel = doc.schema || "fydida.reconstruction/1";
+      state.holdoutUnlocked = false;
+    }
+    updateAll();
+  }
+
+  function updateMem008UI() {
+    const b = $("mem008-badge"), btn = $("btn-mem008-toggle");
+    if (state.holdoutUnlocked) {
+      b.className = "pill pill-unlock";
+      b.textContent = "Holdout [UNLOCKED]";
+      btn.textContent = "Lock Fit-Only";
+    } else {
+      b.className = "pill pill-lock";
+      b.textContent = "Fit-Only [LOCKED]";
+      btn.textContent = "Unlock Holdout";
+    }
+  }
+
+  function resolveTrustSummary(r) {
+    const tb = state.entry?.record?.["fylite:trust_badge"] || state.record?.["fylite:trust_badge"] || r?.trust_badge;
+    if (tb && tb.schema === "fylite.trust-badge/1") {
+      const st = String(tb.status || "caution");
+      const pillClass = st === "verified" ? "pill-ok" : (st === "degraded" ? "pill-danger" : "pill-warn");
+      const dom = tb.domain?.extrapolation_flag ? "extrapolated" : "in-domain";
+      const cons = tb.conservation?.conserved === true ? "conserved" : "check";
+      const bm = (tb.benchmark?.revalidation_commit || tb.benchmark?.reference_kernel_commit || "").slice(0, 12);
+      return {
+        pillClass,
+        pillText: `Trust: ${st.toUpperCase()} · ${tb.tier || "-"}`,
+        cardValue: `${st.toUpperCase()} (${tb.tier || "-"})`,
+        cardSub: `${cons} · ${dom}${bm ? ` · ${bm}` : ""}`,
+      };
+    }
+    if (!r) return { pillClass: "pill-info", pillText: "Trust: --", cardValue: "-", cardSub: "No bundle loaded" };
+    const consErr = r.max_relative_conservation_error;
+    const consOk = typeof consErr === "number" ? consErr < 1e-12 : (r.converged !== false);
+    const causalBad = r.causal_audit && (r.causal_audit.strict_violation === true || r.causal_audit.warning === true);
+    const st = !consOk ? "degraded" : (causalBad || r.converged === false ? "caution" : "verified");
+    const pillClass = st === "verified" ? "pill-ok" : (st === "degraded" ? "pill-danger" : "pill-warn");
+    const consLabel = typeof consErr === "number" ? `rel_err=${fmtNum(consErr, 2)}` : (r.converged ? "converged" : "unconverged");
+    const causalLabel = r.causal_audit ? `causal=${r.causal_audit.strict_violation ? "blocked" : (r.causal_audit.warning ? "warn" : "ok")}` : "door_record";
+    return {
+      pillClass,
+      pillText: `Trust: ${st.toUpperCase()}`,
+      cardValue: st.toUpperCase(),
+      cardSub: `${consLabel} · ${causalLabel}`,
+    };
+  }
+
+  function renderGlobalKpis() {
+    const r = state.doorRecord;
+    const trust = resolveTrustSummary(r);
+    if ($("trust-badge")) {
+      $("trust-badge").className = `pill ${trust.pillClass}`;
+      $("trust-badge").textContent = trust.pillText;
+    }
+    $("schema-badge").textContent = state.schemaLabel || "plan.jsonld";
+    const parts = [
+      ["plan", Boolean(state.plan)], ["record", Boolean(state.record)], ["entry", Boolean(state.entry)],
+      ["eq", Boolean(state.ids.equilibrium)], ["cp", Boolean(state.ids.core_profiles)],
+      ["ct", Boolean(state.ids.core_transport)], ["cs", Boolean(state.ids.core_sources)]
+    ].map(([k, ok]) => `<span class="pill ${ok ? "pill-ok" : "pill-info"}">${k}</span>`).join(" ");
+    $("bundle-summary").innerHTML = parts;
+    if (!r && !state.entry?.record?.["fylite:trust_badge"]) { $("global-kpis").innerHTML = ""; return; }
+    const fitN = r?.observations_fit?.length ?? 0;
+    const holdN = r?.observations_holdout?.length ?? 0;
+    const dofEff = r?.fisher_identifiability?.effective_dof;
+    const rHat = r?.uq?.nuts?.r_hat_max;
+    const cards = [["Trust Badge", trust.cardValue, trust.cardSub]];
+    if (r) {
+      cards.push(
+        ["Device / Shot", `${r.device || "-"} #${r.shot ?? "-"}`, `t = ${fmtNum((r.time_ns || 0) * 1e-9, 4)} s`],
+        ["Basis / UQ", `${r.basis || "-"}`, `uq=${r.uq_method || "-"}`],
+        ["Observations", `Fit=${fitN} · Holdout=${holdN}`, `${(r.outliers || []).length} outliers flagged`],
+        ["DoF_eff", dofEff !== undefined ? `${fmtNum(dofEff, 4)} / ${r.fisher_identifiability?.parameter_count ?? "-"}` : "-", "Fisher Effective DoF"],
+        ["R-hat", rHat !== undefined ? fmtNum(rHat, 4) : (r.uq?.stl_advi ? `ADVI ${r.uq.stl_advi.converged ? "OK" : "WAIT"}` : "-"), "UQ Convergence"],
+        ["I_total / f_bs", r.stage_c_closure ? `${fmtNum(r.stage_c_closure.i_total_a / 1e3, 4)} kA` : "-", r.stage_c_closure ? `f_bs = ${fmtNum((r.stage_c_closure.bootstrap_fraction || 0) * 100, 3)}%` : "Stage C"]
+      );
+    }
+    $("global-kpis").innerHTML = cards.map(([k, v, s]) =>
+      `<div class="kpi-card"><div class="kpi-label">${escHtml(k)}</div><div class="kpi-val">${escHtml(v)}</div><div class="kpi-sub">${escHtml(s)}</div></div>`
+    ).join("");
+  }
+  // === View 1: Pre-Process plan.jsonld Studio ===
+  function ensurePlanObject() {
+    if (!state.plan) {
+      state.plan = buildDemoBundle().plan;
+    }
+    if (!Array.isArray(state.plan.parameters)) state.plan.parameters = [];
+    if (!Array.isArray(state.plan.inputs) || !state.plan.inputs.length) {
+      state.plan.inputs = [{ type: "spo:PortBinding", binds_port: { type: "spo:PortDefinition", port_name: "request", port_direction: "in" }, bound_to: { observations: [] } }];
+    }
+    if (!state.plan.inputs[0].bound_to) state.plan.inputs[0].bound_to = { observations: [] };
+    if (!Array.isArray(state.plan.inputs[0].bound_to.observations)) state.plan.inputs[0].bound_to.observations = [];
+    return state.plan;
+  }
+
+  function validatePlan(p) {
+    const bt = p.inputs?.[0]?.bound_to || {};
+    const obs = bt.observations || [];
+    const fitObs = obs.filter((o) => (o.role || "fit") === "fit");
+    const holdObs = obs.filter((o) => o.role === "holdout");
+    const fitIds = new Set(fitObs.map((o) => o.id));
+    const overlap = holdObs.filter((o) => fitIds.has(o.id));
+    const badSigma = obs.filter((o) => !(Number(o.sigma) > 0));
+    const allowedCodes = ["code/dida_assimilate", "code/dida_reconstruct", "code/dida_uq"];
+    const codeId = p.prescribes_code?.id || "";
+    const checks = [
+      ["JSON-LD Type", ["fyo:ScenarioSpecification", "spo:ComputationPlan"].includes(p.type), `type=${p.type || "missing"}`],
+      ["Prescribed Code", allowedCodes.includes(codeId), `code=${codeId || "missing"}`],
+      ["Parameters[]", p.parameters.every((pr) => pr.sets_parameter && pr.literal_value !== undefined), `${p.parameters.length} parameter settings`],
+      ["Fit / Holdout Disjoint", overlap.length === 0 && fitObs.length > 0, `fit=${fitObs.length}, holdout=${holdObs.length}, overlap=${overlap.length}`],
+      ["Positive Observation Sigmas", badSigma.length === 0, badSigma.length ? `${badSigma.length} invalid sigma` : "all sigma > 0"],
+      ["Basis & Solver Tol", Boolean(bt.basis) && Number(bt.grad_tol) > 0 && Number(bt.max_iterations) >= 1, `basis=${bt.basis || "-"}, grad_tol=${bt.grad_tol ?? "-"}`]
+    ];
+    return { checks, fitCount: fitObs.length, holdoutCount: holdObs.length, totalCount: obs.length, allOk: checks.every((c) => c[1]) };
+  }
+
+  function renderPreProcess() {
+    const p = ensurePlanObject();
+    const bt = p.inputs[0].bound_to;
+    $("plan-id").value = p.id || "";
+    $("plan-type").value = ["fyo:ScenarioSpecification", "spo:ComputationPlan"].includes(p.type) ? p.type : "fyo:ScenarioSpecification";
+    const cid = p.prescribes_code?.id || "code/dida_uq";
+    if ([...$("plan-code").options].some((o) => o.value === cid)) $("plan-code").value = cid;
+    $("plan-device").value = bt.device || "";
+    $("plan-shot").value = bt.shot ?? "";
+    $("plan-time-ns").value = bt.time_ns ?? "";
+    if ([...$("plan-basis").options].some((o) => o.value === bt.basis)) $("plan-basis").value = bt.basis;
+    $("plan-nbasis").value = bt.n_radial_basis ?? "";
+    if ([...$("plan-bs-model").options].some((o) => o.value === bt.bootstrap_model)) $("plan-bs-model").value = bt.bootstrap_model;
+    if ([...$("plan-bs-coupling").options].some((o) => o.value === bt.bootstrap_coupling)) $("plan-bs-coupling").value = bt.bootstrap_coupling;
+    $("plan-max-iter").value = bt.max_iterations ?? "";
+    $("plan-grad-tol").value = bt.grad_tol ?? "";
+
+    const pRows = p.parameters.map((pr, i) => `<tr>
+      <td><input data-pidx="${i}" class="plan-param-key mono" type="text" value="${escHtml(pr.sets_parameter || "")}" style="width:210px;" /></td>
+      <td><input data-pidx="${i}" class="plan-param-val mono" type="text" value="${escHtml(JSON.stringify(pr.literal_value))}" style="width:160px;" /></td>
+      <td><button data-pidx="${i}" class="btn btn-sm plan-param-del" type="button">Remove</button></td>
+    </tr>`).join("");
+    $("plan-params-table").innerHTML = `<table><thead><tr><th>sets_parameter</th><th>literal_value (JSON)</th><th>Action</th></tr></thead><tbody>${pRows || '<tr><td colspan="3">No parameters</td></tr>'}</tbody></table>`;
+
+    const obs = bt.observations || [];
+    const val = validatePlan(p);
+    $("plan-obs-counts").innerHTML = `
+      <span id="plan-fit-count" class="pill pill-ok">Fit: ${val.fitCount}</span>
+      <span id="plan-holdout-count" class="pill pill-warn">Holdout: ${val.holdoutCount}</span>
+      <span id="plan-total-count" class="pill pill-info">Total Obs: ${val.totalCount}</span>
+    `;
+    const oRows = obs.map((o, i) => {
+      const role = o.role || "fit";
+      return `<tr>
+        <td class="mono">${escHtml(o.id)}</td>
+        <td>${escHtml(o.family)}</td>
+        <td class="mono">${fmtNum(o.measured, 4)}</td>
+        <td class="mono">${fmtNum(o.sigma, 3)}</td>
+        <td>${escHtml(o.unit || "-")}</td>
+        <td><button data-oidx="${i}" class="btn btn-sm plan-obs-role ${role === "holdout" ? "btn-warn" : "btn-teal"}" type="button">${escHtml(role)}</button></td>
+      </tr>`;
+    }).join("");
+    $("plan-obs-table").innerHTML = `<table><thead><tr><th>ID</th><th>Family</th><th>Measured</th><th>Sigma</th><th>Unit</th><th>Role (Click to Toggle)</th></tr></thead><tbody>${oRows}</tbody></table>`;
+
+    $("plan-validation-badges").innerHTML =
+      `<div class="pill ${val.allOk ? "pill-ok" : "pill-danger"}" style="align-self:flex-start;">${val.allOk ? "PLAN VALID" : "VALIDATION ISSUES"}</div>` +
+      val.checks.map(([name, ok, detail]) =>
+        `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:6px;padding:6px 9px;background:var(--surface-2);">
+          <span><strong>${escHtml(name)}</strong><br/><span style="font-size:11px;color:var(--muted);">${escHtml(detail)}</span></span>
+          <span class="pill ${ok ? "pill-ok" : "pill-danger"}">${ok ? "PASS" : "FAIL"}</span>
+        </div>`
+      ).join("");
+    $("plan-raw-textarea").value = JSON.stringify(p, null, 2);
+  }
+
+  // === View 2: 2D Equilibrium ===
+  function renderView2() {
+    const r = state.doorRecord;
+    const eq = state.ids.equilibrium?.time_slice?.[0];
+    const e2d = r?.equilibrium_2d;
+    const gridR = e2d?.grid_r_m || eq?.profiles_2d?.[0]?.grid?.dim1 || [];
+    const gridZ = e2d?.grid_z_m || eq?.profiles_2d?.[0]?.grid?.dim2 || [];
+    const nr = gridR.length, nz = gridZ.length;
+
+    const to2d = (flat, nested) => {
+      if (nested?.length === nr && nested[0]?.length === nz) return nested;
+      if (!flat?.length || !nr || !nz) return null;
+      const out = [];
+      for (let ir = 0; ir < nr; ir++) out.push(flat.slice(ir * nz, (ir + 1) * nz));
+      return out;
+    };
+    const psiRaw = to2d(e2d?.psi_wb, eq?.profiles_2d?.[0]?.psi);
+    const jRaw = to2d(e2d?.j_tor_a_m2, eq?.profiles_2d?.[0]?.j_tor);
+
+    let psiAxis = eq?.profiles_1d?.psi?.[0];
+    let psiBnd = eq?.profiles_1d?.psi?.[eq?.profiles_1d?.psi?.length - 1];
+    let axisR = NaN, axisZ = NaN;
+    if (psiRaw) {
+      let bestP = -Infinity, bestR = 0, bestZ = 0;
+      for (let ir = 0; ir < nr; ir++) for (let iz = 0; iz < nz; iz++) {
+        if (psiRaw[ir][iz] > bestP) { bestP = psiRaw[ir][iz]; bestR = gridR[ir]; bestZ = gridZ[iz]; }
+      }
+      axisR = bestR; axisZ = bestZ;
+      if (!Number.isFinite(psiAxis)) psiAxis = bestP;
+      if (!Number.isFinite(psiBnd)) psiBnd = 0;
+    }
+    const denom = Math.abs((psiBnd ?? 0) - (psiAxis ?? 1)) > 1e-12 ? (psiBnd - psiAxis) : 1;
+    const psiNMat = psiRaw ? psiRaw.map((row) => row.map((v) => (v - psiAxis) / denom)) : null;
+
+    const fieldMode = $("eq-field-select").value || "psi_N";
+    const mat = fieldMode === "j_tor" && jRaw ? jRaw : psiNMat;
+    const lcfsR = e2d?.lcfs_r_m || eq?.boundary?.outline?.r || [];
+    const lcfsZ = e2d?.lcfs_z_m || eq?.boundary?.outline?.z || [];
+    const chords = r?.chords || [];
+
+    drawEquilibrium2D("canvas-eq-2d", {
+      gridR, gridZ, mat, psiNMat, fieldMode, lcfsR, lcfsZ, chords, axisR, axisZ,
+      showContours: $("eq-show-contours").checked,
+      showLcfs: $("eq-show-lcfs").checked,
+      showChords: $("eq-show-chords").checked
+    });
+
+    const maxJ = jRaw ? Math.max(...jRaw.flat().map(Math.abs)) : 0;
+    const rMinL = lcfsR.length ? Math.min(...lcfsR) : NaN, rMaxL = lcfsR.length ? Math.max(...lcfsR) : NaN;
+    const zMinL = lcfsZ.length ? Math.min(...lcfsZ) : NaN, zMaxL = lcfsZ.length ? Math.max(...lcfsZ) : NaN;
+    const rGeo = 0.5 * (rMinL + rMaxL), aMin = 0.5 * (rMaxL - rMinL);
+    const kappa = aMin > 0 ? (0.5 * (zMaxL - zMinL)) / aMin : NaN;
+
+    $("eq-2d-kpis").innerHTML = [
+      ["Grid (R x Z)", `${nr} x ${nz}`, `R=[${fmtNum(gridR[0],3)}, ${fmtNum(gridR[nr-1],3)}]`],
+      ["Magnetic Axis", `(${fmtNum(axisR,3)}, ${fmtNum(axisZ,3)}) m`, `psi_ax=${fmtNum(psiAxis,4)} Wb`],
+      ["LCFS R_geo / a", `${fmtNum(rGeo,3)} / ${fmtNum(aMin,3)} m`, `kappa=${fmtNum(kappa,3)}`],
+      ["Peak |j_tor|", `${fmtNum(maxJ / 1e3, 4)} kA/m^2`, `psi_bnd=${fmtNum(psiBnd,4)} Wb`]
+    ].map(([k, v, s]) =>
+      `<div class="kpi-card"><div class="kpi-label">${escHtml(k)}</div><div class="kpi-val">${escHtml(v)}</div><div class="kpi-sub">${escHtml(s)}</div></div>`
+    ).join("");
+
+    const cRows = chords.map((ch) => {
+      const hidden = !state.holdoutUnlocked && ch.role === "holdout";
+      return `<tr>
+        <td class="mono">${escHtml(ch.id)}</td>
+        <td>${escHtml(ch.family)}</td>
+        <td>${escHtml(ch.role)}</td>
+        <td class="mono">${hidden ? "[LOCKED]" : `(${fmtNum(ch.r1,3)}, ${fmtNum(ch.z1,3)}) -> (${fmtNum(ch.r2,3)}, ${fmtNum(ch.z2,3)})`}</td>
+      </tr>`;
+    }).join("");
+    $("eq-chords-table").innerHTML = `<table><thead><tr><th>Chord ID</th><th>Family</th><th>Role</th><th>Endpoints (R,Z) m</th></tr></thead><tbody>${cRows || '<tr><td colspan="4">No chords</td></tr>'}</tbody></table>`;
+  }
+  // === View 3: 1D Profiles + UQ + Multi-Model Envelope + Te/Ti Gradients ===
+  function computeNormGrad(rho, vals) {
+    if (!rho?.length || !vals?.length || rho.length !== vals.length) return [];
+    const n = rho.length;
+    return vals.map((v, i) => {
+      const i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1);
+      const dRho = rho[i1] - rho[i0];
+      if (!(Math.abs(dRho) > 1e-12) || !(Math.abs(v) > 1e-9)) return 0;
+      return -(vals[i1] - vals[i0]) / (dRho * v);
+    });
+  }
+
+  function renderView3() {
+    const r = state.doorRecord;
+    const cp = state.ids.core_profiles?.profiles_1d?.[0];
+    const puq = r?.profiles_uq || {};
+    const rho = puq.rho_n || cp?.grid?.rho_tor_norm || [];
+    const qty = $("prof-1d-select").value || "te";
+    const mmeQty = $("mme-qty-select").value || "te";
+
+    const cpMap = {
+      ne: cp?.electrons?.density,
+      te: cp?.electrons?.temperature,
+      ti: cp?.t_i_average,
+      pressure_th_pa: cp?.pressure_thermal,
+      q: cp?.q,
+      j_tor: cp?.j_tor,
+      j_bootstrap: cp?.j_bootstrap || r?.stage_c_closure?.j_bootstrap_sauter_a_m2,
+      j_ohmic: cp?.j_ohmic || r?.stage_c_closure?.j_ohmic_a_m2
+    };
+    const uqObj = puq[qty];
+    const mmeObj = r?.multi_model_envelope?.[qty];
+    const yMean = uqObj?.mean || cpMap[qty] || mmeObj?.ensemble_mean || [];
+    const bands = [];
+    const series = [];
+    if (uqObj?.simultaneous_lower && uqObj?.simultaneous_upper) {
+      bands.push({ x: rho, lo: uqObj.simultaneous_lower, hi: uqObj.simultaneous_upper, color: "#0f4c81", alpha: 0.13, label: "Simultaneous 95%" });
+    }
+    if (uqObj?.marginal_lower && uqObj?.marginal_upper) {
+      bands.push({ x: rho, lo: uqObj.marginal_lower, hi: uqObj.marginal_upper, color: "#0f766e", alpha: 0.22, label: "Marginal 95%" });
+    }
+    if (mmeObj?.envelope_lower_95 && mmeObj?.envelope_upper_95) {
+      bands.push({ x: rho, lo: mmeObj.envelope_lower_95, hi: mmeObj.envelope_upper_95, color: "#b45309", alpha: 0.14, label: "Multi-Model Envelope 95%" });
+      series.push({ x: rho, y: mmeObj.ensemble_mean, color: "#b45309", width: 1.8, dash: [5, 3], label: "Ensemble Mean" });
+    }
+    if (yMean.length) {
+      series.push({ x: rho, y: yMean, color: "#0f4c81", width: 2.4, markers: true, label: `${qty} (Mean/IDS)` });
+    }
+    const refLines = qty === "q" ? [{ y: 1, color: "#94a3b8" }, { y: 2, color: "#94a3b8" }, { y: 3, color: "#94a3b8" }] : [];
+    drawLineChart("canvas-prof-1d", {
+      title: `1D Profile: ${qty} (with Simultaneous/Marginal 95% UQ & Multi-Model Envelope)`,
+      xLabel: "rho_tor_norm", yLabel: qty, bands, series, refLines
+    });
+
+    // Multi-Model Epistemic vs Aleatoric Decomposition
+    const mme = r?.multi_model_envelope?.[mmeQty];
+    if (mme?.epistemic_std && mme?.aleatoric_std) {
+      const mmeRho = rho.length === mme.epistemic_std.length ? rho : mme.epistemic_std.map((_, i) => i / Math.max(1, mme.epistemic_std.length - 1));
+      drawLineChart("canvas-prof-mme", {
+        title: `Multi-Model Envelope Uncertainty (${mmeQty}): Epistemic vs Aleatoric Std`,
+        xLabel: "rho_tor_norm", yLabel: "Std Dev",
+        series: [
+          { x: mmeRho, y: mme.total_std, color: "#0f172a", width: 2.4, label: "total_std" },
+          { x: mmeRho, y: mme.aleatoric_std, color: "#0f766e", width: 2.0, markers: true, label: "aleatoric_std" },
+          { x: mmeRho, y: mme.epistemic_std, color: "#b45309", width: 2.0, dash: [5, 3], markers: true, label: "epistemic_std" }
+        ]
+      });
+    } else {
+      drawLineChart("canvas-prof-mme", { title: `Multi-Model Envelope (${mmeQty})`, xLabel: "rho_tor_norm", yLabel: "Std Dev", series: [] });
+    }
+
+    // Te / Ti Normalized Inverse Gradient Scale Lengths
+    const teArr = puq.te?.mean || cp?.electrons?.temperature || [];
+    const tiArr = puq.ti?.mean || cp?.t_i_average || [];
+    const gTe = computeNormGrad(rho, teArr);
+    const gTi = computeNormGrad(rho, tiArr);
+    drawLineChart("canvas-prof-grad", {
+      title: "Te / Ti Normalized Gradient (-d ln T / d rho_n)",
+      xLabel: "rho_tor_norm", yLabel: "-d(ln T)/d(rho_n)",
+      series: [
+        { x: rho, y: gTe, color: "#dc2626", width: 2.2, markers: true, label: "-d ln(Te) / d rho_n" },
+        { x: rho, y: gTi, color: "#0f4c81", width: 2.2, markers: true, label: "-d ln(Ti) / d rho_n" }
+      ],
+      refLines: [{ y: 0, color: "#94a3b8" }]
+    });
+
+    const coreTe = teArr[0], coreTi = tiArr[0], coreNe = (puq.ne?.mean || cp?.electrons?.density || [])[0];
+    const simMass = uqObj?.empirical_simultaneous_mass ?? puq.te?.empirical_simultaneous_mass;
+    $("prof-uq-kpis").innerHTML = [
+      ["Core Te / Ti", `${fmtNum(coreTe, 4)} / ${fmtNum(coreTi, 4)} eV`, `Te/Ti = ${coreTi ? fmtNum(coreTe / coreTi, 3) : "-"}`],
+      ["Core ne", `${fmtNum(coreNe, 4)} m^-3`, `${rho.length} radial points`],
+      ["UQ Draws / Mass", `${uqObj?.draw_count ?? puq.te?.draw_count ?? "-"}`, `Simul. mass = ${fmtNum(simMass, 3)}`],
+      ["MME Models", `${mme?.model_ids?.length ?? 0}`, (mme?.model_ids || []).join(", ") || "-"]
+    ].map(([k, v, s]) =>
+      `<div class="kpi-card"><div class="kpi-label">${escHtml(k)}</div><div class="kpi-val">${escHtml(v)}</div><div class="kpi-sub">${escHtml(s)}</div></div>`
+    ).join("");
+
+    const mRows = (mme?.model_ids || []).map((id, i) => `<tr>
+      <td class="mono">${escHtml(id)}</td>
+      <td class="mono">${fmtNum(mme.normalized_weights?.[i], 4)}</td>
+      <td class="mono">${fmtNum(mme.epistemic_std?.[0], 4)}</td>
+      <td class="mono">${fmtNum(mme.aleatoric_std?.[0], 4)}</td>
+    </tr>`).join("");
+    $("mme-weights-table").innerHTML = `<table><thead><tr><th>Model ID</th><th>Weight</th><th>Core Epistemic</th><th>Core Aleatoric</th></tr></thead><tbody>${mRows || '<tr><td colspan="4">No MME data</td></tr>'}</tbody></table>`;
+
+    const sh = r?.uq?.schur_holdout;
+    $("v3-mem008-box").innerHTML = state.holdoutUnlocked
+      ? `<div class="alert alert-unlock"><div><strong>Holdout [UNLOCKED]</strong> · fit=${sh?.fit_count ?? "-"}, holdout=${sh?.holdout_count ?? "-"}, conditional_chi2=${fmtNum(sh?.conditional_chi_square, 4)}, reduced_chi2=${fmtNum(sh?.reduced_chi_square, 4)}</div></div>`
+      : `<div class="alert alert-lock"><div><strong>Fit-Only [LOCKED]</strong> · MEM-008 gate hides <code>schur_holdout</code> chi2 &amp; <code>observations_holdout</code> innovations until unlocked.</div></div>`;
+  }
+
+  // === View 4: Identifiability, UQ Convergence, Stage C & Stage K ===
+  function renderView4() {
+    const r = state.doorRecord;
+    const fi = r?.fisher_identifiability || {};
+    const nuts = r?.uq?.nuts;
+    const advi = r?.uq?.stl_advi;
+    const sc = r?.stage_c_closure || {};
+    const tb = r?.transport_balance || {};
+    const ct = state.ids.core_transport?.profiles_1d;
+
+    const convCards = [
+      ["DoF_eff", `${fmtNum(fi.effective_dof, 4)} / ${fi.parameter_count ?? "-"}`, `Fisher Trace = ${fmtNum(fi.total_fisher_trace, 4)}`],
+      ["Cond(Posterior)", fmtNum(fi.condition_number_posterior, 4), "Hessian Conditioning"],
+      ["R-hat max", nuts ? fmtNum(nuts.r_hat_max, 4) : "-", nuts ? `Draws/chain = ${nuts.retained_draws_per_chain}` : "NUTS inactive"],
+      ["ESS bulk / tail", nuts ? `${fmtNum(nuts.ess_bulk_min, 3)} / ${fmtNum(nuts.ess_tail_min, 3)}` : "-", nuts ? `Accept = ${fmtNum(nuts.mean_accept_rate, 3)} · Div = ${nuts.total_divergences}` : "-"],
+      ["STL-ADVI", advi ? (advi.converged ? "CONVERGED" : "NOT CONVERGED") : "N/A", advi ? `||grad|| = ${fmtNum(advi.gradient_norm_final, 3)}` : `Active UQ: ${r?.uq_method || "-"}`]
+    ];
+    $("v4-convergence-kpis").innerHTML = convCards.map(([k, v, s]) =>
+      `<div class="kpi-card"><div class="kpi-label">${escHtml(k)}</div><div class="kpi-val">${escHtml(v)}</div><div class="kpi-sub">${escHtml(s)}</div></div>`
+    ).join("");
+
+    const scCards = [
+      ["I_total", `${fmtNum((sc.i_total_a || 0) / 1e3, 4)} kA`, `Model: ${sc.model_used || "-"} (${sc.coupling_mode || "-"})`],
+      ["I_bootstrap (Sauter / Redl)", `${fmtNum((sc.i_bootstrap_sauter_a ?? sc.i_bootstrap_a ?? 0) / 1e3, 4)} / ${fmtNum((sc.i_bootstrap_redl_a ?? 0) / 1e3, 4)} kA`, `f_bs = ${fmtNum((sc.bootstrap_fraction || 0) * 100, 3)}%`],
+      ["I_ohmic", `${fmtNum((sc.i_ohmic_a || 0) / 1e3, 4)} kA`, `V_loop = ${fmtNum(sc.v_loop_v, 4)} V`],
+      ["I_driven", `${fmtNum((sc.i_driven_a || 0) / 1e3, 4)} kA`, `f_NI = ${fmtNum((sc.non_inductive_fraction || 0) * 100, 3)}%`]
+    ];
+    $("stage-c-kpis").innerHTML = scCards.map(([k, v, s]) =>
+      `<div class="kpi-card"><div class="kpi-label">${escHtml(k)}</div><div class="kpi-val">${escHtml(v)}</div><div class="kpi-sub">${escHtml(s)}</div></div>`
+    ).join("");
+
+    const dirs = fi.directions || [];
+    const clsColors = { data_identifiable: "#0f766e", weakly_identifiable: "#b45309", prior_dominated: "#64748b" };
+    drawBarChart("canvas-fisher-waterfall", {
+      title: "Fisher Eigenvalue Spectrum Waterfall: log10(lambda_k) & DoF Contribution",
+      yLabel: "log10(lambda_k)",
+      labels: dirs.map((d) => d.dominant_parameter || `d${d.index}`),
+      values: dirs.map((d) => Math.log10(Math.max(1e-12, d.eigenvalue))),
+      colors: dirs.map((d) => clsColors[d.classification] || "#0f4c81"),
+      overlay: { label: "dof_contribution", color: "#dc2626", values: dirs.map((d) => d.dof_contribution) }
+    });
+
+    const shares = fi.diagnostic_shares || [];
+    drawBarChart("canvas-fisher-shares", {
+      title: "Diagnostic Fisher Information Shares (share_fraction)",
+      yLabel: "Share Fraction",
+      labels: shares.map((s) => s.diagnostic_name),
+      values: shares.map((s) => s.share_fraction),
+      colors: shares.map((_, i) => ["#0f4c81", "#0f766e", "#b45309", "#7c3aed", "#dc2626"][i % 5]),
+      overlay: { label: "dof_trace", color: "#0f172a", values: shares.map((s) => s.dof_trace) }
+    });
+
+    drawBarChart("canvas-stage-c", {
+      title: "Stage C Signed Current Budget (kA): Ohmic, Bootstrap (Sauter vs Redl), Driven, Total",
+      yLabel: "Current (kA)",
+      labels: ["I_ohmic", "I_bs (Sauter)", "I_bs (Redl)", "I_driven", "I_total"],
+      values: [
+        (sc.i_ohmic_a || 0) / 1e3,
+        (sc.i_bootstrap_sauter_a ?? sc.i_bootstrap_a ?? 0) / 1e3,
+        (sc.i_bootstrap_redl_a ?? sc.i_bootstrap_a ?? 0) / 1e3,
+        (sc.i_driven_a || 0) / 1e3,
+        (sc.i_total_a || 0) / 1e3
+      ],
+      colors: ["#475569", "#0f766e", "#0ea5e9", "#b45309", "#0f4c81"]
+    });
+
+    const trRho = ct?.grid_d?.rho_tor_norm || (tb.d_n_m2_s || []).map((_, i, a) => i / Math.max(1, a.length - 1));
+    const dn = tb.d_n_m2_s || ct?.electrons?.particles?.d || [];
+    const chie = tb.chi_e_m2_s || ct?.electrons?.energy?.d || [];
+    const chii = tb.chi_i_m2_s || ct?.total_ion_energy?.d || [];
+    drawLineChart("canvas-stage-k", {
+      title: "Stage K 1D Conservative Transport Coefficients (D_n, chi_e, chi_i)",
+      xLabel: "rho_tor_norm", yLabel: "m^2 / s",
+      series: [
+        { x: trRho, y: dn, color: "#0f766e", width: 2.0, markers: true, label: "d_n_m2_s" },
+        { x: trRho, y: chie, color: "#dc2626", width: 2.2, markers: true, label: "chi_e_m2_s" },
+        { x: trRho, y: chii, color: "#0f4c81", width: 2.2, markers: true, label: "chi_i_m2_s" }
+      ]
+    });
+
+    const pRows = (fi.parameters || []).map((pr) => `<tr>
+      <td class="mono">${escHtml(pr.name)}</td>
+      <td class="mono">${fmtNum(pr.prior_std, 4)}</td>
+      <td class="mono">${fmtNum(pr.posterior_std, 4)}</td>
+      <td class="mono">${fmtNum((pr.variance_contraction_fraction || 0) * 100, 3)}%</td>
+      <td>${pr.active_bound_clamped ? '<span class="pill pill-warn">CLAMPED</span>' : '<span class="pill pill-ok">FREE</span>'}</td>
+    </tr>`).join("");
+    $("fisher-params-table").innerHTML = `<table><thead><tr><th>Parameter</th><th>Prior Std</th><th>Post Std</th><th>Var Contraction</th><th>Bound</th></tr></thead><tbody>${pRows || '<tr><td colspan="5">No Fisher parameters</td></tr>'}</tbody></table>`;
+
+    $("stage-k-residuals").innerHTML = [
+      ["Particle Global Residual", fmtNum(tb.particle_global_residual, 4), "s^-1"],
+      ["Electron Heat Global Residual", fmtNum(tb.electron_heat_global_residual, 4), "W"],
+      ["Ion Heat Global Residual", fmtNum(tb.ion_heat_global_residual, 4), "W"]
+    ].map(([k, v, u]) => `<div class="kpi-card"><div class="kpi-label">${escHtml(k)}</div><div class="kpi-val">${escHtml(v)}</div><div class="kpi-sub">${escHtml(u)}</div></div>`).join("");
+
+    $("uq-advi-box").innerHTML = advi
+      ? `<div class="alert alert-info"><div><strong>STL-ADVI Convergence:</strong> converged=${advi.converged}, gradient_norm_final=${fmtNum(advi.gradient_norm_final, 4)}, elbo_steps=${advi.elbo_history?.length ?? 0}</div></div>`
+      : `<div class="alert alert-info"><div><strong>Active UQ Method:</strong> <code>${escHtml(r?.uq?.method_label || r?.uq_method || "-")}</code> · Divergences=${nuts?.total_divergences ?? 0}</div></div>`;
+  }
+  // === View 5: Provenance, Qualification & MEM-008 Holdout Audit ===
+  function renderView5() {
+    const rec = state.record || {};
+    const r = state.doorRecord || {};
+    const env = rec.environment || {};
+    const cs = rec["fylite:state"] || {};
+    const provRows = [
+      ["Run ID", rec.id || "-"],
+      ["Run State", rec.run_state || "-"],
+      ["Started / Ended", `${rec.started_at || "-"} -> ${rec.ended_at || "-"}`],
+      ["Executed Code", `${rec.executed_code?.id || "-"} (${rec.executed_code?.name || "-"})`],
+      ["Environment", `v${env.app_version || "-"} · ${env.platform || "-"} · sha256:${String(env.kernel_sha256 || "-").slice(0, 16)}`],
+      ["Carried Docs", Object.entries(cs.documents || {}).map(([k, v]) => `${k}=${v}`).join(", ") || "-"]
+    ].map(([k, v]) => `<tr><td><strong>${escHtml(k)}</strong></td><td class="mono">${escHtml(v)}</td></tr>`).join("");
+    $("record-provenance-box").innerHTML = `<table><tbody>${provRows}</tbody></table>`;
+
+    const q = r.qualification || {};
+    const qRows = (q.stages || []).map((s) => `<tr>
+      <td class="mono"><strong>Stage ${escHtml(s.stage)}</strong></td>
+      <td><span class="pill ${s.status === "qualified" ? "pill-ok" : "pill-warn"}">${escHtml(s.status)}</span></td>
+      <td>${escHtml((s.qualified_inputs || []).join(", "))}</td>
+      <td>${escHtml((s.blocking_reasons || []).join("; ") || "None")}</td>
+    </tr>`).join("");
+    const ncRows = (q.negative_controls || []).map((nc) => `<tr>
+      <td class="mono">${escHtml(nc.id)}</td>
+      <td><span class="pill ${nc.passed ? "pill-ok" : "pill-danger"}">${nc.passed ? "PASSED" : "FAILED"}</span></td>
+      <td class="mono">${escHtml(nc.detail)}</td>
+    </tr>`).join("");
+    $("qualification-box").innerHTML = `
+      <table><thead><tr><th>Stage</th><th>Status</th><th>Qualified Inputs</th><th>Blocking Reasons</th></tr></thead><tbody>${qRows || '<tr><td colspan="4">No stages</td></tr>'}</tbody></table>
+      <table style="margin-top:8px;"><thead><tr><th>Negative Control</th><th>Result</th><th>Detail</th></tr></thead><tbody>${ncRows || '<tr><td colspan="3">No negative controls</td></tr>'}</tbody></table>
+    `;
+
+    const obsRows = (r.observations_fit || []).map((o) => `<tr>
+      <td class="mono">${escHtml(o.id)}</td>
+      <td>${escHtml(o.family)}</td>
+      <td class="mono">${fmtNum(o.measured, 4)}</td>
+      <td class="mono">${fmtNum(o.predicted, 4)}</td>
+      <td class="mono">${fmtNum(o.sigma, 3)}</td>
+      <td class="mono">${fmtNum(o.whitened_residual, 4)}</td>
+      <td class="mono">${fmtNum(o.irls_weight, 3)}</td>
+      <td>${o.outlier_flagged ? '<span class="pill pill-warn">OUTLIER</span>' : '<span class="pill pill-ok">OK</span>'}</td>
+    </tr>`).join("");
+    $("obs-fit-table").innerHTML = `<table><thead><tr><th>ID</th><th>Family</th><th>Measured</th><th>Predicted</th><th>Sigma</th><th>Whitened Resid</th><th>IRLS W</th><th>Status</th></tr></thead><tbody>${obsRows || '<tr><td colspan="8">No fit observations</td></tr>'}</tbody></table>`;
+
+    const hp = $("mem008-holdout-panel");
+    if (!state.holdoutUnlocked) {
+      hp.innerHTML = `<div class="alert alert-lock">
+        <div><strong>Fit-Only [LOCKED]</strong> — MEM-008 anti-leakage gate is active. Holdout predictions, conditional chi-square, and conditional innovations are hidden.</div>
+        <button id="btn-v5-unlock" class="btn btn-warn btn-sm" type="button">Unlock Holdout</button>
+      </div>`;
+      $("btn-v5-unlock").onclick = () => $("unlock-modal").classList.remove("hidden");
+    } else {
+      const sh = r.uq?.schur_holdout || {};
+      const holdRows = (r.observations_holdout || []).map((o) => `<tr>
+        <td class="mono">${escHtml(o.id)}</td>
+        <td>${escHtml(o.family)}</td>
+        <td class="mono">${fmtNum(o.measured, 4)}</td>
+        <td class="mono">${fmtNum(o.predicted, 4)}</td>
+        <td class="mono">${fmtNum(o.sigma, 3)}</td>
+        <td class="mono">${fmtNum(o.whitened_residual, 4)}</td>
+        <td>${escHtml(o.unit || "-")}</td>
+      </tr>`).join("");
+      hp.innerHTML = `
+        <div class="alert alert-unlock" style="margin-bottom:10px;">
+          <div><strong>Holdout [UNLOCKED]</strong> · Schur Holdout: fit=${sh.fit_count ?? "-"}, holdout=${sh.holdout_count ?? "-"},
+          conditional_chi2=${fmtNum(sh.conditional_chi_square, 4)}, reduced_chi2=${fmtNum(sh.reduced_chi_square, 4)},
+          conditional_innovation=[${(sh.conditional_innovation || []).map((x) => fmtNum(x, 4)).join(", ")}]</div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Holdout ID</th><th>Family</th><th>Measured</th><th>Predicted</th><th>Sigma</th><th>Whitened Resid</th><th>Unit</th></tr></thead><tbody>${holdRows || '<tr><td colspan="7">No holdout observations</td></tr>'}</tbody></table>
+        </div>
+      `;
+    }
+  }
+
+  function updateAll() {
+    updateMem008UI();
+    renderGlobalKpis();
+    renderPreProcess();
+    renderView2();
+    renderView3();
+    renderView4();
+    renderView5();
+  }
+
+  function switchView(viewId) {
+    state.activeView = viewId;
+    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === viewId));
+    document.querySelectorAll(".view-section").forEach((sec) => sec.classList.toggle("hidden", sec.id !== `view-${viewId}`));
+    updateAll();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+
+    const syncPlanField = () => {
+      const p = ensurePlanObject();
+      const bt = p.inputs[0].bound_to;
+      p.id = $("plan-id").value.trim() || "plan/custom";
+      p.type = $("plan-type").value;
+      p.prescribes_code = { id: $("plan-code").value, type: "spo:Code" };
+      bt.device = $("plan-device").value.trim();
+      if ($("plan-shot").value !== "") bt.shot = Number($("plan-shot").value);
+      if ($("plan-time-ns").value !== "") bt.time_ns = Number($("plan-time-ns").value);
+      bt.basis = $("plan-basis").value;
+      if ($("plan-nbasis").value !== "") bt.n_radial_basis = Number($("plan-nbasis").value);
+      bt.bootstrap_model = $("plan-bs-model").value;
+      bt.bootstrap_coupling = $("plan-bs-coupling").value;
+      if ($("plan-max-iter").value !== "") bt.max_iterations = Number($("plan-max-iter").value);
+      if ($("plan-grad-tol").value !== "") bt.grad_tol = Number($("plan-grad-tol").value);
+      renderPreProcess();
+    };
+    ["plan-id", "plan-type", "plan-code", "plan-device", "plan-shot", "plan-time-ns", "plan-basis", "plan-nbasis", "plan-bs-model", "plan-bs-coupling", "plan-max-iter", "plan-grad-tol"]
+      .forEach((id) => $(id).addEventListener("change", syncPlanField));
+
+    $("btn-add-param").addEventListener("click", () => {
+      const p = ensurePlanObject();
+      p.parameters.push({ type: "spo:ParameterSetting", sets_parameter: "setting#custom", literal_value: true });
+      renderPreProcess();
+    });
+    $("plan-params-table").addEventListener("click", (e) => {
+      const btn = e.target.closest(".plan-param-del");
+      if (!btn) return;
+      ensurePlanObject().parameters.splice(Number(btn.dataset.pidx), 1);
+      renderPreProcess();
+    });
+    $("plan-params-table").addEventListener("change", (e) => {
+      const idx = Number(e.target.dataset.pidx);
+      const pr = ensurePlanObject().parameters[idx];
+      if (!pr) return;
+      if (e.target.classList.contains("plan-param-key")) pr.sets_parameter = e.target.value.trim();
+      if (e.target.classList.contains("plan-param-val")) {
+        try { pr.literal_value = JSON.parse(e.target.value); } catch { pr.literal_value = e.target.value; }
+      }
+      renderPreProcess();
+    });
+    $("plan-obs-table").addEventListener("click", (e) => {
+      const btn = e.target.closest(".plan-obs-role");
+      if (!btn) return;
+      const obs = ensurePlanObject().inputs[0].bound_to.observations[Number(btn.dataset.oidx)];
+      if (!obs) return;
+      obs.role = (obs.role || "fit") === "fit" ? "holdout" : "fit";
+      renderPreProcess();
+    });
+    $("btn-export-plan").addEventListener("click", () => downloadJson("plan.jsonld", ensurePlanObject()));
+    $("btn-apply-plan-raw").addEventListener("click", () => {
+      try {
+        state.plan = JSON.parse($("plan-raw-textarea").value);
+        $("plan-raw-status").textContent = "Applied JSON-LD";
+        renderPreProcess();
+      } catch (err) {
+        $("plan-raw-status").textContent = `JSON error: ${err.message}`;
+      }
+    });
+
+    ["eq-field-select", "eq-show-contours", "eq-show-lcfs", "eq-show-chords"].forEach((id) => $(id).addEventListener("change", renderView2));
+    ["prof-1d-select", "mme-qty-select"].forEach((id) => $(id).addEventListener("change", renderView3));
+
+    $("btn-mem008-toggle").addEventListener("click", () => {
+      if (state.holdoutUnlocked) {
+        state.holdoutUnlocked = false;
+        updateAll();
+      } else {
+        $("unlock-modal").classList.remove("hidden");
+      }
+    });
+    $("btn-cancel-unlock").addEventListener("click", () => $("unlock-modal").classList.add("hidden"));
+    $("btn-confirm-unlock").addEventListener("click", () => {
+      state.holdoutUnlocked = true;
+      $("unlock-modal").classList.add("hidden");
+      updateAll();
+    });
+
+    const handleFiles = async (files) => {
+      for (const f of files) {
+        const txt = await f.text();
+        try { ingestDocument(JSON.parse(txt)); } catch (err) { alert(`Failed to parse ${f.name}: ${err.message}`); }
+      }
+    };
+    $("file-input").addEventListener("change", (e) => { if (e.target.files?.length) handleFiles(e.target.files); e.target.value = ""; });
+    const dz = $("drop-zone");
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files); });
+
+    $("btn-open-paste").addEventListener("click", () => { $("paste-err").textContent = ""; $("paste-modal").classList.remove("hidden"); });
+    $("btn-paste-cancel").addEventListener("click", () => $("paste-modal").classList.add("hidden"));
+    $("btn-paste-apply").addEventListener("click", () => {
+      try {
+        ingestDocument(JSON.parse($("paste-textarea").value));
+        $("paste-modal").classList.add("hidden");
+      } catch (err) { $("paste-err").textContent = `JSON error: ${err.message}`; }
+    });
+    $("btn-load-demo").addEventListener("click", () => window.loadFyBundle(buildDemoBundle()));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    bindEvents();
+    window.loadFyBundle(buildDemoBundle());
+  });
+})();
+</script>
+</body>
+</html>
