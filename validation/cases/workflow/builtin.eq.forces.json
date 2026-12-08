@@ -1,0 +1,40 @@
+{
+  "id": "builtin.eq.forces",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:eq/forces",
+    "--bind",
+    "discharge=seed:pf-currents"
+  ],
+  "expect_exit": 0,
+  "reference": "Net vertical internal electromagnetic force vanishes by pairwise action–reaction",
+  "target": "eq/forces",
+  "physics": true,
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/f_z_net/numeric_value",
+      "op": "approx",
+      "limit": 0,
+      "atol": 1e-05,
+      "unit": "N"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/energised_count/numeric_value",
+      "op": "ge",
+      "limit": 1
+    }
+  ]
+}

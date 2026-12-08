@@ -1,0 +1,54 @@
+{
+  "id": "builtin.pulse.hcd",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:pulse/hcd",
+    "--bind",
+    "equilibrium=seed:solovev-eq",
+    "--bind",
+    "core_profiles=seed:core-profiles",
+    "--bind",
+    "ec_launchers=seed:ec-launchers",
+    "mode=ec",
+    "deposit=true",
+    "current_drive=true",
+    "ec_vacuum_entry=true"
+  ],
+  "expect_exit": 0,
+  "reference": "Seed 1 MW EC source and launched = absorbed + escaped + untraced balance",
+  "target": "pulse/hcd",
+  "physics": true,
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/power_launched/numeric_value",
+      "op": "approx",
+      "limit": 1000000.0,
+      "atol": 1e-06,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/power_absorbed/numeric_value",
+      "op": "sum_approx",
+      "limit": 1000000.0,
+      "atol": 1e-06,
+      "unit": "W",
+      "terms": [
+        "/steps/step_1/outputs/power_left/numeric_value",
+        "/steps/step_1/outputs/power_not_traced/numeric_value"
+      ]
+    }
+  ]
+}

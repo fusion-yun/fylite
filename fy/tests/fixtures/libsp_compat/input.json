@@ -1,0 +1,68 @@
+{
+  "@type": "fyo:equilibrium",
+  "ids_properties": {
+    "comment": "Synthetic vacuum magnetic field; cylindrical orthonormal R,phi,Z; grid [R,Z]; m and T; not a reconstructed discharge"
+  },
+  "time": [
+    0.0
+  ],
+  "time_slice": [
+    {
+      "time": 0.0,
+      "profiles_2d": [
+        {
+          "grid_type": {
+            "index": 1
+          },
+          "grid": {
+            "dim1": [
+              1.5,
+              2.0
+            ],
+            "dim2": [
+              -0.5,
+              0.0,
+              0.5
+            ]
+          },
+          "b_field_r": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "b_field_phi": [
+            [
+              2.0,
+              2.0,
+              2.0
+            ],
+            [
+              1.5,
+              1.5,
+              1.5
+            ]
+          ],
+          "b_field_z": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

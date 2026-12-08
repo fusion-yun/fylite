@@ -1,0 +1,6 @@
+{
+  "@type": "fyo:equilibrium",
+  "ids_properties": {"homogeneous_time": 1},
+  "time": [0.25],
+  "time_slice": [{"time": 0.25, "global_quantities": {"ip": 500000.0}}]
+}

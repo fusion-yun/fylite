@@ -1,0 +1,16 @@
+{
+  "id": "module.equilibrium-analyze.missing-input",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"equilibrium_analyze\",\"inputs\":{\"equilibrium\":\"missing-validation-input.jsonld\"}}"
+  ],
+  "expect_exit": 2,
+  "reference": "Required IDS ports in the public module catalogue",
+  "target": "code/equilibrium_analyze",
+  "stderr_contains": "input `equilibrium`: `missing-validation-input.jsonld` is not a file",
+  "absent_artifacts": [
+    "record/workflow_record.jsonld"
+  ]
+}

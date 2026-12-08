@@ -1,0 +1,58 @@
+{
+  "id": "builtin.eq.solve-and-ec",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:eq/solve-and-ec",
+    "--bind",
+    "step_1.equilibrium=seed:solovev-eq",
+    "step_1.nr=33",
+    "step_1.nz=33"
+  ],
+  "expect_exit": 0,
+  "reference": "Seed 1 MW EC source and launched = absorbed + escaped + untraced balance",
+  "target": "eq/solve-and-ec",
+  "physics": true,
+  "cross_step": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/power_launched/numeric_value",
+      "op": "approx",
+      "limit": 1000000.0,
+      "atol": 1e-06,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/power_absorbed/numeric_value",
+      "op": "sum_approx",
+      "limit": null,
+      "terms": [
+        "/steps/step_2/outputs/power_left/numeric_value",
+        "/steps/step_2/outputs/power_not_traced/numeric_value"
+      ],
+      "atol": 1e-06,
+      "unit": "W",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_2/outputs/power_launched/numeric_value"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/record/inputs/2/bound_to",
+      "op": "same",
+      "limit": null,
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/equilibrium"
+    }
+  ]
+}

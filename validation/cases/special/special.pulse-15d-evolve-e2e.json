@@ -1,0 +1,64 @@
+{
+  "id": "special.pulse-15d-evolve-e2e",
+  "suite": "special",
+  "argv": [
+    "run",
+    "builtin:pulse/transport-1d"
+  ],
+  "expect_exit": 0,
+  "reference": "End-to-end 1D/1.5D core transport evolution with L-H transition event localization and step/equation budget verification",
+  "target": "pulse/transport-1d",
+  "physics": true,
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/accepted_steps/numeric_value",
+      "op": "eq",
+      "limit": 5.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/events_located/numeric_value",
+      "op": "eq",
+      "limit": 1.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/max_time_error_ratio/numeric_value",
+      "op": "le",
+      "limit": 1.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/max_equation_budget_ratio/numeric_value",
+      "op": "le",
+      "limit": 1.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/te_core_end_ev/numeric_value",
+      "op": "approx",
+      "limit": 1668.3583248665086,
+      "atol": 5.0,
+      "unit": "eV"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/ti_core_end_ev/numeric_value",
+      "op": "approx",
+      "limit": 1637.8728957530263,
+      "atol": 5.0,
+      "unit": "eV"
+    }
+  ]
+}

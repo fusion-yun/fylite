@@ -1,0 +1,27 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "scenarios/diag/generic-d-reconstruct",
+  "type": "fyo:ScenarioSpecification",
+  "title": {
+    "zh": "基于 generic-d 合成观测的集成诊断平衡反演 (DIDA)",
+    "en": "Synthetic diagnostic equilibrium reconstruction on generic-d (DIDA)"
+  },
+  "device": "generic-d",
+  "format": "jsonld",
+  "command": [
+    "run",
+    "{repo}/scenario/diag/generic-d-reconstruct/input/workflow.jsonld",
+    "-o",
+    "{out}"
+  ],
+  "inputs": [
+    "input/workflow.jsonld"
+  ],
+  "outputs": [
+    "record.jsonld"
+  ],
+  "tolerances": {
+    "rtol": 1e-06,
+    "atol": 1e-09
+  }
+}

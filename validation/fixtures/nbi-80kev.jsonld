@@ -1,0 +1,36 @@
+{
+  "@type": "fyo:nbi",
+  "unit": [
+    {
+      "name": "synthetic-beam",
+      "energy": {
+        "data": 80000.0
+      },
+      "power_launched": {
+        "data": 1000000.0
+      },
+      "beam_power_fraction": {
+        "data": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "species": {
+        "a": 2.0,
+        "z_n": 1.0
+      },
+      "beamlets_group": [
+        {
+          "tangency_radius": 1.5,
+          "position": {
+            "z": 0.0
+          },
+          "direction": 1.0,
+          "width_horizontal": 0.1,
+          "width_vertical": 0.1
+        }
+      ]
+    }
+  ]
+}

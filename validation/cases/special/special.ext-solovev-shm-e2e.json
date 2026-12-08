@@ -1,0 +1,56 @@
+{
+  "id": "special.ext-solovev-shm-e2e",
+  "suite": "special",
+  "argv": [
+    "run",
+    "{repo}/examples/plugins/solovev_shm/workflow.jsonld",
+    "--plugin",
+    "{repo}/examples/plugins/solovev_shm"
+  ],
+  "expect_exit": 0,
+  "reference": "Official resident shm-worker Solov'ev equilibrium plugin end-to-end COCOS-17 workflow benchmark (works on cli_core zero-kernel build)",
+  "target": "ext/examples/solovev_shm",
+  "physics": true,
+  "cross_step": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/equilibrium/fylite:psi_convention",
+      "op": "eq",
+      "limit": 17
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/equilibrium/time_slice/0/global_quantities/ip",
+      "op": "approx",
+      "limit": 1000000.0,
+      "atol": 1.0,
+      "unit": "A"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/equilibrium/time_slice/0/global_quantities/psi_axis",
+      "op": "approx",
+      "limit": 1.0049275944950944,
+      "atol": 0.001,
+      "unit": "Wb"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/equilibrium/time_slice/0/global_quantities/q_axis",
+      "op": "approx",
+      "limit": 2.424304206912566,
+      "atol": 0.001,
+      "unit": "1"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "builtin.data.convert",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:data/convert",
+    "step_1.path=seed:solovev-eq",
+    "step_2.layout=imas",
+    "step_3.output=out.imas.jsonld",
+    "step_3.layout=imas"
+  ],
+  "expect_exit": 0,
+  "reference": "IMAS conversion preserves fixture current and time axis",
+  "target": "data/convert",
+  "physics": true,
+  "cross_step": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld",
+    "record/out.imas.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/equilibrium/time_slice/0/global_quantities/ip",
+      "op": "same",
+      "limit": null,
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/equilibrium/time_slice/0/global_quantities/ip"
+    },
+    {
+      "artifact": "record/out.imas.jsonld",
+      "pointer": "/equilibrium/time_slice/0/global_quantities/ip",
+      "op": "same",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/equilibrium/time_slice/0/global_quantities/ip"
+    },
+    {
+      "artifact": "record/out.imas.jsonld",
+      "pointer": "/equilibrium/time",
+      "op": "same",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/equilibrium/time"
+    }
+  ]
+}

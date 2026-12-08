@@ -1,0 +1,68 @@
+{
+  "id": "builtin.diag.reconstruct",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:diag/reconstruct",
+    "--bind",
+    "request={json:validation/fixtures/dida-manufactured.json}",
+    "basis=mtanh",
+    "n_radial_basis=5",
+    "coupled_m_d_k=false",
+    "uq_method=local_laplace",
+    "max_iterations=30"
+  ],
+  "expect_exit": 0,
+  "reference": "Circular manufactured equilibrium from fyDIDA/src/dida/universal/fyo/mod.rs with a withheld midpoint temperature",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/record/observations_fit/0/predicted",
+      "op": "approx",
+      "limit": 300000.0,
+      "atol": 8000.0,
+      "unit": "A"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/record/observations_holdout/0/id",
+      "op": "eq",
+      "limit": "holdout-te-mid"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/record/observations_holdout/0/predicted",
+      "op": "approx",
+      "limit": 1050.0,
+      "atol": 300.0,
+      "unit": "eV"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/record/mem008_fit_only_locked",
+      "op": "eq",
+      "limit": true
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/record/qualification/stages/2/status",
+      "op": "eq",
+      "limit": "blocked_missing_input"
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "diag/reconstruct",
+  "physics": true,
+  "inputs": {
+    "validation/fixtures/dida-manufactured.json": "87b9ecb76764816f1c96d850a7d027802a5b7cd28c7aa790a59aaca309cb7a59"
+  },
+  "timeout": 240
+}

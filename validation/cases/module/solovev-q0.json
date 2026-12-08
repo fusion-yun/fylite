@@ -1,0 +1,12 @@
+{
+  "id": "eq.solovev.q0",
+  "suite": "module",
+  "argv": ["run", "eq", "solovev", "--nr", "33", "--method", "uniform_fdm"],
+  "expect_exit": 0,
+  "required_artifacts": ["record/record.jsonld", "record/report.json"],
+  "checks": [
+    {"artifact": "record/record.jsonld", "pointer": "/run_state", "op": "eq", "limit": "succeeded"},
+    {"artifact": "record/report.json", "pointer": "/analytic_comparison/q0_rel_error", "op": "lt", "limit": 0.02, "unit": "1"}
+  ],
+  "reference": "33×33 circular Solov’ev benchmark and q0 criterion in fy/tests/eq_workflow_cli.rs"
+}

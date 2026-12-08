@@ -1,0 +1,41 @@
+{
+  "@context": {
+    "@vocab": "https://fusion-yun.github.io/fyo/latest/",
+    "fyo": "https://fusion-yun.github.io/fyo/latest/",
+    "spo": "https://fusion-yun.github.io/spo/latest/"
+  },
+  "@type": "spo:Workflow",
+  "@id": "workflow/eq/generic-d-solovev",
+  "@graph": [
+    {
+      "@id": "step_1",
+      "@type": "spo:Step",
+      "operator": "code/fixed_boundary",
+      "inputs": {
+        "equilibrium": "seed:solovev-eq",
+        "device": "generic-d"
+      },
+      "settings": {
+        "method": "uniform_fdm",
+        "nr": 33,
+        "nz": 33
+      },
+      "spo:flows_to": {
+        "@id": "step_2",
+        "@annotation": {
+          "from_port": "equilibrium",
+          "to_port": "equilibrium"
+        }
+      }
+    },
+    {
+      "@id": "step_2",
+      "@type": "spo:Step",
+      "operator": "code/equilibrium_analyze",
+      "inputs": {},
+      "settings": {
+        "metrics": "shape,li3,xpoints,cocos"
+      }
+    }
+  ]
+}

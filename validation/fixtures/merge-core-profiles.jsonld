@@ -1,0 +1,6 @@
+{
+  "@type": "fyo:core_profiles",
+  "ids_properties": {"homogeneous_time": 1},
+  "time": [0.25],
+  "profiles_1d": [{"time": 0.25, "grid": {"rho_tor_norm": [0.0, 1.0]}}]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "builtin.eq.analyze-file",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:eq/analyze-file",
+    "step_1.path=seed:solovev-eq"
+  ],
+  "expect_exit": 0,
+  "reference": "Analytic extrema of the Solov’ev seed polynomial in fy/src/cli/workflow_engine.rs",
+  "target": "eq/analyze-file",
+  "physics": true,
+  "cross_step": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/r0/numeric_value",
+      "op": "approx",
+      "limit": 1.720294044989533,
+      "atol": 1e-05,
+      "unit": "m"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/a/numeric_value",
+      "op": "approx",
+      "limit": 0.529705955010467,
+      "atol": 1e-05,
+      "unit": "m"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/z0/numeric_value",
+      "op": "approx",
+      "limit": 0,
+      "atol": 1e-08,
+      "unit": "m"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/record/inputs/0/bound_to",
+      "op": "same",
+      "limit": null,
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/equilibrium"
+    }
+  ]
+}

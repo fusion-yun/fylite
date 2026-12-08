@@ -1,0 +1,44 @@
+{
+  "id": "module.device-check",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"device_check\",\"inputs\":{\"device\":\"generic-d\"},\"settings\":{}}"
+  ],
+  "expect_exit": 0,
+  "reference": "generic-d built-in synthetic device card specifies R0=1.85 m and B0=-2.5 T",
+  "target": "code/device_check",
+  "physics": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/canonical_ddv4/numeric_value",
+      "op": "eq",
+      "limit": 1.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/tf_rb/numeric_value",
+      "op": "approx",
+      "limit": -4.625,
+      "atol": 1e-12,
+      "unit": "T·m"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_limiter/numeric_value",
+      "op": "eq",
+      "limit": 16.0
+    }
+  ]
+}

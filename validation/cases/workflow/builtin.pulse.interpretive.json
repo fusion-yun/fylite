@@ -1,0 +1,60 @@
+{
+  "id": "builtin.pulse.interpretive",
+  "suite": "workflow",
+  "target": "pulse/interpretive",
+  "argv": [
+    "run",
+    "builtin:pulse/interpretive",
+    "--bind",
+    "equilibrium=seed:solovev-eq",
+    "--bind",
+    "core_profiles={repo}/validation/fixtures/interpretive-neutral-core-profiles.jsonld",
+    "n=17",
+    "a=0.45",
+    "r0=1.8",
+    "kappa=1.7",
+    "q95=3",
+    "delta=0.08",
+    "b0=2",
+    "p_e=1",
+    "p_i=1",
+    "interpretive_density=n_i_thermal_total"
+  ],
+  "physics": true,
+  "reference": "For zero alpha, radiation and ohmic heating the synthetic interpretive power balance is W_th = tau_e P_aux.",
+  "expect_exit": 0,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "inputs": {
+    "validation/fixtures/interpretive-neutral-core-profiles.jsonld": "8152359e865f85c9b82c410e6e0b58e6bb3e4764adb06020d5c4fa632edf568c"
+  },
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_aux/numeric_value",
+      "op": "eq",
+      "limit": 2000000.0,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/tau_e/numeric_value",
+      "op": "product_approx",
+      "terms": [
+        "/steps/step_1/outputs/p_aux/numeric_value"
+      ],
+      "atol": 0,
+      "rtol": 1e-12,
+      "unit": "J",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/w_th/numeric_value"
+    }
+  ]
+}

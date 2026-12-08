@@ -1,0 +1,76 @@
+{
+  "@context": [
+    "context.jsonld",
+    {
+      "@base": "./"
+    }
+  ],
+  "id": "scenarios/catalogue",
+  "type": "spo:InformationContentEntity",
+  "title": {
+    "zh": "基于内置装置的典型场景与回归算例目录",
+    "en": "Built-in device scenario and regression corpus catalogue"
+  },
+  "note": {
+    "zh": "所有开源典型场景均基于 facts/builtin/ 下的零版权内置合成装置（generic-d、generic-iter、generic-st），统一采用 fyo/spo 语义与成对 input/output 结构，支持 JSON-LD 与紧凑 HDF5 参考产物；可通过 tools/verify_scenarios.py 由 fy 命令行一键复现回归。受限真实装置算例已迁入私有 fyFACTS 仓。",
+    "en": "All open-source scenarios use zero-copyright built-in devices under facts/builtin/ (generic-d, generic-iter, generic-st), unified fyo/spo semantics, paired input/output directories (JSON-LD and compact HDF5), and deterministic CLI regression via tools/verify_scenarios.py. Restricted real-device scenarios live in private fyFACTS."
+  },
+  "recorded": "2026-12-08",
+  "has_part": [
+    {
+      "id": "scenarios/design/generic-d-point",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "design/generic-d-point/scenario.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "scenarios/eq/generic-d-solovev",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "eq/generic-d-solovev/scenario.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "scenarios/diag/generic-d-reconstruct",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "diag/generic-d-reconstruct/scenario.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "scenarios/pulse/generic-iter-evolve",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "pulse/generic-iter-evolve/scenario.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    },
+    {
+      "id": "scenarios/pulse/generic-st-evolve",
+      "type": "fyo:ScenarioSpecification",
+      "concretized_as": [
+        {
+          "type": "spo:Concretization",
+          "storage_uri": "pulse/generic-st-evolve/scenario.jsonld",
+          "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json"
+        }
+      ]
+    }
+  ]
+}

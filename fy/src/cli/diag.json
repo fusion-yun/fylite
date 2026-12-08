@@ -1,0 +1,107 @@
+{
+  "spec_version": 2,
+  "prog": "fy run diag",
+  "description": "Diagnostic integrated data assimilation",
+  "hosts": {"rust": {"kind": "command-line"}},
+  "globals": [{"flags": ["--version"], "action": "store_true", "help": "print DIDA and SpData versions"}],
+  "commands": [
+    {"name": "reconstruct", "help": "reconstruct one discharge slice with the host equilibrium and transport backend",
+     "args": [
+       {"flags": ["--device"], "required": true, "help": "device identity"},
+       {"flags": ["--shot"], "required": true, "type": "int", "help": "discharge number"},
+       {"flags": ["--time"], "required": true, "type": "float", "metavar": "SECONDS", "help": "discharge time in seconds"},
+       {"flags": ["--assembly"], "metavar": "PATH", "help": "SpData assembly override (default: resolve sources from device manifest)"},
+       {"flags": ["--model"], "metavar": "PATH", "help": "host equilibrium and transport configuration"},
+       {"flags": ["--out"], "metavar": "DIR", "help": "write reconstruction.json in this directory"},
+       {"flags": ["--emit-workflow"], "action": "store_true", "help": "emit the equivalent canonical WorkflowGraph JSON-LD to stdout instead of executing"}
+     ]},
+    {"name": "reconstruct-temporal", "help": "smooth or resume a trajectory with the host evolution backend",
+     "args": [
+       {"flags": ["request"], "help": "temporal assimilation or resume request"}
+     ]},
+    {"name": "validate", "help": "validate a task with the host's registered models",
+     "args": [
+       {"flags": ["request"], "help": "task request or standalone FYO S-8 document"},
+       {"flags": ["--host-request"], "metavar": "PATH", "help": "SpData assembly and calibrated response for a standalone S-8 document"}
+     ]},
+    {"name": "plan", "help": "compile and print a deterministic task plan without solving",
+     "args": [
+       {"flags": ["request"], "help": "task request or standalone FYO S-8 document"},
+       {"flags": ["--host-request"], "metavar": "PATH", "help": "SpData assembly and calibrated response for a standalone S-8 document"}
+     ]},
+    {"name": "replay-plan", "help": "recompile a built-in plan from its archived input and verify the result",
+     "args": [
+       {"flags": ["request"], "help": "saved execution plan document"}
+     ]},
+    {"name": "ingest-diagnostic", "help": "bind an archived diagnostic export to a validated observation slice",
+     "args": [
+       {"flags": ["request"], "help": "diagnostic source, channel mapping, quality and covariance request"}
+     ]},
+    {"name": "inspect-thomson", "help": "validate an assembled FYO Thomson dataset and summarize sample availability",
+     "args": [
+       {"flags": ["request"], "help": "request file with assembly, state identity and quality policy"}
+     ]},
+    {"name": "fit-point", "help": "fit a density profile from a calibrated fixed POINT chord",
+     "args": [
+       {"flags": ["request"], "help": "POINT response and observation request"}
+     ]},
+    {"name": "fit-thomson", "help": "fit fixed-response Thomson profiles with explicit profile priors",
+     "args": [
+       {"flags": ["request"], "help": "Thomson response and FYO assembly request"}
+     ]},
+    {"name": "fit-magnetic", "help": "fit current coordinates using a supplied fixed magnetic response",
+     "args": [
+       {"flags": ["request"], "help": "request file with state, response, observations and coordinate bounds"}
+     ]},
+    {"name": "assimilate", "help": "run universal M/D/K/Stage-C assimilation via Document Door",
+     "args": [
+       {"flags": ["request"], "help": "universal request or Fy plan.jsonld"},
+       {"flags": ["--out"], "metavar": "DIR", "help": "write record.jsonld in this directory"},
+       {"flags": ["--emit-workflow"], "action": "store_true", "help": "emit the equivalent canonical WorkflowGraph JSON-LD to stdout instead of executing"}
+     ]},
+    {"name": "uq", "help": "run universal assimilation with full UQ (NUTS/ADVI/multi-model) via Document Door",
+     "args": [
+       {"flags": ["request"], "help": "universal request or Fy plan.jsonld"},
+       {"flags": ["--out"], "metavar": "DIR", "help": "write record.jsonld in this directory"},
+       {"flags": ["--emit-workflow"], "action": "store_true", "help": "emit the equivalent canonical WorkflowGraph JSON-LD to stdout instead of executing"}
+     ]},
+    {"name": "ingest", "help": "canonical alias for `ingest-diagnostic` (or `inspect-thomson` with --diag thomson)",
+     "args": [
+       {"flags": ["request"], "help": "diagnostic ingestion or Thomson request file"},
+       {"flags": ["--diag"], "metavar": "NAME", "help": "optional diagnostic filter (e.g. thomson)"}
+     ]},
+    {"name": "fit", "help": "canonical alias for `fit-point`, `fit-thomson`, or `fit-magnetic` via --diagnostic",
+     "args": [
+       {"flags": ["request"], "help": "fit request file"},
+       {"flags": ["--diagnostic"], "choices": ["point", "thomson", "magnetic"], "help": "diagnostic channel (`point`, `thomson`, or `magnetic`; default: thomson)"}
+     ]},
+    {"name": "smooth", "help": "canonical alias for `reconstruct-temporal`",
+     "args": [
+       {"flags": ["request"], "help": "temporal assimilation or resume request"}
+     ]},
+    {"name": "replay", "help": "canonical alias for `replay-plan`",
+     "args": [
+       {"flags": ["request"], "help": "saved execution plan document"}
+     ]},
+    {"name": "inspect", "help": "inspect M/D/K stages, three-layer verdicts, time-alignment warnings, or compare two reconstruction runs",
+     "args": [
+       {"flags": ["record"], "help": "reconstruction output directory or reconstruction.json path"},
+       {"flags": ["--stage"], "choices": ["M", "D", "K"], "help": "optional stage filter (M, D, or K)"},
+       {"flags": ["--compare"], "metavar": "DIR", "help": "baseline reconstruction directory to compare against"}
+     ]},
+    {"name": "compare", "help": "compare two recorded equilibrium/kinetic reconstructions (beta_N, q1, geometry, profiles)",
+     "args": [
+       {"flags": ["subject"], "help": "subject recorded reconstruction JSON file"},
+       {"flags": ["reference"], "help": "reference recorded reconstruction JSON file"},
+       {"flags": ["--sawtooth"], "metavar": "FILE", "help": "optional sawtooth inversion radius measurement JSON file"}
+     ]},
+    {"name": "init-request", "help": "generate a documented fy run diag assimilate/uq/reconstruct request template",
+     "args": [
+       {"flags": ["--device"], "required": true, "help": "device identity (e.g. generic-d or scaffolded device name)"},
+       {"flags": ["--shot"], "type": "int", "help": "discharge number (default 1)"},
+       {"flags": ["--time"], "type": "float", "metavar": "SECONDS", "help": "discharge time slice in seconds (default 1.0)"},
+       {"flags": ["--kind"], "choices": ["assimilate", "uq", "reconstruct"], "help": "target workflow kind (default assimilate)"},
+       {"flags": ["-o", "--out"], "metavar": "PATH", "help": "destination JSON file (refuses to overwrite; omit for stdout)"}
+     ]}
+  ]
+}

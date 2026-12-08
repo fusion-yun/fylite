@@ -1,0 +1,68 @@
+[package]
+name = "fy"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.98.1"
+license = "Apache-2.0"
+description = "fylite native command-line host"
+repository = "https://github.com/fusion-yun/fylite"
+homepage = "https://github.com/fusion-yun/fylite"
+publish = false
+
+[features]
+default = ["cli", "static"]
+mdsip = ["sp-data/mdsip"]
+hdf5 = ["sp-data/hdf5"]
+netcdf = ["sp-data/netcdf"]
+zarr = ["sp-data/zarr"]
+static = ["sp-data/static"]
+http = ["sp-data/http"]
+builtin-kernel = ["dep:fy-kernel"]
+kernel = ["builtin-kernel"]
+cli_static = ["mdsip"]
+cli_core = ["mdsip", "hdf5", "netcdf", "http", "zarr"]
+builtin-dida = ["dep:fy-dida", "fy-dida/io"]
+diag = ["builtin-dida", "builtin-kernel", "fy-dida/fylite"]
+cli = ["cli_core", "builtin-kernel", "diag"]
+serve = ["dep:httparse"]
+
+[lib]
+name = "fy_host"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fy"
+path = "src/main.rs"
+
+[[test]]
+name = "eq_workflow_cli"
+required-features = ["cli_core", "builtin-kernel", "diag"]
+
+[[test]]
+name = "fast_pulse_cli"
+required-features = ["cli_core", "builtin-kernel"]
+
+[[test]]
+name = "graph_lifecycle_cli"
+required-features = ["cli_core", "builtin-kernel"]
+
+[[test]]
+name = "universal_pulse_cli"
+required-features = ["cli_core", "builtin-kernel"]
+
+[[test]]
+name = "diag_cli"
+required-features = ["cli"]
+
+[dependencies]
+fy-dida = { git = "ssh://git@github.com/simpla-fusion/fyDIDA.git", rev = "4e6993ece6cff28164c1fcc9141b0bddc93c36ac", default-features = false, optional = true }
+sp-doc = { git = "ssh://git@github.com/simpla-fusion/spdata.git", rev = "21295d86044c60b9369f7368ec6964103c0e8129", version = "=0.4.1", features = ["serde-json", "coupling"] }
+sp-data = { git = "ssh://git@github.com/simpla-fusion/spdata.git", rev = "21295d86044c60b9369f7368ec6964103c0e8129", version = "=0.4.1", default-features = false }
+ring = "=0.17.14"
+libc = "0.2"
+httparse = { version = "1.10.1", optional = true }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+toml_edit = { version = "0.25", default-features = false, features = ["parse"] }
+# Optional built-in physics kernel (`builtin-kernel` / `kernel`).
+fy-kernel = { git = "ssh://git@github.com/simpla-fusion/fyKernel.git", rev = "402d8818b1ed62fdd9e0b665a956ce95e436d5e7", default-features = false, features = ["core", "documents", "equilibrium", "parallel", "tglf", "dke"], optional = true }

@@ -1,0 +1,35 @@
+{
+  "id": "builtin.design.point",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:design/point"
+  ],
+  "expect_exit": 0,
+  "reference": "Native WorkflowGraph currently emits the universal-pulse interface contract",
+  "target": "design/point",
+  "physics": false,
+  "open_defect": {
+    "owner": "fylite",
+    "date": "2026-12-04",
+    "reason": "WorkflowGraph step currently dispatches code/universal_pulse contract revision 30.0 rather than native fy run design point"
+  },
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/fyo_interface_revision/numeric_value",
+      "op": "eq",
+      "limit": 30.0
+    }
+  ]
+}

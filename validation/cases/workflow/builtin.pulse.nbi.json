@@ -1,0 +1,52 @@
+{
+  "id": "builtin.pulse.nbi",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:pulse/nbi",
+    "--bind",
+    "equilibrium=seed:solovev-eq",
+    "--bind",
+    "core_profiles=seed:core-profiles",
+    "--bind",
+    "nbi={repo}/validation/fixtures/nbi-80kev.jsonld"
+  ],
+  "expect_exit": 0,
+  "reference": "Beam power balance from fylite_kernel/tests/test_beam_code.py",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_injected/numeric_value",
+      "op": "approx",
+      "limit": 1000000.0,
+      "atol": 1e-06,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/beam_absorbed/0",
+      "op": "sum_approx",
+      "limit": 1000000.0,
+      "atol": 0.001,
+      "unit": "W",
+      "terms": [
+        "/steps/step_1/outputs/entry/beam_shinethrough/0",
+        "/steps/step_1/outputs/entry/beam_orbit_loss/0"
+      ]
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "pulse/nbi",
+  "physics": true,
+  "inputs": {
+    "validation/fixtures/nbi-80kev.jsonld": "22531e7490b20b0915ba822ff7dc4295c27d20e937b04ee5604223125110b921"
+  }
+}

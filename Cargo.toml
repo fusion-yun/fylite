@@ -1,0 +1,6 @@
+[workspace]
+members = ["fy", "fy-py"]
+resolver = "2"
+
+[profile.release]
+panic = "unwind"

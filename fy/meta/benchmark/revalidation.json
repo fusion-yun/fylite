@@ -1,0 +1,1977 @@
+{
+ "recorded": "2026-12-08",
+ "kernel": {
+  "name": "fylite_kernel",
+  "commit": "f138931cf36bd785cea73d47cddce9fce38fe537"
+ },
+ "evidence": [
+  {
+   "file": "output.txt",
+   "sha256": "8495e7fe9422874f46bd94f220d6fead3985a5f4ebe0d0b9079c109373167a5d"
+  }
+ ],
+ "scope": "Gate rerun evidence only; historical comparison findings and readings are retained.",
+ "summary": {
+  "unevaluated": 44,
+  "pass": 22
+ },
+ "records": [
+  {
+   "id": "benchmark/records/eq-convention-gfile-cocos-roundtrip",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 5
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_gfile_roundtrip.py::test_every_number_survives_the_round_trip",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_gfile_roundtrip.py::test_the_first_line_is_an_invariant",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_gfile_roundtrip.py::test_the_cocos_measurement_does_not_move",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_gfile_equivalence.py::test_the_two_readers_agree_on_every_number",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_gfile_equivalence.py::test_the_header_survives_verbatim",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-convention-ladder-flux-gauge",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 1
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/surfaces.rs::fsa_tests::the_ladder_states_q_and_rho_in_one_gauge",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-evolve-analytic-circuit-limits",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 4
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_evolve_free_boundary.py::test_v21_a_shell_mode_decays_on_the_wall_time",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_evolve_free_boundary.py::test_v21_a_perfect_conductor_keeps_its_flux_while_the_plasma_ramps",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_evolve_free_boundary.py::test_v21_current_drive_reproduces_the_voltage_march",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_evolve_free_boundary.py::test_the_readings_are_the_registered_ones",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-forward-boundary-rule-vs-kefit",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 2
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_fr_eq_001_the_edge_rule_is_the_independent_code_s_answer",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_evolve_free_boundary.py::test_v21_the_forward_edge_rule_is_a_reading_not_a_band",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-forward-chease-solovev",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_fixed_boundary.py::test_v19_chease_on_the_same_contour",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-forward-free-boundary-convergence",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1,
+    "pass": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_fr_eq_001_the_default_forward_solve_converges_on_ip_and_echoes_its_setting",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/equilibrium.rs::free_boundary_tests::the_edge_rule_converges_and_moves_continuously",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-forward-green-response-shared",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_fr_eq_002_the_magnetics_jacobian_is_the_green_response",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-forward-kefit-east137985",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 3
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_b14_the_forward_solve_stays_in_the_band_on_kefits_magnetics_answers",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_b14_the_forward_solve_reproduces_its_recorded_readings",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_b14_the_point_profile_slice_is_recorded_outside_the_band",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-forward-self-contained-core",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_self_containment.py",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-forward-solovev-fixed-boundary",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_fixed_boundary.py::test_v19_fylite_recovers_the_solovev_map_inside_its_contour",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-forward-spectral-fixed-boundary",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 4,
+    "pass": 3
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_fixed_boundary.py::test_spectral_recovers_the_solovev_map_inside_its_contour",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_fixed_boundary.py::test_spectral_and_grid_agree_on_the_same_rectangle",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_fixed_boundary.py::test_b16_spectral_against_the_chease_archive",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::case::fixed_boundary_tests::method_grid_is_the_default_to_the_bit",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::case::fixed_boundary_tests::spectral_through_the_door_recovers_solovev",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::case::fixed_boundary_tests::grid_and_spectral_agree_on_solovev",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::case::fixed_boundary_tests::spectral_refusals_name_the_setting",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-inverse-core-field-recovery",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 1
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::static_inverse_core_tests::the_static_inverse_core_recovers_a_field_synthesised_from_known_currents",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-inverse-freegsnke-east137985",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 5
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape.py::test_b21_the_designed_boundary_stays_in_the_band",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape.py::test_b21_the_currents_differ_far_more_than_the_equilibria",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape.py::test_b21_the_design_reproduces_its_recorded_readings",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape.py::test_b21_the_target_curve_limits_are_recorded",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape.py::test_b21_the_released_design_holds_itself",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-inverse-iter-reference-separatrix",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 7
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape_iter.py::test_v22_the_designed_separatrix_stays_in_the_band",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape_iter.py::test_v22_the_design_does_not_buy_shape_with_current_the_machine_lacks",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape_iter.py::test_v22_the_target_curve_is_recorded_with_its_defects",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape_iter.py::test_v22_the_design_reproduces_its_recorded_readings",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape_iter.py::test_v22_the_unbounded_design_exceeds_the_dina_ratings_on_pf1_and_pf6",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape_iter.py::test_v22_within_the_dina_ratings_the_design_holds_them_and_converges",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_inverse_shape_iter.py::test_v22_the_design_recovers_a_separatrix_the_machine_can_make",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-reconstruct-curvature-prior",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_fr_eq_011_the_curvature_prior_is_opt_in_and_pulls_the_degenerate_case_back",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-reconstruct-fast-ion-pressure",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_fr_eq_008_the_fast_ion_pressure_is_subtracted_without_touching_sigma",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-reconstruct-kefit-twin",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_b15_kefit_on_the_twin_measurements_stays_in_its_band",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-reconstruct-kinetic-outer",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_fr_eq_010_the_kinetic_outer_loop_recovers_a_wrong_mapping",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-reconstruct-mse-shelved",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_mse_shelved.py::test_the_kernel_still_has_no_mse_response_row",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-reconstruct-posterior-bands",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "pass": 1,
+    "unevaluated": 4
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/inverse.rs::tests::the_posterior_covariance_is_the_scatter_the_fit_would_actually_have",
+     "verdict": "pass"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_uncertainty.py::test_the_bands_scale_exactly_with_the_measurement_sigma",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_uncertainty.py::test_the_covariance_is_a_covariance",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_uncertainty.py::test_the_band_is_reported_wide_enough_to_be_honest",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_uncertainty.py::test_the_recorded_readings_are_what_this_checkout_computes",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-reconstruct-twin-observable-space",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 2
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_nr_eq_004_the_twin_is_judged_in_observable_space",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_v18_fylite_recovers_the_twin_truth_and_reproduces_its_readings",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-reconstruct-twin-truth-recovery",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_equilibrium.py::test_v18_fylite_recovers_the_twin_truth_and_reproduces_its_readings",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-surface-chease-fixed-boundary-east",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 2
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_fixed_boundary.py::test_b16_fylite_reproduces_its_readings_and_stays_in_the_band_against_chease",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_fixed_boundary.py::test_b16_kefit_context_is_a_reading",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/eq-surface-mxh-gfile-fit",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "pass": 2,
+    "unevaluated": 9
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/geometry.rs::tests::a_circle_is_mxh_with_every_harmonic_zero",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/geometry.rs::tests::a_known_mxh_shape_comes_back_with_its_own_coefficients",
+     "verdict": "pass"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_every_real_machine_boundary_fits_inside_the_band",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_the_residual_sits_on_the_x_point",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_the_mxh_kappa_is_the_bounding_box_kappa",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_an_unclosed_outline_is_named_not_averaged_in",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_the_recorded_readings_are_what_this_checkout_computes",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_mast_and_jet_real_efit_boundaries_fit_inside_the_band",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_a_second_implementation_draws_the_same_curves",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_the_crosscheck_reproduces_where_julia_is_installed",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mxh_fit.py::test_by_the_criterions_own_rms_every_machine_is_in_the_band",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-analytic-ballooning-first-stability",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 5
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::alpha_zero_is_stable_for_every_shear",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_shooting_quantity_changes_sign_across_the_boundary",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_first_stability_boundary_rises_with_shear_at_the_textbook_slope",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_truncation_error_goes_as_one_over_n_and_sixteen_is_not_enough",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::no_crossing_in_the_scanned_domain_is_refused",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-analytic-external-kink-qlimit",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 5
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_uniform_current_band_edges_are_the_closed_form_ones",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::a_closer_wall_makes_the_band_narrower",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::a_more_peaked_current_makes_the_band_narrower",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::a_resonance_inside_the_domain_is_refused_by_name",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_marginal_point_does_not_move_with_the_grid",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-deltaw-delivery-records",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 11
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_energy_principle_records_have_no_growthrate",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_the_assembly_catches_an_energy_principle_record_with_a_growthrate",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_judged_quantities_ride_in_code_parameters_not_in_dd_fields",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_the_dd_field_set_is_the_ids_tables_own",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_l0_is_a_q_limit_and_says_so",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_the_surface_current_record_carries_its_own_caveats",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_ballooning_leaves_n_phi_empty_unless_given",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_an_empty_source_is_refused_for_the_oracle_and_the_scaling",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_a_scaling_fills_no_dd_field_and_refuses_non_finite",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_ideal_flag_is_never_guessed",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_mhd_records.py::test_the_module_imports_only_json_and_math_on_the_syntax_tree",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-deltaw-normal-modes",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 11
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::minimizing_over_u_and_v_closes_on_f_g_and_a_null_lagrangian",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::a_uniform_theta_pinch_has_its_analytic_spectrum",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::omega_squared_flips_where_the_energy_does",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::with_a_resonance_inside_the_stable_floor_converges_to_zero",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::the_vacuum_term_reproduces_the_analytic_band_edges",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::a_vacuum_is_not_a_pressureless_plasma",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::the_vacuum_coefficient_has_three_independent_checks",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::omega_squared_scales_as_one_over_rho_and_the_edge_does_not_see_gamma",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::the_mass_is_positive_definite_and_the_potential_is_symmetric",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::the_unstable_eigenvalue_converges_at_second_order",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests28::bad_physics_is_refused_by_name",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-deltaw-screw-pinch",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 9
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::the_two_forms_of_g_agree_under_equilibrium",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::the_lambda_form_is_the_same_energy",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::the_discrete_energy_converges_at_second_order",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::suydam_by_two_routes",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::without_shear_suydam_is_just_the_pressure_gradient",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::a_pure_axial_field_is_stable_and_a_current_is_not",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::the_eigenvalue_sign_is_the_sign_of_w_on_its_eigenvector",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::the_si_entry_converts_only_the_pressure",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests::bad_input_is_refused_by_name",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-deltaw-toroidal-fixed-boundary",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 7
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests::the_solovev_equilibrium_proves_itself",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests::the_nearly_straight_column_agrees_with_the_cylinder_code",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests::table_i_row_three_lands_in_the_band",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests::table_i_row_four_lands_in_the_band_and_the_spurious_mode_is_resolved_away",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests::the_orientation_guard_fires",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests::bad_grids_and_geometry_are_refused",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests::the_pencil_is_hermitian_and_the_mass_positive",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-deltaw-toroidal-free-boundary",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 4
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests30::the_toroidal_functions_match_their_integral",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests30::the_exterior_map_has_the_cylinder_limit",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests30::the_free_boundary_torus_tends_to_the_cylinder",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests30::table_i_no_wall_rows_land_within_the_band_and_the_wall_never_hurts",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-deltaw-wall-and-rwm",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 8
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests31::the_annulus_map_has_the_cylinder_limit",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests31::table_i_wall_rows_land_and_the_three_branches_are_ordered",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/toroidal.rs::tests31::a_wall_that_crosses_the_axis_is_refused",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests31::the_window_switches_at_the_analytic_band_edges",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests31::a_closer_wall_slows_the_mode_and_the_edge_solution_ignores_the_wall",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests31::the_geometry_factor_exact_and_approximate_agree_for_small_kb",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests31::dropping_the_null_lagrangian_boundary_term_hides_the_instability",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/screwpinch.rs::tests31::guards_are_named",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-energy-conformal-map",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 15
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_boundary_lands_on_the_curve",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_map_is_univalent_on_the_disk",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_robust_inverse_round_trips_up_to_the_edge",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_circle_degenerates_exactly",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::a_harmonic_function_converges_spectrally_only_in_the_conformal_basis",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::a_strong_d_is_where_the_five_fold_drop_is_lost",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::both_bases_coincide_on_the_circle",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::naive_newton_leaves_the_disk",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_boundary_spectrum_leaks_only_on_a_deformed_domain",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::bad_input_is_refused_by_name",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::f_second_derivative_is_the_limit_of_differenced_f_prime",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_chain_turns_p_equal_f_into_u_equal_w_exactly",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_analytic_chain_lands_on_12_147_with_no_step_to_choose",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_poly_basis_keeps_its_derivatives_through_a_linear_combination",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/numerics/conformal.rs::tests::the_upstream_spectral_convergence_case_is_reproduced_on_its_own_shape",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-energy-coupled-assembly",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 7
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::the_first_harmonic_of_inverse_r_squared_is_minus_two_epsilon",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::with_only_k_zero_the_blocks_do_not_talk_and_order_k_only_links_delta_m_k",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::coupling_is_linear_in_the_harmonic_amplitude",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::the_coupled_assembly_is_symmetric_and_the_check_can_fail",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::a_single_mode_with_only_k_zero_is_the_cylinder_again",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::sine_harmonics_are_returned_as_a_self_check",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::orders_beyond_nyquist_are_refused",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-energy-fluid-high-beta",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 9
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::the_surface_current_limit_closes_on_12_147",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::q_p_reduces_to_12_142",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::delta_w_f_reduces_to_12_143",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::the_cartesian_route_agrees",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::a_uniform_poloidal_field_leaves_no_second_part",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::line_bending_scales_as_n_squared_and_is_never_negative",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::the_three_terms_come_apart_and_the_default_grid_is_converged",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::with_constant_current_the_current_term_is_a_boundary_integral",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/fluid.rs::tests::half_a_field_a_coarse_grid_and_a_fractional_n_are_refused",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-energy-surface-current-beta-limit",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 18
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_mlp_series_reproduces_the_printed_fractions",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_matrix_coefficients_reproduce_the_right_hand_side_of_12_164",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_root_is_1_69_and_the_beta_limit_0_21_belongs_to_q_crit_1_71",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::w_is_negative_below_the_threshold_and_rises_through_it",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::w13_has_no_pi_squared_term",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_low_beta_limit_is_the_cylinder_with_the_kruskal_shafranov_threshold",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_source_names_the_section_and_the_equations",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::no_sign_change_in_the_interval_is_refused",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_reduction_holds_only_where_the_xi1_xi3_block_is_positive",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_closed_form_route_rebuilds_12_164_at_k2_equal_one",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_whole_boundary_has_both_analytic_ends",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::the_wall_factor_has_both_limits_and_never_overflows",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::without_a_wall_the_band_is_the_equilibrium_limit_root_and_nothing_below_it",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_eigenvalue_test_agrees_with_eq_12_163_wherever_that_reduction_holds",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::a_wall_opens_a_lower_edge_and_narrows_the_band_to_the_srs_readings",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_band_closes_where_the_wall_is_close_enough_and_a_touching_wall_stabilizes_everything",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_wall_correction_is_the_wall_factor_summed_the_long_way",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_band_refuses_what_it_cannot_honestly_report",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-energy-three-term-assembly",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 13
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::under_the_ordered_equilibrium_the_residual_is_third_order",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_surface_term_alone_is_third_order_too",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::under_exact_pressure_balance_the_residual_is_first_order",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_fluid_and_vacuum_terms_are_the_closed_form_ones_at_any_eps",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_default_grid_is_converged",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_analytic_derivative_agrees_with_the_spectral_one",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::k2_at_or_above_one_is_refused_and_bad_input_is_named",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::a_one_sided_difference_breaks_solvability",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::polarization_recovers_a_known_form",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_closed_form_route_rebuilds_12_164_at_k2_equal_one",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_whole_boundary_has_both_analytic_ends",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::the_book_ordered_surface_term_reproduces_the_upstream_delta_over_eps",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/highbeta.rs::tests::with_the_book_surface_term_the_marginal_point_and_every_k_are_first_order",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-energy-vacuum-general-shape",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 9
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::the_circle_is_exact_for_any_g",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::a_concentric_wall_reproduces_the_wall_factor",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::a_near_wall_needs_the_resolution_its_gap_asks_for",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::the_wall_factor_has_both_limits_and_never_overflows",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::a_far_wall_is_no_wall_and_a_closer_wall_costs_more",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::energy_is_positive_quadratic_and_gauge_free_on_a_strong_d",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::a_deformed_boundary_converges_spectrally_and_shape_enters",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::an_ellipse_reproduces_its_added_mass",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/vacuum.rs::tests::bad_data_and_bad_geometry_are_refused_by_name",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-energy-variational-cylinder",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 8
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::the_variational_marginal_reproduces_the_analytic_band_edge",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::the_two_routes_agree_including_a_peaked_profile",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::on_a_peaked_profile_the_internal_drive_really_takes_part",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::a_is_symmetric_and_b_is_positive_definite",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::the_symmetry_check_can_fail",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::linear_elements_converge_at_second_order",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::a_resonance_inside_the_plasma_is_refused",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/variational.rs::tests::a_is_a_length_scale",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-vertical-coil-forces-analytic",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "pass": 7,
+    "unevaluated": 6
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/electromagnetics.rs::tests::a_single_ring_feels_the_hoop_force_the_closed_form_gives",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/electromagnetics.rs::tests::two_coaxial_rings_push_with_the_gradient_of_their_mutual",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/electromagnetics.rs::tests::the_field_at_a_rings_centre_is_the_textbook_one",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/electromagnetics.rs::tests::the_set_pushes_on_itself_and_nothing_else",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/electromagnetics.rs::tests::far_apart_rings_become_two_dipoles",
+     "verdict": "pass"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_coil_forces.py::test_the_vertical_forces_cancel_over_the_whole_set",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_coil_forces.py::test_the_hoop_term_is_outward_on_every_energised_conductor",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_coil_forces.py::test_a_weakly_energised_outer_coil_is_pulled_inward_by_the_stack",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_coil_forces.py::test_the_recorded_readings_are_what_this_checkout_computes",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_coil_forces.py::test_the_surface_field_now_converges_with_the_filament_count",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/electromagnetics.rs::tests::the_converged_surface_field_matches_the_field_just_outside_and_ignores_the_filament_count",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/equilibrium/electromagnetics.rs::tests::the_loop_field_closed_form_is_the_gradient_of_the_mutual_inductance",
+     "verdict": "pass"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_coil_forces.py::test_a_second_implementation_gives_the_same_forces",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-vertical-freegsnke-east137985",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 8,
+    "pass": 2
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_mhd_vertical.py::test_the_growth_rate_is_proportional_to_the_wall_resistance",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mhd_vertical.py::test_a_wall_further_out_grows_faster_until_the_ideal_limit",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mhd_vertical.py::test_the_ideal_tier_is_loud_and_not_a_plausible_number",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mhd_vertical.py::test_the_linear_model_has_a_carrier_to_land_in",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mhd_vertical.py::test_the_wall_and_the_growth_rate_agree_with_freegsnke",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mhd_vertical.py::test_the_recorded_identity_readings_are_what_this_checkout_computes",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mhd_vertical.py::test_the_recorded_identity_readings_are_what_this_checkout_computes",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::the_coupling_gradient_meets_the_closed_form_near_the_axis",
+     "verdict": "pass"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_mhd_vertical.py::test_the_stiffness_identity_closes_filament_by_filament",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/mhd/stability.rs::tests::one_passive_loop_that_can_hold_the_plasma_gives_the_single_loop_closed_form",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/mhd-vertical-lti-export",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 8
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_lti_export.py::test_a_single_loop_decays_at_minus_r_over_l",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_lti_export.py::test_two_coupled_loops_have_the_closed_form_eigenvalues",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_lti_export.py::test_the_rigid_tier_is_a_rank_one_update_of_the_static_one",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_lti_export.py::test_one_loop_and_a_rigid_plasma_reproduce_the_dispersion_root",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_lti_export.py::test_on_east_the_exported_gamma_is_the_kernels_growth_rate",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_lti_export.py::test_beyond_the_ideal_limit_the_export_is_refused",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_lti_export.py::test_the_plasma_response_is_a_parameter_and_the_unimplemented_tier_is_named",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_lti_export.py::test_the_carrier_is_em_coupling_and_its_fields_exist",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-closure-15d-source-switches",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 6
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_switch_sweep_reproduces_its_recorded_readings",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_energy_balance_holds_on_every_variant",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_every_opened_switch_moves_at_least_one_output",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_sawtooth_is_refused_without_the_current_channel",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_current_switch_alone_feeds_the_driven_channels_nothing",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_driven_currents_answer_when_their_sources_are_given",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-closure-dt-burn-astra",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 2,
+    "pass": 3
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_alpha_share_is_the_q_value_ratio_at_every_operating_point",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_alpha_share_against_the_rounded_branching_is_the_rounding",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/zerod.rs::tests::alpha_fraction_is_the_physical_one",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/zerod.rs::tests::the_alpha_power_density_lands_on_astra_s_profiles",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/zerod.rs::tests::the_post_split_lands_on_astra_s_iter_burn",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-closure-lazy-plugin-resolution",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_engine_imports_only_stdlib.py",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-closure-plugin-dispatch",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 3
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_five_closure_names_dispatch_to_distinct_behaviour",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_an_unknown_closure_is_refused_with_the_valid_set",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_every_closure_that_runs_answers_with_the_same_keys",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-conservation-fyo-dd-contract",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_fyo_paths_have_a_dd_home.py",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-conservation-time-order",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 2
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_theta_scheme_converges_at_the_order_it_claims",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::a_long_march_lands_on_the_steady_solve",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-coupling-equilibrium-outer-loop",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 1
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::steady_equilibrium_tests::the_outer_loop_alternates_the_current_and_the_equilibrium_on_cfedr",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-coupling-interpretive-inversion",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "pass": 5,
+    "unevaluated": 8
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_interpretive_inversion_matches_its_closed_form_and_masks_flat_profiles",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_transport_core.py::test_interpretive_inverts_a_known_conduction_solve",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_transport_core.py::test_the_round_trip_converges_at_second_order",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_interpretive_code.py::test_the_miller_tier_with_deposition_only_is_the_same_to_the_bit",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_interpretive_code.py::test_every_source_on_is_the_same_to_the_bit",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_interpretive_code.py::test_without_an_ion_temperature_ti_is_te_and_the_note_says_so",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_interpretive_code.py::test_the_gfile_tier_is_the_traced_ladder",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_interpretive_code.py::test_a_bound_ladder_is_taken_as_given",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_interpretive_code.py::test_refusals_name_the_thing",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::interpretive_source_tests::a_table_of_the_gaussian_inverts_to_the_gaussian_chi",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::interpretive_source_tests::a_table_and_the_sliders_together_or_a_psi_grid_on_miller_are_refused",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::interpretive_source_tests::the_exchange_moves_power_from_electrons_to_ions_and_matches_the_nrl_rate",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::interpretive_source_tests::a_driven_current_table_is_integrated_in_its_own_measure",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-coupling-nn-weights-external",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 4
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_no_weight_table_is_compiled_into_the_kernel",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_models_live_outside_the_package",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_checkout_reaches_its_own_models",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_a_missing_model_is_refused_by_name",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-equations-boundary-family",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 3
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_register_numbers_for_the_b0_dot_dead_path_and_the_exchange_ledger",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::a_new_channel_needs_no_solver_change",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_four_channels_keep_their_numbers_bit_for_bit",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-equations-channel-descriptor",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 3
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::a_new_channel_needs_no_solver_change",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_four_channels_keep_their_numbers_bit_for_bit",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_implicit_sink_is_a_dead_path_when_it_is_not_asked_for",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-paradigm-coupled-block-adr",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "pass": 6,
+    "unevaluated": 2
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_coupled_step_is_the_implicit_solution_of_every_channel",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_implicit_exchange_closes_the_books_and_needs_no_dt_cap",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_block_thomas_solve_is_the_dense_solve_and_reduces_to_thomas",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_implicit_pair_without_exchange_is_the_sequential_pair",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_register_numbers_for_the_b0_dot_dead_path_and_the_exchange_ledger",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/scenario.rs::tests::the_evolve_heat_entry_is_the_explicit_loop_bit_for_bit",
+     "verdict": "pass"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_coupled_solve_converges_on_the_iter_case_and_differs_from_the_sequential_pair",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_evolve_entry.py::test_the_coupled_solve_reads_no_ohmic_lag",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-paradigm-flux-match-vs-pde",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 1
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_pde_and_the_newton_flux_match_find_the_same_root",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-paradigm-momentum-channel",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "pass": 2,
+    "unevaluated": 6
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::a_momentum_pinch_lands_on_its_closed_form_at_second_order",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::a_torqued_momentum_channel_lands_on_its_closed_form",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_momentum_channel_code.py::test_the_prandtl_closure_is_published_on_the_dd4_names",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_momentum_channel_code.py::test_an_inward_pinch_raises_the_axis_rotation",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_momentum_channel_code.py::test_a_given_turbulent_chi_phi_replaces_the_prandtl_closure",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_momentum_channel_code.py::test_the_momentum_closure_inputs_are_refused_without_the_channel",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_momentum_channel_code.py::test_the_turbulence_door_turns_the_toroidal_stress_into_chi_phi_on_request",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/tests/test_evolve_turbulent_code.py::test_the_turbulent_tier_with_rotation_equals_the_loop_to_the_bit",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-paradigm-pereverzev",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 6,
+    "pass": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_transport_pc.py::test_the_steady_state_does_not_depend_on_d_pc",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_pc.py::test_d_pc_actually_reaches_the_assembly",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_pc.py::test_the_bare_loop_does_not_stagnate_in_this_closure_family",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_pc.py::test_the_large_d_pc_end_is_recorded_as_not_converged",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_pc.py::test_a_critical_gradient_closure_stalls_the_bare_loop_and_pereverzev_rescues_it",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_pc.py::test_the_critical_readings_are_what_this_checkout_computes",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/door/case/mod.rs::tests::a_critical_gradient_closure_stalls_the_bare_loop_and_pereverzev_rescues_it",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-pedestal-eped-feedback",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "pass": 1,
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/pedestal.rs::tests::eped1nn_is_epednn_jl_on_three_machines",
+     "verdict": "pass"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_transport_gates.py::test_the_pedestal_feedback_settles_on_the_eped_target",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-pedestal-fast-inventory-metis",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 2,
+    "pass": 4
+   },
+   "gates": [
+    {
+     "name": "tests/test_fast_metis_benchmark.py::test_conditional_metis_gates",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/test_fast_metis_benchmark.py::test_trajectory_changes_refines_and_keeps_external_sources_separate_from_fusion",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::fast::tests::particles_follow_independent_backward_euler_decay_and_original_energy_ledger",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::fast::tests::transient_fusion_keeps_deuterium_plus_helium_nuclear_book_without_steady_reset",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::fast::tests::different_numerical_seeds_reach_same_candidate_with_source_feedback_and_replay",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::fast::tests::refused_interval_and_bad_work_never_mutate_old_history",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-pedestal-sawtooth-kadomtsev",
+   "gate_verdict": "pass",
+   "counts": {
+    "pass": 2
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::a_crash_conserves_the_content_it_flattens",
+     "verdict": "pass"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/transport/transport.rs::tests::the_reconnection_leaves_q_at_one_inside_and_reports_what_it_moved",
+     "verdict": "pass"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-sources-ec-toray-cfedr",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 4
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_ec_the_branch_is_read_off_torays_data",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_ec_the_ray_follows_torays",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_ec_deposition_and_current_against_torays",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_ec_the_comparison_reproduces_its_reading",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-sources-eccd-metis",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "pass": 1,
+    "unevaluated": 1
+   },
+   "gates": [
+    {
+     "name": "$FYLITE_KERNEL/src/heating/rfray.rs::tests::the_adjoint_eccd_sits_in_the_band_of_metis_and_its_giruzzi_fit",
+     "verdict": "pass"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_hcd_the_kernel_metis_readings_sit_in_the_kernel_bands",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-sources-icrh-metis",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 7
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_icrh_the_door_places_the_layer_where_metis_does",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_icrh_the_tail_and_the_split_land_in_metis_band",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_icrh_the_profile_peaks_and_spreads_where_metis_wrote_it",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_icrh_reproduces_its_reading",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_hcd_the_kernel_metis_readings_sit_in_the_kernel_bands",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_icrh_the_account_closes_and_the_unsettled_rows_stay_excluded",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_icrh_the_layer_rows_and_grid_step_are_metis_own",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-sources-lh-genray",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 3
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_lh_the_deposition_sits_where_genray_absorbs_it",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_lh_the_account_and_the_volume_agree",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_lh_reproduces_its_reading",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-sources-nbi-nubeam",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 3
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_nbi_the_beam_ions_are_born_where_and_as_fast_as_nubeam_births_them",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_nbi_the_plasma_state_is_read_as_nubeam_read_it",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_nbi_reproduces_its_reading",
+     "verdict": "unevaluated"
+    }
+   ]
+  },
+  {
+   "id": "benchmark/records/tr-sources-power-closure",
+   "gate_verdict": "unevaluated",
+   "counts": {
+    "unevaluated": 4,
+    "pass": 1
+   },
+   "gates": [
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_hcd_nbi_account_closes_with_all_three_sinks_carrying_power",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_hcd_lh_account_closes",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_hcd_ec_account_closes",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "tests/benchmark/test_benchmark_hcd.py::test_hcd_the_accounts_reproduce_their_reading",
+     "verdict": "unevaluated"
+    },
+    {
+     "name": "$FYLITE_KERNEL/src/heating/hcd/icrh.rs::tests::profile_normalisation",
+     "verdict": "pass"
+    }
+   ]
+  }
+ ]
+}

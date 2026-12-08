@@ -1,0 +1,44 @@
+{
+  "id": "builtin.pulse.icrh",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:pulse/icrh"
+  ],
+  "expect_exit": 0,
+  "reference": "ICRH electron/ion absorption must sum to total absorbed power",
+  "target": "pulse/icrh",
+  "physics": true,
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_el/numeric_value",
+      "op": "sum_approx",
+      "limit": null,
+      "terms": [
+        "/steps/step_1/outputs/p_ion/numeric_value"
+      ],
+      "atol": 1e-06,
+      "unit": "W",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/p_absorbed/numeric_value"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_absorbed/numeric_value",
+      "op": "le",
+      "limit": 2000000.000001,
+      "unit": "W"
+    }
+  ]
+}

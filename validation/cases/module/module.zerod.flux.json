@@ -1,0 +1,43 @@
+{
+  "id": "module.zerod.flux",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"zerod\",\"settings\":{\"tite\":0.9,\"pn\":1.0,\"pt\":1.5,\"edge_frac\":0.05,\"r0\":6.2,\"a\":1.75,\"kappa\":1.9,\"zeff\":1.8,\"li\":0.9,\"dtf\":0.5,\"n_rho\":41,\"bt\":5.3,\"t_bd\":0.0,\"t_ru\":1.0,\"t_ft\":2.0,\"t_end\":3.0,\"stage\":\"flux\"},\"inputs\":{\"summary\":{\"@type\":\"fyo:summary\",\"time\":[0.0,1.0,2.0,3.0],\"global_quantities\":{\"ip\":{\"value\":[0.0,15000000.0,15000000.0,0.0]},\"v_loop\":{\"value\":[2.0,2.0,2.0,2.0]}},\"local\":{\"magnetic_axis\":{\"n_e\":{\"value\":[1e+19,1e+20,1e+20,1e+19]},\"t_e\":{\"value\":[100.0,20000.0,20000.0,100.0]}}},\"heating_current_drive\":{\"power_additional\":{\"value\":[0.0,33000000.0,33000000.0,0.0]}}}}}"
+  ],
+  "expect_exit": 0,
+  "reference": "A constant 2 V loop voltage integrated over the three-second waveform gives 6 Wb",
+  "target": "code/zerod",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/flux_phi_consumed/numeric_value",
+      "op": "approx",
+      "limit": 6.0,
+      "atol": 1e-12,
+      "unit": "Wb"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/flux_v_flattop/numeric_value",
+      "op": "approx",
+      "limit": 2.0,
+      "atol": 1e-12,
+      "unit": "V"
+    }
+  ],
+  "physics": true,
+  "variants": {
+    "stage": "flux"
+  }
+}

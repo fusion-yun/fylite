@@ -1,0 +1,44 @@
+{
+  "id": "module.fixed-boundary.spectral",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"fixed_boundary\",\"inputs\":{\"equilibrium\":\"seed:solovev-eq\"},\"settings\":{\"nr\":33,\"nz\":33,\"method\":\"spectral\"}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Manufactured Solov’ev seed in fy/src/cli/workflow_engine.rs, 2% q0 criterion from fy/tests/eq_workflow_cli.rs",
+  "target": "code/fixed_boundary",
+  "physics": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/q0/numeric_value",
+      "op": "approx",
+      "limit": 0.8348156699153285,
+      "atol": 0,
+      "rtol": 0.02,
+      "unit": "1"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/axis_r/numeric_value",
+      "op": "approx",
+      "limit": 1.8,
+      "atol": 0.042187499999999996,
+      "unit": "m"
+    }
+  ],
+  "variants": {
+    "method": "spectral"
+  }
+}

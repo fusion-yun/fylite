@@ -1,0 +1,57 @@
+{
+  "id": "builtin.eq.evolve-fb",
+  "suite": "workflow",
+  "target": "eq/evolve-fb",
+  "argv": [
+    "run",
+    "builtin:eq/evolve-fb",
+    "--bind",
+    "equilibrium=seed:solovev-eq",
+    "--bind",
+    "pulse={repo}/validation/fixtures/free-boundary-current-pulse.jsonld",
+    "passive=none"
+  ],
+  "expect_exit": 0,
+  "physics": true,
+  "reference": "Prescribed 500 kA at both times with no passive conductor and zero coil drive.",
+  "inputs": {
+    "validation/fixtures/free-boundary-current-pulse.jsonld": "9afb0a8ba4b24096548918b2a9ed3b5c8cb2a3baa880717b498a0fff4ddd515e"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/time",
+      "op": "eq",
+      "limit": [
+        0.0,
+        0.001
+      ],
+      "unit": "s"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/ip",
+      "op": "eq",
+      "limit": [
+        500000.0,
+        500000.0
+      ],
+      "unit": "A"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/gs_unconverged/numeric_value",
+      "op": "eq",
+      "limit": 0.0
+    }
+  ]
+}

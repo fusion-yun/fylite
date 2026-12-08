@@ -1,0 +1,22 @@
+[package]
+name = "fy-py"
+version = "0.0.1"
+edition = "2021"
+license = "Apache-2.0"
+description = "Minimal PyO3 native extension exposing FyLite FYO/JSON-LD entrypoints"
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[features]
+default = ["builtin-kernel", "diag"]
+builtin-kernel = ["fy/builtin-kernel"]
+diag = ["fy/diag"]
+full-io = ["fy/cli"]
+
+[dependencies]
+fy = { path = "../fy", default-features = false, features = ["cli_static"] }
+pyo3 = { version = "0.27", features = ["extension-module", "abi3-py312"] }
+serde_json = "1"

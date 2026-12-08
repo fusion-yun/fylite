@@ -1,0 +1,43 @@
+{
+  "id": "builtin.eq.free-boundary",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:eq/free-boundary",
+    "--bind",
+    "discharge=seed:pf-currents",
+    "--bind",
+    "equilibrium=seed:solovev-eq"
+  ],
+  "expect_exit": 0,
+  "reference": "Prescribed 500 kA current target in the synthetic equilibrium seed",
+  "target": "eq/free-boundary",
+  "physics": true,
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/ip/numeric_value",
+      "op": "approx",
+      "limit": 500000.0,
+      "atol": 0,
+      "rtol": 1e-06,
+      "unit": "A"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/converged/numeric_value",
+      "op": "eq",
+      "limit": 1.0
+    }
+  ]
+}

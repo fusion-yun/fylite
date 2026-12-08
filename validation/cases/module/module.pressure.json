@@ -1,0 +1,60 @@
+{
+  "id": "module.pressure",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"pressure\",\"inputs\":{\"ne\":[4e+19,1e+19],\"te\":[1500.0,100.0],\"ni\":[4e+19,1e+19],\"ti\":[1500.0,100.0]},\"settings\":{\"ion_species\":1,\"ne_source\":\"data:synthetic/ne\",\"te_source\":\"data:synthetic/te\",\"ni_sources\":\"model:ni=ne\",\"ti_sources\":\"model:Ti=Te\"}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Ideal partial pressure n e T with e=1.602176634e-19 J/eV",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/p_e/0",
+      "op": "approx",
+      "limit": 9613.059803999999,
+      "atol": 0,
+      "rtol": 1e-12,
+      "unit": "Pa"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/p_e/1",
+      "op": "approx",
+      "limit": 160.2176634,
+      "atol": 0,
+      "rtol": 1e-12,
+      "unit": "Pa"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/p_i/0",
+      "op": "approx",
+      "limit": 9613.059803999999,
+      "atol": 0,
+      "rtol": 1e-12,
+      "unit": "Pa"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/p_i/1",
+      "op": "approx",
+      "limit": 160.2176634,
+      "atol": 0,
+      "rtol": 1e-12,
+      "unit": "Pa"
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "code/pressure",
+  "physics": true
+}

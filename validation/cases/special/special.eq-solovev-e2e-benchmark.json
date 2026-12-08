@@ -1,0 +1,60 @@
+{
+  "id": "special.eq-solovev-e2e-benchmark",
+  "suite": "special",
+  "argv": [
+    "run",
+    "builtin:eq/solve-and-analyze",
+    "--bind",
+    "step_1.equilibrium=seed:solovev-eq",
+    "step_1.nr=65",
+    "step_1.nz=65"
+  ],
+  "expect_exit": 0,
+  "reference": "End-to-end 65x65 fixed-boundary Solov'ev equilibrium solve + shape/li3/MXH geometry analysis benchmark",
+  "target": "eq/solve-and-analyze",
+  "physics": true,
+  "cross_step": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/r0/numeric_value",
+      "op": "approx",
+      "limit": 1.720294044989533,
+      "atol": 1e-05,
+      "unit": "m"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/a/numeric_value",
+      "op": "approx",
+      "limit": 0.5297059550104669,
+      "atol": 1e-05,
+      "unit": "m"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/kappa/numeric_value",
+      "op": "approx",
+      "limit": 1.6671416106920178,
+      "atol": 0.001,
+      "unit": "1"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/li3/numeric_value",
+      "op": "approx",
+      "limit": 0.4191332781255675,
+      "atol": 0.001,
+      "unit": "1"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "builtin.design.breakdown",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:design/breakdown",
+    "card_limits=0"
+  ],
+  "expect_exit": 0,
+  "reference": "Zero-current, no pre-imposed poloidal field for the built-in generic-d coil card",
+  "target": "design/breakdown",
+  "physics": true,
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/b_max/numeric_value",
+      "op": "approx",
+      "limit": 0,
+      "atol": 1e-12,
+      "unit": "T"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/limits_enforced/numeric_value",
+      "op": "eq",
+      "limit": 1.0
+    }
+  ]
+}

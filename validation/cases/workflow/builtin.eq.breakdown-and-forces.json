@@ -1,0 +1,56 @@
+{
+  "id": "builtin.eq.breakdown-and-forces",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:eq/breakdown-and-forces"
+  ],
+  "expect_exit": 0,
+  "reference": "Zero coil current gives zero Lorentz force",
+  "target": "eq/breakdown-and-forces",
+  "physics": true,
+  "cross_step": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/b_max/numeric_value",
+      "op": "approx",
+      "limit": 0,
+      "atol": 1e-12,
+      "unit": "T"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/f_r_total/numeric_value",
+      "op": "approx",
+      "limit": 0,
+      "atol": 1e-09,
+      "unit": "N"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/outputs/f_z_net/numeric_value",
+      "op": "approx",
+      "limit": 0,
+      "atol": 1e-09,
+      "unit": "N"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_2/record/inputs/1/bound_to",
+      "op": "same",
+      "limit": null,
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/discharge"
+    }
+  ]
+}

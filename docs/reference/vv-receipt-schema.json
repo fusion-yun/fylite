@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simpla-fusion.github.io/fylite/schemas/vv-receipt-v1.json",
+  "title": "FyLite Unified V&V Receipt Envelope (fy.vv-receipt/1)",
+  "description": "Single-source Verification, Validation & Benchmark receipt envelope shared across fyKernel, fyDIDA, and fylite.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "repo",
+    "commit",
+    "dirty",
+    "tier",
+    "generated_at",
+    "upstream_pins",
+    "counts",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": "fy.vv-receipt/1"
+    },
+    "repo": {
+      "type": "string",
+      "enum": ["fyKernel", "fyDIDA", "fylite"]
+    },
+    "commit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dirty": {
+      "type": "boolean"
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["pr", "merge", "release"]
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "upstream_pins": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["PASS", "FAIL", "OPEN_DEFECT", "BLOCKED", "STALE"],
+      "properties": {
+        "PASS": { "type": "integer", "minimum": 0 },
+        "FAIL": { "type": "integer", "minimum": 0 },
+        "OPEN_DEFECT": { "type": "integer", "minimum": 0 },
+        "BLOCKED": { "type": "integer", "minimum": 0 },
+        "STALE": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "suite",
+          "status",
+          "duration_s",
+          "metrics",
+          "reference",
+          "reason"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": ["unit", "integration", "benchmark", "vv", "qualification"]
+          },
+          "suite": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "OPEN_DEFECT", "BLOCKED", "STALE"]
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "metrics": {
+            "type": "object"
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    }
+  }
+}

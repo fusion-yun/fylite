@@ -1,0 +1,39 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "scenarios/pulse/generic-st-evolve",
+  "type": "fyo:ScenarioSpecification",
+  "title": {
+    "zh": "通用球形环 Fast 级放电演化",
+    "en": "Generic Spherical Tokamak Fast-tier pulse evolution"
+  },
+  "device": "generic-st",
+  "format": "jsonld",
+  "command": [
+    "run",
+    "{repo}/scenario/pulse/generic-st-evolve/input/plan.jsonld",
+    "--device",
+    "generic-st",
+    "--offline",
+    "--format",
+    "jsonld",
+    "-o",
+    "{out}"
+  ],
+  "inputs": [
+    "input/plan.jsonld"
+  ],
+  "outputs": [
+    "record.jsonld",
+    "entry.fyo.jsonld",
+    "summary.fyo.jsonld",
+    "equilibrium.fyo.jsonld",
+    "core_profiles.fyo.jsonld",
+    "core_sources.fyo.jsonld",
+    "core_transport.fyo.jsonld",
+    "pf_active.fyo.jsonld"
+  ],
+  "tolerances": {
+    "rtol": 1e-06,
+    "atol": 1e-09
+  }
+}

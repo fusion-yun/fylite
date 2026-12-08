@@ -1,0 +1,13 @@
+{
+  "id": "module.core-edge.missing-input",
+  "suite": "module",
+  "target": "code/core_edge",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"core_edge\",\"inputs\":{\"equilibrium\":\"missing-validation-input.jsonld\"}}"
+  ],
+  "expect_exit": 2,
+  "stderr_contains": "input `equilibrium`: `missing-validation-input.jsonld` is not a file",
+  "reference": "The core-edge operator requires a valid equilibrium source."
+}

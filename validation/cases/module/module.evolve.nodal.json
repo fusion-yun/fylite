@@ -1,0 +1,43 @@
+{
+  "id": "module.evolve.nodal",
+  "suite": "module",
+  "target": "code/evolve",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"evolve\",\"settings\":{\"grid\":\"nodal\",\"te_axis\":1000.0,\"ti_axis\":1000.0,\"ne_axis\":1e+19,\"edge_te\":1000.0,\"edge_ti\":1000.0,\"edge_ne\":1e+19,\"dt\":0.001,\"n_steps\":3,\"n\":17,\"chi0\":1.0,\"a\":0.45,\"r0\":1.8,\"q95\":3.0,\"kappa\":1.7,\"delta\":0.08,\"b0\":2.0,\"ip_a\":500000.0},\"inputs\":{\"equilibrium\":\"seed:solovev-eq\"}}"
+  ],
+  "reference": "Constant initial and boundary temperature with no heating or radiation is stationary.",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "expect_exit": 0,
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/summary/local/magnetic_axis/t_e/value/0",
+      "op": "approx",
+      "limit": 1000.0,
+      "atol": 1e-09,
+      "unit": "eV"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/summary/local/magnetic_axis/t_i_average/value/0",
+      "op": "approx",
+      "limit": 1000.0,
+      "atol": 1e-09,
+      "unit": "eV"
+    }
+  ],
+  "physics": true,
+  "variants": {
+    "grid": "nodal"
+  }
+}

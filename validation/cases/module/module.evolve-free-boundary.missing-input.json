@@ -1,0 +1,13 @@
+{
+  "id": "module.evolve-free-boundary.missing-input",
+  "suite": "module",
+  "target": "code/evolve_free_boundary",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\": \"evolve_free_boundary\", \"inputs\": {\"pulse\": \"missing-validation-pulse.jsonld\"}}"
+  ],
+  "expect_exit": 2,
+  "stderr_contains": "input `pulse`: `missing-validation-pulse.jsonld` is not a file",
+  "reference": "The free-boundary evolution requires a pulse time and current document."
+}

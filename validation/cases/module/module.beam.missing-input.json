@@ -1,0 +1,16 @@
+{
+  "id": "module.beam.missing-input",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\": \"beam\", \"inputs\": {\"nbi\": \"missing-validation-input.jsonld\"}}"
+  ],
+  "expect_exit": 2,
+  "reference": "Missing required IDS input is refused",
+  "target": "code/beam",
+  "stderr_contains": "input `nbi`: `missing-validation-input.jsonld` is not a file",
+  "absent_artifacts": [
+    "record/workflow_record.jsonld"
+  ]
+}

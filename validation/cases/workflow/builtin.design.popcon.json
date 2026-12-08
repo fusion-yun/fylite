@@ -1,0 +1,42 @@
+{
+  "id": "builtin.design.popcon",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:design/popcon"
+  ],
+  "expect_exit": 0,
+  "reference": "Four-by-four design sweep, exhaustive outcome partition",
+  "target": "design/popcon",
+  "physics": true,
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_points/numeric_value",
+      "op": "eq",
+      "limit": 16.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_feasible/numeric_value",
+      "op": "sum_approx",
+      "limit": 16,
+      "atol": 0,
+      "terms": [
+        "/steps/step_1/outputs/n_infeasible/numeric_value",
+        "/steps/step_1/outputs/n_unknown/numeric_value",
+        "/steps/step_1/outputs/n_failed/numeric_value"
+      ]
+    }
+  ]
+}

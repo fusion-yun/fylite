@@ -1,0 +1,3176 @@
+{
+ "spec_version": 2,
+ "prog": "fy",
+ "description": "Native physics modelling and data command line",
+ "hosts": {
+  "rust": {
+   "exe": "fy",
+   "kind": "command-line"
+  }
+ },
+ "commands": [
+  {
+   "name": "run",
+   "hosts": [
+    "rust"
+   ],
+   "open_parameters": "scenario",
+   "help": "Run physics plans, workflows (`spo:Workflow` / `builtin:*` / `-c` / `-`), or domain subcommands (`design`, `eq`, `pulse`, `diag`, `op`, `plan`, `resume`, `inspect`)",
+   "args": [
+    {
+     "flags": [
+      "target"
+     ],
+     "nargs": "*",
+     "metavar": "MODE|LINE|CONFIG|PLAN|builtin:...|-",
+     "help": "a workflow/operator file (`.json`/`.jsonld`/`.yaml`), `builtin:<track>/<name>`, `-` (stdin), L0 mode (`0d-design`, `1.5d-evolve`, `reconstruct`), L1 TOML/YAML config, L2 plan documents, or legacy line (`analysis`/`model`/`control`)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--device"
+     ],
+     "metavar": "east|machine.jsonld",
+     "help": "the device: a name resolved on the facts path, or a manifest. Binds the whole device document to the `device` port and fills the template's device-derived defaults.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--shot"
+     ],
+     "type": "int",
+     "help": "shot number (same word as `data fetch --shot`); equivalently shot=N",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--time"
+     ],
+     "metavar": "T",
+     "help": "time selection: 4.5 (one point), 4:5 (a window) or 4,4.5,5 (a list); equivalently time=T",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--preset"
+     ],
+     "metavar": "NAME",
+     "help": "a named plan from the case corpus, applied over the template",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--plan"
+     ],
+     "action": "append",
+     "metavar": "FILE",
+     "help": "an explicit plan document, applied over the preset (repeatable, in order)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--snapshot-every"
+     ],
+     "metavar": "SECONDS",
+     "help": "write snapshots for native Fast or embedded full graph transport at accepted windows (default 1800 seconds) and at completion",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--resume"
+     ],
+     "metavar": "SNAPSHOT",
+     "help": "resume native Fast or embedded full graph transport from a verified snapshot file",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--resume-from"
+     ],
+     "metavar": "RECORD|DIR",
+     "help": "continue a previous native run: a record.jsonld, or its directory. Evolve restores declared carried settings and port bindings. Native kinetic restores checkpoints saved with options.checkpoint=true. Stepped outer-loop scheduling and batch checkpoint resume belong to archive/scenario-retired-2026-10-29/scenario_loop.py.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--allow-kernel-drift"
+     ],
+     "action": "store_true",
+     "help": "allow kernel drift for an evolve continuation and record that drift. This does not bypass native kinetic or batch checkpoint kernel checks",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--allow-lag-reset"
+     ],
+     "action": "store_true",
+     "help": "allow --resume-from when carried lagged arrays are missing or unmapped by explicitly setting lag_reset=1 and recording provenance",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--input"
+     ],
+     "metavar": "FILE",
+     "help": "bind this document to the template's primary input port (measurements / points / equilibrium)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--bind"
+     ],
+     "action": "append",
+     "metavar": "port=path",
+     "help": "bind an input port to a file (repeatable)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--code"
+     ],
+     "metavar": "IRI",
+     "help": "the code IRI to run under, when a plan carries more than one",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "-c",
+      "--spec"
+     ],
+     "metavar": "SPEC",
+     "help": "inline workflow or single-operator spec (YAML, comma shorthand `operator: ...`, or JSON)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--from-record"
+     ],
+     "metavar": "RECORD|DIR",
+     "help": "extract frozen equilibrium/core_profiles/device background documents from an earlier record",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--param"
+     ],
+     "action": "append",
+     "metavar": "NAME=SPEC",
+     "help": "1D/2D parameter sweep axis (`key=v1,v2,...` or `key=lo:hi:n`, repeatable up to 2 axes) for single-operator workflows",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--cases"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "a case corpus (scenario templates and presets) to consult BEFORE the built-in one; repeat, or separate several with the platform path separator. Prepends to $FY_CASES_PATH rather than replacing it.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--facts"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "a facts corpus to consult BEFORE the built-in one; repeat, or separate several with the platform path separator. Prepends to $FY_FACTS_PATH rather than replacing it. A release carries its device descriptions compiled in, so this only puts a root ahead of them — it never takes them away.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "-o",
+      "--record"
+     ],
+     "metavar": "DIR",
+     "help": "record directory: plan.jsonld, record.jsonld, the device and measurement documents used, and one <ids>.fyo.jsonld per produced dataset (default $FYLITE_RUN_DIR/<timestamp>-<scenario>/)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--format"
+     ],
+     "choices": [
+      "jsonld",
+      "hdf5",
+      "netcdf",
+      "imas-hdf5"
+     ],
+     "help": "dataset format (imas-hdf5 writes ONE IMAS data entry: imas/master.h5 + one file per IDS)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--kernel"
+     ],
+     "metavar": "PATH",
+     "help": "(legacy override; built-in kernels are statically linked via Cargo feature builtin-kernel)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--mdsip"
+     ],
+     "metavar": "HOST[:PORT]",
+     "help": "mdsip server for the fetch stage, overriding $FYLITE_MDSIP_SERVER and the manifest",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--mds-user"
+     ],
+     "metavar": "NAME",
+     "help": "mdsip user name (default $FYLITE_MDSIP_USER, then $USER)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--timeout-ms"
+     ],
+     "type": "int",
+     "metavar": "MS",
+     "help": "mdsip request timeout in milliseconds (default 10000)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--offline"
+     ],
+     "action": "store_true",
+     "help": "never open a socket: resolve measurements from --input or the corpus, or refuse (also $FYLITE_OFFLINE=1)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--dry-run"
+     ],
+     "action": "store_true",
+     "help": "compose and print the plan and the resolution table; do not fetch, do not load the kernel",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--grid"
+     ],
+     "action": "append",
+     "metavar": "NAME=V1,V2,...",
+     "help": "scan two explicit parameter axes (give exactly two; each is NAME=V1,V2,...). The same plan runs at every cell into <record>/cell-r<i>-c<j>/, and scan.jsonld records each cell's state — succeeded / rejected (the door said no, with its stage and message) / failed / unknown (no record: the composition was refused) — plus its scalar outputs. The feasible region is the succeeded set; a refused cell is scan content, not a scan failure. Not an optimiser: no search, no objective. Refused with --json, with a stepped scenario, and when an axis name is also set on the command line.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--json"
+     ],
+     "action": "store_true",
+     "help": "with --dry-run the composed plan; otherwise the record with its datasets inline, on stdout",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--quiet"
+     ],
+     "action": "store_true",
+     "help": "no progress lines",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--plugin"
+     ],
+     "action": "append",
+     "metavar": "PATH|MANIFEST",
+     "inherit": false,
+     "help": "external operator plugin directory or `.op.jsonld` manifest (repeatable)"
+    },
+    {
+     "flags": [
+      "--replace-op"
+     ],
+     "action": "append",
+     "metavar": "[step_id=]op_id",
+     "inherit": false,
+     "help": "replace a `builtin:*` workflow operator step before compilation (repeatable)"
+    }
+   ],
+   "notes": [
+    "Run targets accept workflows (`builtin:eq/solve-and-analyze`, `workflow.jsonld`, `-c`, `-`), external `--plugin` operators, L0 modes (`0d-design`, `1.5d-evolve`, `reconstruct`), L1 TOML/YAML configs, or L2 `spo:ComputationPlan` JSON-LD.",
+    "Domain subcommands (`fy run design`, `fy run eq`, `fy run pulse`, `fy run diag`) and DAG tools (`fy run op`, `plan`, `resume`, `inspect`) live directly under `run`.",
+    "A run writes a record directory: `plan.jsonld`/`workflow.jsonld`, `record.jsonld`/`workflow_record.jsonld`, resolved inputs, and one dataset per produced IDS in `--format`. Use `fy data` to inspect or convert artifacts.",
+    "Measurements come from `--input`/`--bind`, then the facts corpus, then MDSplus (`--mdsip`, else `$FYLITE_MDSIP_SERVER`); `--offline` forbids network access."
+   ],
+   "examples": [
+    "fy run 0d-design --device generic-d --ip_a 600000 --t_end_s 0.2",
+    "fy run builtin:eq/solve-and-analyze --bind step_1.equilibrium=seed:solovev-eq",
+    "fy run design point --device generic-d --ip-ma 1.0 --bt-t 5.0",
+    "fy run eq solovev --json",
+    "fy run diag init-request --device generic-d -o dida_request.json"
+   ],
+   "runnable": true,
+   "commands": [
+    {
+     "name": "design",
+     "hosts": [
+      "rust"
+     ],
+     "help": "[Primary] 0D operating-point design, POPCON operating-space scans, ohmic breakdown, and device readiness checks",
+     "args": [
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a facts corpus to consult before built-in devices"
+      },
+      {
+       "flags": [
+        "--cases"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a case corpus to consult before the built-in one"
+      },
+      {
+       "flags": [
+        "--emit-workflow"
+       ],
+       "action": "store_true",
+       "help": "emit the equivalent canonical WorkflowGraph JSON-LD to stdout instead of executing"
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON output"
+      }
+     ],
+     "commands": [
+      {
+       "name": "point",
+       "open_parameters": "scenario",
+       "help": "evaluate a 0D operating point (`0d-design` / `code/universal_pulse`)",
+       "args": [
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "--preset"
+         ],
+         "metavar": "NAME",
+         "help": "named preset from the case corpus"
+        },
+        {
+         "flags": [
+          "--config"
+         ],
+         "metavar": "FILE",
+         "help": "L1 TOML/YAML or L2 JSON-LD configuration"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--offline"
+         ],
+         "action": "store_true",
+         "help": "forbid network access"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "compose plan without executing kernel"
+        }
+       ]
+      },
+      {
+       "name": "popcon",
+       "open_parameters": "scenario",
+       "help": "2D POPCON operating-space parameter scan (`--axes key=lo:hi:n` or `--grid key=v1,v2,...`)",
+       "args": [
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "--preset"
+         ],
+         "metavar": "NAME",
+         "help": "named preset from the case corpus"
+        },
+        {
+         "flags": [
+          "--config"
+         ],
+         "metavar": "FILE",
+         "help": "L1 TOML/YAML configuration"
+        },
+        {
+         "flags": [
+          "--axes"
+         ],
+         "action": "append",
+         "metavar": "SPEC",
+         "help": "scan axis (`key=lo:hi:n` or `key1=...,key2=...`, total 2 axes)"
+        },
+        {
+         "flags": [
+          "--grid"
+         ],
+         "action": "append",
+         "metavar": "NAME=VALUES",
+         "help": "explicit grid axis (`NAME=V1,V2,...`, passed through to `run --grid`)"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output scan directory"
+        },
+        {
+         "flags": [
+          "--offline"
+         ],
+         "action": "store_true",
+         "help": "forbid network access"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "preview expanded scan axes without running"
+        }
+       ]
+      },
+      {
+       "name": "breakdown",
+       "open_parameters": "module",
+       "help": "ohmic breakdown vacuum field-null design and coil supply checks (`code/breakdown`)",
+       "args": [
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "--config"
+         ],
+         "metavar": "FILE",
+         "help": "optional config or plan document"
+        },
+        {
+         "flags": [
+          "--input"
+         ],
+         "metavar": "FILE",
+         "help": "optional bound input document"
+        },
+        {
+         "flags": [
+          "--from-record"
+         ],
+         "metavar": "RECORD|DIR",
+         "help": "extract frozen device input from an earlier record"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "compose plan without executing kernel"
+        }
+       ]
+      },
+      {
+       "name": "check-device",
+       "help": "pre-flight hardware readiness check (COCOS 17, T.m units, coils, and magnetics)",
+       "args": [
+        {
+         "flags": [
+          "--device"
+         ],
+         "required": true,
+         "metavar": "NAME|PATH",
+         "help": "device name or path to device manifest"
+        },
+        {
+         "flags": [
+          "--require-circuit"
+         ],
+         "action": "store_true",
+         "help": "require PF coil resistances and passive vessel structures"
+        },
+        {
+         "flags": [
+          "--require-magnetics"
+         ],
+         "action": "store_true",
+         "help": "require flux loops and poloidal magnetic probes"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "eq",
+     "hosts": [
+      "rust"
+     ],
+     "help": "[Primary] FYO-aligned equilibrium workflows (fixed-boundary Solov'ev benchmark, staged free-boundary reconstruction, and read-only stage/channel/diff inspection)",
+     "args": [
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a facts corpus to consult before built-in devices"
+      },
+      {
+       "flags": [
+        "--emit-workflow"
+       ],
+       "action": "store_true",
+       "help": "emit the equivalent canonical WorkflowGraph JSON-LD to stdout instead of executing"
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON stage manifest or inspection report"
+      }
+     ],
+     "commands": [
+      {
+       "name": "solovev",
+       "help": "analytic Solov'ev fixed-boundary equilibrium benchmark (COCOS 17 / full-turn Wb)",
+       "args": [
+        {
+         "flags": [
+          "--nr"
+         ],
+         "metavar": "33|65|129",
+         "help": "grid size in R and Z (33, 65, or 129; default 65)"
+        },
+        {
+         "flags": [
+          "--method"
+         ],
+         "metavar": "NAME",
+         "help": "fixed-boundary solver method (uniform_fdm, spectral, or mapped; default uniform_fdm)"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory for FYO artifacts and stages.json"
+        },
+        {
+         "flags": [
+          "--stop-after"
+         ],
+         "metavar": "STAGE",
+         "help": "pause after stage (plan, solve, or report)"
+        },
+        {
+         "flags": [
+          "--resume-from"
+         ],
+         "metavar": "DIR",
+         "help": "reuse verified completed stage artifacts from an earlier run directory"
+        }
+       ]
+      },
+      {
+       "name": "reconstruct",
+       "help": "staged FYO equilibrium reconstruction (`validate -> preprocess -> assemble -> solve -> gate`)",
+       "args": [
+        {
+         "flags": [
+          "--config"
+         ],
+         "metavar": "FILE",
+         "help": "FYO reconstruction bundle (.json/.jsonld/.yaml) or L1 TOML config"
+        },
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "override device name or path"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory for FYO artifacts and stages.json"
+        },
+        {
+         "flags": [
+          "--stop-after"
+         ],
+         "metavar": "STAGE",
+         "help": "pause after stage (validate, preprocess, assemble, solve, or gate)"
+        },
+        {
+         "flags": [
+          "--resume-from"
+         ],
+         "metavar": "DIR",
+         "help": "reuse verified completed stage artifacts from an earlier run directory"
+        }
+       ]
+      },
+      {
+       "name": "inspect",
+       "help": "read-only stage verification, channel audit, and run comparison",
+       "args": [
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "record directory containing stages.json"
+        },
+        {
+         "flags": [
+          "--stage"
+         ],
+         "metavar": "ID",
+         "help": "include parsed artifact payload for a specific stage"
+        },
+        {
+         "flags": [
+          "--channel"
+         ],
+         "metavar": "KIND:IDX",
+         "help": "inspect single channel audit (`loops:0`, `probes:2`, `pf_coils:0`)"
+        },
+        {
+         "flags": [
+          "--compare"
+         ],
+         "metavar": "DIR",
+         "help": "compare this record against another record directory"
+        }
+       ]
+      },
+      {
+       "name": "solve",
+       "open_parameters": "module",
+       "help": "forward fixed-boundary or free-boundary Grad-Shafranov equilibrium solver",
+       "args": [
+        {
+         "flags": [
+          "--mode"
+         ],
+         "choices": [
+          "fixed",
+          "free"
+         ],
+         "help": "equilibrium solve mode: fixed (`code/fixed_boundary`) or free (`code/forward`, or `--evolve` -> `code/evolve_free_boundary`)"
+        },
+        {
+         "flags": [
+          "--method"
+         ],
+         "choices": [
+          "uniform_fdm",
+          "spectral",
+          "mapped"
+         ],
+         "help": "solver discretization method"
+        },
+        {
+         "flags": [
+          "--evolve"
+         ],
+         "action": "store_true",
+         "help": "run time-dependent free-boundary circuit evolution (`code/evolve_free_boundary`)"
+        },
+        {
+         "flags": [
+          "--input"
+         ],
+         "metavar": "FILE",
+         "help": "input document or plan bound into the solver"
+        },
+        {
+         "flags": [
+          "--from-record"
+         ],
+         "metavar": "RECORD|DIR",
+         "help": "extract frozen equilibrium/device documents from an earlier record"
+        },
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "print resolved plan without executing kernel"
+        }
+       ]
+      },
+      {
+       "name": "analyze",
+       "open_parameters": "module",
+       "help": "compute equilibrium geometry and topology metrics via `code/equilibrium_analyze`",
+       "args": [
+        {
+         "flags": [
+          "--input"
+         ],
+         "metavar": "FILE",
+         "help": "equilibrium document or plan JSON-LD"
+        },
+        {
+         "flags": [
+          "--from-record"
+         ],
+         "metavar": "RECORD|DIR",
+         "help": "extract frozen equilibrium/wall documents from an earlier record"
+        },
+        {
+         "flags": [
+          "--metrics"
+         ],
+         "metavar": "LIST",
+         "help": "comma-separated metrics (default: shape,li3,xpoints,wall,cocos; also outlines,metric,ladder,contour_tree,psi_points)"
+        },
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "optional device name or manifest path (for wall/limiter)"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "print resolved plan without executing kernel"
+        }
+       ]
+      },
+      {
+       "name": "em",
+       "open_parameters": "module",
+       "help": "electromagnetic coil forces, vessel eddy currents, and vertical stability analysis",
+       "args": [
+        {
+         "flags": [
+          "--target"
+         ],
+         "choices": [
+          "forces",
+          "coilshare",
+          "vessel",
+          "wall",
+          "vstab",
+          "vertical"
+         ],
+         "help": "electromagnetic analysis target operator (default: vstab)"
+        },
+        {
+         "flags": [
+          "--input"
+         ],
+         "metavar": "FILE",
+         "help": "input document or plan JSON-LD"
+        },
+        {
+         "flags": [
+          "--from-record"
+         ],
+         "metavar": "RECORD|DIR",
+         "help": "extract frozen device/equilibrium documents from an earlier record"
+        },
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "print resolved plan without executing kernel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "pulse",
+     "hosts": [
+      "rust"
+     ],
+     "help": "[Primary] 1.5D core transport evolution, H&CD heating/current drive, interpretive transport, and edge/pedestal modeling",
+     "args": [
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a facts corpus to consult before built-in devices"
+      },
+      {
+       "flags": [
+        "--cases"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a case corpus to consult before the built-in one"
+      },
+      {
+       "flags": [
+        "--emit-workflow"
+       ],
+       "action": "store_true",
+       "help": "emit the equivalent canonical WorkflowGraph JSON-LD to stdout instead of executing"
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON output"
+      }
+     ],
+     "commands": [
+      {
+       "name": "evolve",
+       "open_parameters": "scenario",
+       "help": "run or resume a 1.5D discharge evolution (`1.5d-evolve` / `universal_pulse` / `graph_transport`)",
+       "args": [
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "--preset"
+         ],
+         "metavar": "NAME",
+         "help": "named preset from the case corpus"
+        },
+        {
+         "flags": [
+          "--config"
+         ],
+         "metavar": "FILE",
+         "help": "L1 TOML/YAML or L2 plan document"
+        },
+        {
+         "flags": [
+          "--solver"
+         ],
+         "choices": [
+          "universal",
+          "graph",
+          "evolve"
+         ],
+         "help": "evolution solver selector (default: universal)"
+        },
+        {
+         "flags": [
+          "--snapshot-every"
+         ],
+         "metavar": "SECONDS",
+         "help": "write snapshot interval"
+        },
+        {
+         "flags": [
+          "--resume"
+         ],
+         "metavar": "SNAPSHOT",
+         "help": "resume from verified snapshot file"
+        },
+        {
+         "flags": [
+          "--resume-from"
+         ],
+         "metavar": "RECORD|DIR",
+         "help": "continue from an earlier record"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--offline"
+         ],
+         "action": "store_true",
+         "help": "forbid network access"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "compose plan without executing kernel"
+        }
+       ]
+      },
+      {
+       "name": "hcd",
+       "open_parameters": "module",
+       "help": "auxiliary heating deposition and current drive (`nbi`, `ec`, `lh`, `icrh`)",
+       "args": [
+        {
+         "flags": [
+          "--source"
+         ],
+         "choices": [
+          "nbi",
+          "ec",
+          "lh",
+          "icrh"
+         ],
+         "help": "H&CD physical source (default: ec)"
+        },
+        {
+         "flags": [
+          "--input"
+         ],
+         "metavar": "FILE",
+         "help": "input document or plan JSON-LD"
+        },
+        {
+         "flags": [
+          "--from-record"
+         ],
+         "metavar": "RECORD|DIR",
+         "help": "extract frozen equilibrium/core_profiles background from an earlier record"
+        },
+        {
+         "flags": [
+          "--bind"
+         ],
+         "action": "append",
+         "metavar": "port=path",
+         "help": "bind an input port to a file"
+        },
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "compose plan without executing kernel"
+        }
+       ]
+      },
+      {
+       "name": "interpretive",
+       "open_parameters": "module",
+       "help": "interpretive power-balance transport inversion (`code/interpretive`)",
+       "args": [
+        {
+         "flags": [
+          "--input"
+         ],
+         "metavar": "FILE",
+         "help": "input document or plan JSON-LD"
+        },
+        {
+         "flags": [
+          "--from-record"
+         ],
+         "metavar": "RECORD|DIR",
+         "help": "extract frozen background documents from an earlier record"
+        },
+        {
+         "flags": [
+          "--bind"
+         ],
+         "action": "append",
+         "metavar": "port=path",
+         "help": "bind an input port to a file"
+        },
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "compose plan without executing kernel"
+        }
+       ]
+      },
+      {
+       "name": "edge",
+       "open_parameters": "module",
+       "help": "pedestal surrogate, SOL Lengyel estimate, and core-edge coupling",
+       "args": [
+        {
+         "flags": [
+          "--model"
+         ],
+         "choices": [
+          "eped-nn",
+          "lengyel-sol",
+          "coupled"
+         ],
+         "help": "edge/pedestal model selector (default: eped-nn)"
+        },
+        {
+         "flags": [
+          "--input"
+         ],
+         "metavar": "FILE",
+         "help": "input document or plan JSON-LD"
+        },
+        {
+         "flags": [
+          "--from-record"
+         ],
+         "metavar": "RECORD|DIR",
+         "help": "extract frozen equilibrium/core_profiles from an earlier record"
+        },
+        {
+         "flags": [
+          "--bind"
+         ],
+         "action": "append",
+         "metavar": "port=path",
+         "help": "bind an input port to a file"
+        },
+        {
+         "flags": [
+          "--device"
+         ],
+         "metavar": "NAME|PATH",
+         "help": "device name or manifest path"
+        },
+        {
+         "flags": [
+          "-o",
+          "--record"
+         ],
+         "metavar": "DIR",
+         "help": "output record directory"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "compose plan without executing kernel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "diag",
+     "hosts": [
+      "rust"
+     ],
+     "runnable": true,
+     "help": "diagnostic equilibrium reconstruction, assimilation, and Bayesian UQ (`fy run diag --help`)",
+     "args": []
+    },
+    {
+     "name": "op",
+     "help": "inspect one physics operator schema or emit a single-node workflow `--template`",
+     "args": [
+      {
+       "flags": [
+        "name"
+       ],
+       "required": true,
+       "metavar": "OPERATOR",
+       "help": "operator name (e.g. `rf_ray`, `pedestal`, `equilibrium_analyze`)"
+      },
+      {
+       "flags": [
+        "--template"
+       ],
+       "action": "store_true",
+       "help": "emit a runnable single-operator workflow document suitable for piping into `fy run -`"
+      },
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a facts corpus to consult before built-in devices"
+      },
+      {
+       "flags": [
+        "--cases"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a case corpus to consult before the built-in one"
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON output"
+      },
+      {
+       "flags": [
+        "--plugin"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "external physics operator manifest file or directory (spo:CapabilityDeclaration)"
+      }
+     ]
+    },
+    {
+     "name": "plan",
+     "help": "resolve topological execution order and port bindings without running steps",
+     "args": [
+      {
+       "flags": [
+        "file"
+       ],
+       "nargs": "?",
+       "required": false,
+       "metavar": "FILE|builtin:...|-",
+       "help": "workflow/operator document path, `builtin:<track>/<name>`, or `-` to read from stdin"
+      },
+      {
+       "flags": [
+        "-c",
+        "--spec"
+       ],
+       "metavar": "SPEC",
+       "help": "inline workflow or single-operator spec (YAML, comma shorthand `operator: ...`, or JSON)"
+      },
+      {
+       "flags": [
+        "--replace-op"
+       ],
+       "action": "append",
+       "metavar": "[STEP=]OPERATOR",
+       "help": "replace a workflow step operator (e.g. step_1=ext/demo/my_gs)"
+      },
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a facts corpus to consult before built-in devices"
+      },
+      {
+       "flags": [
+        "--cases"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a case corpus to consult before the built-in one"
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON output"
+      },
+      {
+       "flags": [
+        "--plugin"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "external physics operator manifest file or directory (spo:CapabilityDeclaration)"
+      }
+     ]
+    },
+    {
+     "name": "resume",
+     "help": "resume a stepped workflow run from an earlier record directory",
+     "args": [
+      {
+       "flags": [
+        "--resume-from"
+       ],
+       "required": true,
+       "metavar": "RECORD|DIR",
+       "help": "earlier workflow record directory"
+      },
+      {
+       "flags": [
+        "-o",
+        "--record"
+       ],
+       "metavar": "DIR",
+       "help": "new output record directory"
+      },
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a facts corpus to consult before built-in devices"
+      },
+      {
+       "flags": [
+        "--cases"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a case corpus to consult before the built-in one"
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON output"
+      },
+      {
+       "flags": [
+        "--plugin"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "external physics operator manifest file or directory (spo:CapabilityDeclaration)"
+      }
+     ]
+    },
+    {
+     "name": "inspect",
+     "help": "inspect a workflow record (`record.jsonld` or `workflow_record.jsonld`)",
+     "args": [
+      {
+       "flags": [
+        "-o",
+        "--record"
+       ],
+       "required": true,
+       "metavar": "DIR",
+       "help": "record directory or record JSON-LD path"
+      },
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a facts corpus to consult before built-in devices"
+      },
+      {
+       "flags": [
+        "--cases"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a case corpus to consult before the built-in one"
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON output"
+      },
+      {
+       "flags": [
+        "--plugin"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "external physics operator manifest file or directory (spo:CapabilityDeclaration)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "data",
+   "hosts": [
+    "rust"
+   ],
+   "help": "[Primary] Read positional/--input sources, convert COCOS (--from-cocos/--to-cocos), merge/fill facts, and apply --select before writing. --config supplies defaults; --device asserts context.",
+   "args": [
+    {
+     "flags": [
+      "files"
+     ],
+     "dest": "input",
+     "nargs": "*",
+     "inherit": false,
+     "help": "Input files in argv order; interleave with --input. Use ./info or --input info for query-named files, or -- before positional filenames."
+    },
+    {
+     "flags": [
+      "--facts"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "a facts corpus to consult BEFORE the built-in one; repeat, or separate several with the platform path separator. Overrides the environment selection while keeping built-in facts according to $FY_FACTS_BUILTIN_PRIORITY/@builtin."
+    },
+    {
+     "flags": [
+      "--facts-manager"
+     ],
+     "metavar": "DIR",
+     "inherit": false,
+     "help": "Verify and hold an installed facts generation through this data workflow. With --facts, managed entries take precedence. Either root option overrides config root selection as a group; no implicit download."
+    },
+    {
+     "flags": [
+      "--facts-generation"
+     ],
+     "metavar": "SHA256",
+     "inherit": false,
+     "help": "Exact retained generation; otherwise snapshot active once. Requires an effective facts manager, including config facts_manager. Overrides the configured generation."
+    },
+    {
+     "flags": [
+      "--input"
+     ],
+     "help": "Explicit input source; interleaves with positional files in argv order. Use - once for JSON/YAML stdin.",
+     "inherit": false,
+     "action": "append",
+     "metavar": "SOURCE"
+    },
+    {
+     "flags": [
+      "--config"
+     ],
+     "help": "Explicit JSON/YAML settings: facts, facts_manager, facts_generation and defaults. Relative root paths use the config directory; explicit root selection replaces configured roots as a group.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--device"
+     ],
+     "help": "Explicit device assertion and external facts completion context; can accompany inputs. Without inputs, read static device descriptions only.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--ids"
+     ],
+     "help": "Provider/read IDS acquisition scope; content queries use --select.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--policy"
+     ],
+     "help": "Repeated dataset identities: error by default, or explicitly keep earlier/overwrite later fields. Identity/coordinate conflicts always fail.",
+     "choices": [
+      "error",
+      "keep",
+      "overwrite"
+     ],
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--merge-key"
+     ],
+     "help": "Repeated-object identity field; default name, none matches by position.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--start"
+     ],
+     "help": "Low-level rectangular start indices (default zero with --shape); use one unsliced --select for document arrays",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--shape"
+     ],
+     "help": "Low-level rectangular extents (default remaining dimensions with --start); use --select for slice/step/reverse semantics",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--raw"
+     ],
+     "help": "Read a physical source tree rather than normalized documents.",
+     "action": "store_true",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--dry-try"
+     ],
+     "help": "Preview structure/plan without data output, persistent cache, target files or sidecars; remote/config-derived values may be unknown.",
+     "action": "store_true",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--on-error"
+     ],
+     "help": "Source failures: stop (default) or return explicitly partial data with exit 1.",
+     "choices": [
+      "stop",
+      "partial"
+     ],
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--layout"
+     ],
+     "choices": [
+      "fyo",
+      "imas"
+     ],
+     "help": "document layout to write (default fyo; imas is what imas-python / imas-core read back)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--device-data"
+     ],
+     "metavar": "auto|all|none|IDS-list",
+     "help": "Static device descriptions to complete before output filtering (default auto: wall plus required-ids)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--shot"
+     ],
+     "metavar": "N",
+     "help": "Experimental shot for device matching; must agree with input metadata",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--measurement-chain"
+     ],
+     "metavar": "CHAIN",
+     "help": "Measurement chain for matching geometry and channel identities",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--design"
+     ],
+     "metavar": "VERSION",
+     "help": "Explicit design version from the external configuration index",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--scenario"
+     ],
+     "metavar": "ID",
+     "help": "Scenario selector within the chosen design",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--required-ids"
+     ],
+     "metavar": "a,b",
+     "help": "Required device-description outputs, also added in auto mode",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--exclude-device-ids"
+     ],
+     "metavar": "a,b",
+     "help": "Device-description IDS excluded from completion",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--device-contexts"
+     ],
+     "metavar": "JSON",
+     "help": "Per-document context map keyed by exact input @id",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--device-report"
+     ],
+     "metavar": "PATH",
+     "help": "Explicit completion audit JSON destination; never written during --dry-try.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--device-strict"
+     ],
+     "action": "store_true",
+     "help": "Refuse scientific output when required device descriptions are missing, conflicting or reference-only",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--reference-time"
+     ],
+     "metavar": "SECONDS",
+     "help": "Explicit reference coordinate for DD time-dependent geometry; input single-sample time is otherwise used, never fabricated",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--template"
+     ],
+     "metavar": "PATH",
+     "help": "Explicit ONETWO source template; requires --format onetwo --layout fyo.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--onetwo-cocos"
+     ],
+     "choices": [
+      "1",
+      "2"
+     ],
+     "help": "Declare ONETWO source COCOS 1 or 2; normalize listed semantic fields to COCOS 17",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--from-cocos"
+     ],
+     "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+     ],
+     "help": "Explicitly declare input COCOS convention (Sauter & Medvedev 2013) to transform to --to-cocos (default 17)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--to-cocos"
+     ],
+     "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+     ],
+     "help": "Target COCOS convention for explicit conversion (default 17; requires --from-cocos)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--cocos-q-abs"
+     ],
+     "action": "store_true",
+     "help": "Treat input safety factor q as unsigned |q| and assign target COCOS sign from Ip*B0 (requires --from-cocos)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--onetwo-current-moments"
+     ],
+     "help": "JSON declaration of source_cocos and per-variable current moments; applied before optional COCOS normalization",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--from"
+     ],
+     "choices": [
+      "adf11",
+      "zarr",
+      "json",
+      "yaml",
+      "hdf5",
+      "netcdf",
+      "geqdsk",
+      "afile",
+      "onetwo",
+      "imas-hdf5",
+      "assembly"
+     ],
+     "help": "Explicit input interpreter; assembly executes a local source declaration. zarr selects the native array interface.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--adf11-process"
+     ],
+     "choices": [
+      "scd",
+      "acd",
+      "auto"
+     ],
+     "help": "ADF11 process declaration; required for unlabeled historical files",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--source-audit-uri"
+     ],
+     "metavar": "NAME.json",
+     "help": "New ADF11 audit companion filename in the output directory",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--source-audit"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "Existing exact ADF11 source audit JSON; repeat for different companions",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--time"
+     ],
+     "metavar": "T",
+     "help": "Physical time assertion/selection in seconds: exact recorded instant or closed start:stop by default. Explicit nearest requires --time-tolerance; no interpolation.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--time-method"
+     ],
+     "choices": [
+      "exact",
+      "nearest"
+     ],
+     "metavar": "METHOD",
+     "help": "Time coordinate lookup: exact (default) or explicit nearest. Nearest requires one instant and --time-tolerance, ties choose earlier; measurement validity is not inferred.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--time-tolerance"
+     ],
+     "metavar": "SECONDS",
+     "help": "Finite nonnegative tolerance in seconds for --time-method nearest. No implicit tolerance; incompatible with max-points decimation.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--max-points"
+     ],
+     "type": "int",
+     "metavar": "N",
+     "help": "at most N samples inside the window (decimated by stride)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--select"
+     ],
+     "action": "append",
+     "metavar": "ids[/path]",
+     "help": "Canonical Path or @FILE ({path,query} or SPO query document). Repeat for independent result slots; quote patterns/slices. Complete IDS roots remain writable documents.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--param"
+     ],
+     "action": "append",
+     "metavar": "k=v",
+     "help": "integer slot substituted into the assembly (repeatable)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--mds-user"
+     ],
+     "metavar": "NAME",
+     "help": "mdsip user name (default $USER)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--timeout-ms"
+     ],
+     "type": "int",
+     "metavar": "MS",
+     "help": "mdsip request timeout in milliseconds (default 10000)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "-o",
+      "--output"
+     ],
+     "help": "Target file/directory, or - for stdout (default -). Stdout defaults to JSON; files infer format from extension.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--format"
+     ],
+     "help": "Output storage representation; stdout defaults to json (NaN/Infinity extensions), files infer from the target name.",
+     "choices": [
+      "json",
+      "geqdsk",
+      "hdf5",
+      "netcdf",
+      "imas-hdf5",
+      "zarr",
+      "onetwo"
+     ],
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--nonfinite"
+     ],
+     "choices": [
+      "extended",
+      "error"
+     ],
+     "metavar": "POLICY",
+     "help": "JSON numeric policy: extended (default) preserves NaN/Infinity tokens; error rejects nonfinite payloads before creating a target. Never substitutes null or zero.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--fail-on-loss"
+     ],
+     "action": "store_true",
+     "help": "Fail with nonzero status when the writer reports dropped/refused/untimed/skipped values. Postflight: output may already exist; inspect stderr report.",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--with-context"
+     ],
+     "action": "store_true",
+     "inherit": false,
+     "help": "Return a static query artifact with declared coordinates, units, measurement errors/flags and source identity. Unknown associations are explicit. Partial HDF5/netCDF/Zarr outputs include this context automatically; IMAS still requires complete datasets."
+    },
+    {
+     "flags": [
+      "--record"
+     ],
+     "metavar": "PATH",
+     "inherit": false,
+     "help": "Save a new JSON workflow record with dependency receipts, output and actual reader/runtime identities. Raw originals are not backed up by default; opt in to --object-cache for local regular inputs (64 MiB/file) or requested raw Zarr objects. No whole-workflow replay; dry-try creates no record."
+    },
+    {
+     "flags": [
+      "--object-cache"
+     ],
+     "metavar": "DIR",
+     "inherit": false,
+     "help": "With --record, explicitly retain raw regular local input files (64 MiB/file) or, with --from zarr, requested raw Zarr objects (64 MiB/object, 256 MiB unique bytes/run). With --replay-objects, select a Zarr retained root. Corrupt objects fail; not a complete input/dependency backup; dry-try does not write."
+    },
+    {
+     "flags": [
+      "--replay-objects"
+     ],
+     "metavar": "FILE",
+     "inherit": false,
+     "help": "Read retained Zarr objects offline using an acquisition/workflow record. Requires --from zarr and the original source reference (or its unique redacted display). Unknown keys, conflicting versions and bad/missing cache files fail; no live fallback or whole-workflow replay. --object-cache can relocate the retained object root."
+    }
+   ],
+   "commands": [
+    {
+     "name": "info",
+     "help": "Identify one source or summarize an explicit ordered source list; independent discovery without merge or time alignment.",
+     "args": [
+      {
+       "flags": [
+        "file"
+       ],
+       "help": "One source, or an ordered explicit source list with --summary; no merge or clock alignment.",
+       "nargs": "+"
+      },
+      {
+       "flags": [
+        "--format"
+       ],
+       "help": "Output representation (default text).",
+       "choices": [
+        "text",
+        "json"
+       ]
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable answer"
+      },
+      {
+       "flags": [
+        "--summary"
+       ],
+       "action": "store_true",
+       "help": "Bounded source availability summary: IDS/occurrence, field shapes, DD declarations, independent time candidates and explicit unknown applicability. Document readers may materialize payloads."
+      },
+      {
+       "flags": [
+        "--max-fields"
+       ],
+       "type": "int",
+       "metavar": "N",
+       "help": "Summary field/time-axis row budget per document (1..10000; default 512); requires --summary."
+      },
+      {
+       "flags": [
+        "--from"
+       ],
+       "choices": [
+        "zarr"
+       ],
+       "help": "Inspect raw Zarr array metadata only; requires --summary. No chunks are fetched."
+      },
+      {
+       "flags": [
+        "--select"
+       ],
+       "help": "One exact raw-array storage path for --from zarr; slices/predicates are refused before metadata IO."
+      },
+      {
+       "flags": [
+        "--on-error"
+       ],
+       "choices": [
+        "stop",
+        "partial"
+       ],
+       "help": "Batch source failure policy: stop by default, or continue explicit partial queries. Any failed/unrun source returns nonzero."
+      },
+      {
+       "flags": [
+        "--max-sources"
+       ],
+       "type": "int",
+       "help": "Batch source-count preflight limit (default 32; 1..256)."
+      },
+      {
+       "flags": [
+        "--max-attempts"
+       ],
+       "type": "int",
+       "help": "Maximum whole info calls including retries (default 64; 1..1024); not an HTTP request-count budget."
+      },
+      {
+       "flags": [
+        "--budget-ms"
+       ],
+       "type": "int",
+       "help": "Cooperative total batch time budget (default 30000; 1..3600000). Checked between calls; a reader may overrun and is then reported."
+      },
+      {
+       "flags": [
+        "--retries"
+       ],
+       "type": "int",
+       "help": "Additional failed-backend attempts per source (default 0; 0..3). Bad requests are not retried."
+      },
+      {
+       "flags": [
+        "--retry-delay-ms"
+       ],
+       "type": "int",
+       "help": "Delay between explicit retries (default 100; 0..10000), counted within total budget."
+      },
+      {
+       "flags": [
+        "--timeout-ms"
+       ],
+       "type": "int",
+       "help": "Per-call network timeout capped by remaining batch budget; requires --summary. Local/native readers are not hard-cancelled."
+      }
+     ],
+     "examples": [
+      "{prog} data info statefile.nc --json",
+      "{prog} data info imasdb/ --format json",
+      "{prog} data info east.nc --summary --format json",
+      "{prog} data info https://store.example/data --summary --from zarr --select /signal --format json",
+      "{prog} data info shot-a.nc shot-b.nc --summary --on-error partial --format json"
+     ]
+    },
+    {
+     "name": "fingerprint",
+     "help": "hash when each MDSplus record the IDS reads for one shot was written (TIME_INSERTED); reads no signal data",
+     "args": [
+      {
+       "flags": [
+        "--device"
+       ],
+       "required": true,
+       "metavar": "east|machine.jsonld",
+       "help": "the device: a name resolved on the facts path (facts/device/<name>/abox/machine.jsonld), or a path to a device manifest"
+      },
+      {
+       "flags": [
+        "--ids"
+       ],
+       "required": true,
+       "metavar": "a,b",
+       "help": "the IDS to fetch (comma-separated)"
+      },
+      {
+       "flags": [
+        "--shot"
+       ],
+       "type": "int",
+       "required": true,
+       "help": "shot number"
+      },
+      {
+       "flags": [
+        "--provider"
+       ],
+       "metavar": "P",
+       "help": "which data provider in the manifest to use (default: the manifest's first)"
+      },
+      {
+       "flags": [
+        "--host"
+       ],
+       "metavar": "H",
+       "help": "mdsip host, overriding the manifest"
+      },
+      {
+       "flags": [
+        "--port"
+       ],
+       "type": "int",
+       "metavar": "P",
+       "help": "mdsip port, overriding the manifest"
+      },
+      {
+       "flags": [
+        "--mds-user"
+       ],
+       "metavar": "NAME",
+       "help": "mdsip user name (default $USER)"
+      },
+      {
+       "flags": [
+        "--timeout-ms"
+       ],
+       "type": "int",
+       "metavar": "MS",
+       "help": "mdsip request timeout in milliseconds (default 10000)"
+      },
+      {
+       "flags": [
+        "--list"
+       ],
+       "action": "store_true",
+       "help": "also print each record as tree, node and TIME_INSERTED (ms; - never written, ! unreadable)"
+      }
+     ],
+     "notes": [
+      "One getnci per node the IDS's bindings read, so a cache can ask this before every lookup: the fingerprint changes when any of those records is rewritten or first written.",
+      "The fingerprint covers tree names, node paths and TIME_INSERTED only - not the server address and not the source aliases - so the same data read through another server gives the same value.",
+      "The server is --host/--port, else $FYLITE_MDSIP_SERVER, else the manifest's own, as for fetch."
+     ],
+     "examples": [
+      "fy data fingerprint --facts ~/facts --device east --ids magnetics --shot 70754",
+      "fy data fingerprint --facts ~/facts --device east --ids magnetics,pf_active --shot 70754 --list"
+     ]
+    },
+    {
+     "name": "tables",
+     "help": "the built-in IMAS DD tables: version and IDS names",
+     "args": [
+      {
+       "flags": [
+        "--format"
+       ],
+       "help": "Output representation (default text).",
+       "choices": [
+        "text",
+        "json"
+       ]
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable answer"
+      }
+     ],
+     "examples": [
+      "{prog} data tables",
+      "{prog} data tables --json"
+     ]
+    },
+    {
+     "name": "verify-record",
+     "help": "Verify observed local file hashes in a saved workflow record, without network access or writes. Unknown or changed observations return nonzero; does not certify full workflow completeness.",
+     "args": [
+      {
+       "flags": [
+        "record"
+       ],
+       "help": "Local workflow record JSON file"
+      }
+     ]
+    },
+    {
+     "name": "restore-record",
+     "help": "Explicitly restore one pinned local original from a workflow record to a new file; verifies retained SHA256, refuses overwrite, no acquisition or workflow replay.",
+     "args": [
+      {
+       "flags": [
+        "record"
+       ],
+       "help": "Local workflow record JSON file, not a command to execute"
+      },
+      {
+       "flags": [
+        "--source-index"
+       ],
+       "metavar": "N",
+       "help": "Zero-based index of the retained source in the ordered source list (required)"
+      },
+      {
+       "flags": [
+        "--output"
+       ],
+       "metavar": "PATH",
+       "help": "New local output filename; existing paths or symlinks are refused (required)"
+      }
+     ]
+    },
+    {
+     "name": "facts",
+     "hosts": [
+      "rust"
+     ],
+     "help": "Resolve, inspect, verify, install, activate, or scaffold device facts packages",
+     "args": [
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON report"
+      },
+      {
+       "flags": [
+        "--format"
+       ],
+       "choices": [
+        "text",
+        "json"
+       ],
+       "help": "report representation (default text)"
+      }
+     ],
+     "commands": [
+      {
+       "name": "resolve",
+       "help": "resolve exact ID@VERSION requests from a local sp-facts-catalog/1 catalog",
+       "args": [
+        {
+         "flags": [
+          "--catalog"
+         ],
+         "required": true,
+         "metavar": "FILE",
+         "help": "local sp-facts-catalog/1 JSON file"
+        },
+        {
+         "flags": [
+          "--package"
+         ],
+         "action": "append",
+         "required": true,
+         "metavar": "ID@VER",
+         "help": "package selector ID@VERSION or ID@VERSION#SHA256 (repeatable)"
+        },
+        {
+         "flags": [
+          "--output"
+         ],
+         "metavar": "LOCK",
+         "help": "destination lock file (never overwrites existing file)"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "plan resolution and destination without writing files"
+        }
+       ]
+      },
+      {
+       "name": "inspect",
+       "help": "validate and print a local sp-facts-lock/1 lock without opening payloads",
+       "args": [
+        {
+         "flags": [
+          "--lock"
+         ],
+         "required": true,
+         "metavar": "LOCK",
+         "help": "local sp-facts-lock/1 JSON file"
+        }
+       ]
+      },
+      {
+       "name": "verify",
+       "help": "verify local listed facts roots or cached archives against a lock",
+       "args": [
+        {
+         "flags": [
+          "--lock"
+         ],
+         "required": true,
+         "metavar": "LOCK",
+         "help": "local sp-facts-lock/1 JSON file"
+        },
+        {
+         "flags": [
+          "--root"
+         ],
+         "metavar": "DIR",
+         "help": "unpacked facts directory to verify (choose one of --root or --cache)"
+        },
+        {
+         "flags": [
+          "--cache"
+         ],
+         "metavar": "DIR",
+         "help": "raw archive cache root DIR/archives/sha256 (choose one of --cache or --root)"
+        },
+        {
+         "flags": [
+          "--check-runtime"
+         ],
+         "action": "store_true",
+         "help": "with --cache: require declared runtime version/API/feature/platform match"
+        },
+        {
+         "flags": [
+          "--check-assets"
+         ],
+         "action": "store_true",
+         "help": "with --cache and --scratch: probe declared JSON/FYO-HDF5 assets"
+        },
+        {
+         "flags": [
+          "--check-providers"
+         ],
+         "action": "store_true",
+         "help": "with --cache and --scratch: compare static JSON/bulk providers"
+        },
+        {
+         "flags": [
+          "--scratch"
+         ],
+         "metavar": "DIR",
+         "help": "existing transient scratch directory required by --check-assets / --check-providers"
+        },
+        {
+         "flags": [
+          "--max-bytes"
+         ],
+         "metavar": "BYTES",
+         "help": "maximum declared or decoded byte budget"
+        }
+       ]
+      },
+      {
+       "name": "get",
+       "help": "acquire exact locked carrier archives into a cache or verify cached bytes offline",
+       "args": [
+        {
+         "flags": [
+          "--lock"
+         ],
+         "required": true,
+         "metavar": "LOCK",
+         "help": "local sp-facts-lock/1 JSON file"
+        },
+        {
+         "flags": [
+          "--cache"
+         ],
+         "required": true,
+         "metavar": "DIR",
+         "help": "carrier cache root directory"
+        },
+        {
+         "flags": [
+          "--offline"
+         ],
+         "action": "store_true",
+         "help": "verify existing cache objects only without contacting origins"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "plan carrier paths without reading payloads or writing cache"
+        },
+        {
+         "flags": [
+          "--on-error"
+         ],
+         "choices": [
+          "stop",
+          "partial"
+         ],
+         "help": "failure policy (default stop)"
+        },
+        {
+         "flags": [
+          "--max-bytes"
+         ],
+         "metavar": "BYTES",
+         "help": "cumulative raw carrier byte budget"
+        },
+        {
+         "flags": [
+          "--budget-ms"
+         ],
+         "metavar": "MS",
+         "help": "cooperative acquisition time budget (1..3600000 ms)"
+        }
+       ]
+      },
+      {
+       "name": "install",
+       "help": "install a verified closure from cache (optionally fetching) into a managed facts root",
+       "args": [
+        {
+         "flags": [
+          "--lock"
+         ],
+         "required": true,
+         "metavar": "LOCK",
+         "help": "local sp-facts-lock/1 JSON file"
+        },
+        {
+         "flags": [
+          "--cache"
+         ],
+         "required": true,
+         "metavar": "DIR",
+         "help": "raw carrier cache directory"
+        },
+        {
+         "flags": [
+          "--root"
+         ],
+         "required": true,
+         "metavar": "DIR",
+         "help": "managed facts root directory"
+        },
+        {
+         "flags": [
+          "--fetch"
+         ],
+         "action": "store_true",
+         "help": "acquire missing carriers from declared lock locations before installing"
+        },
+        {
+         "flags": [
+          "--offline"
+         ],
+         "action": "store_true",
+         "help": "forbid source network/file origin access"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "validate controls and display planned generation without writing"
+        },
+        {
+         "flags": [
+          "--max-bytes"
+         ],
+         "metavar": "BYTES",
+         "help": "total decoded archive byte budget"
+        },
+        {
+         "flags": [
+          "--fetch-max-bytes"
+         ],
+         "metavar": "BYTES",
+         "help": "with --fetch: raw acquisition byte budget"
+        },
+        {
+         "flags": [
+          "--fetch-budget-ms"
+         ],
+         "metavar": "MS",
+         "help": "with --fetch: acquisition time budget (1..3600000 ms)"
+        }
+       ]
+      },
+      {
+       "name": "status",
+       "help": "verify and report the active or specified generation of a managed facts root",
+       "args": [
+        {
+         "flags": [
+          "--root"
+         ],
+         "required": true,
+         "metavar": "DIR",
+         "help": "existing managed facts root directory"
+        },
+        {
+         "flags": [
+          "--generation"
+         ],
+         "metavar": "SHA256",
+         "help": "optional lowercase generation SHA256 (default active pointer)"
+        },
+        {
+         "flags": [
+          "--max-bytes"
+         ],
+         "metavar": "BYTES",
+         "help": "decoded retained-archive byte budget"
+        }
+       ]
+      },
+      {
+       "name": "activate",
+       "help": "verify and atomically activate an installed generation in a managed facts root",
+       "args": [
+        {
+         "flags": [
+          "--root"
+         ],
+         "required": true,
+         "metavar": "DIR",
+         "help": "existing managed facts root directory"
+        },
+        {
+         "flags": [
+          "--generation"
+         ],
+         "required": true,
+         "metavar": "SHA256",
+         "help": "exact lowercase generation SHA256 to activate"
+        },
+        {
+         "flags": [
+          "--dry-run"
+         ],
+         "action": "store_true",
+         "help": "verify generation without changing the active pointer"
+        },
+        {
+         "flags": [
+          "--max-bytes"
+         ],
+         "metavar": "BYTES",
+         "help": "decoded retained-archive byte budget"
+        }
+       ]
+      },
+      {
+       "name": "init-device",
+       "help": "scaffold a COCOS-17 fyo:DeviceDescription template from an EFIT g-file or IMAS/FYO input without fabricating hardware geometry",
+       "args": [
+        {
+         "flags": [
+          "--from"
+         ],
+         "required": true,
+         "metavar": "PATH",
+         "help": "source EFIT g-file, IMAS HDF5 directory, or FYO equilibrium/wall/tf file"
+        },
+        {
+         "flags": [
+          "--name"
+         ],
+         "required": true,
+         "metavar": "DEVICE",
+         "help": "device identifier (_machine and @id stem)"
+        },
+        {
+         "flags": [
+          "--from-cocos"
+         ],
+         "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18"
+         ],
+         "help": "declare source COCOS convention to normalize extracted geometry/TF to COCOS 17"
+        },
+        {
+         "flags": [
+          "--cocos-q-abs"
+         ],
+         "action": "store_true",
+         "help": "treat source q as unsigned |q| during COCOS normalization (requires --from-cocos)"
+        },
+        {
+         "flags": [
+          "-o",
+          "--output"
+         ],
+         "metavar": "PATH",
+         "help": "destination device.jsonld path or directory (refuses to overwrite; omit for stdout)"
+        }
+       ]
+      }
+     ],
+     "examples": [
+      "fy data facts resolve --catalog catalog.json --package spdata-synthetic-facts@0.1.0 --json",
+      "fy data facts verify --lock facts.lock.json --root ./facts --json",
+      "fy data facts install --lock facts.lock.json --cache ./cache --root ./managed --json"
+     ]
+    }
+   ],
+   "notes": [
+    "Inputs, settings and device context can coexist. Explicit device/shot/time conflicts with authoritative input fail before writing, even with partial or overwrite.",
+    "Order: read/normalize, collect/merge, fill missing facts, then time/select and write. Partial QueryResult values use JSON/native arrays; IMAS needs complete datasets.",
+    "Instants require an existing coordinate exactly; no implicit tolerance or nearest-time guess. Windows select existing samples in a closed interval.",
+    "Raw array mode (--from zarr) uses array indices/slices, not device/shot/time assertions or IMAS layout. Storage dtype remains metadata; native numeric types are f64/i64.",
+    "Completion accepted=true may still mean complete=false and status=reference. Use --device-strict with --required-ids when reference descriptions must be refused.",
+    "JSON text permits NaN/Infinity extensions; strict RFC JSON parsers reject nonfinite tokens. Use native array channels for exact shapes and numeric bits."
+   ],
+   "examples": [
+    "{prog} data input.nc --output result.h5 --device-data none",
+    "{prog} data a.jsonld --input b.jsonld --policy keep --merge-key none --output combined.h5",
+    "{prog} data east.json --from assembly --facts /path/to/facts --device east --shot 70754 --time 4:5 --mds-user mdsplus --device-data magnetics --select magnetics --layout imas --format netcdf --output east.nc",
+    "{prog} data input.h5 --select \"core_profiles/profiles_1d[0]/electrons/temperature[10:100:2]\"",
+    "{prog} data shot.yaml --from assembly --config settings.yaml --output shot.h5 --dry-try",
+    "{prog} data https://s3.echo.stfc.ac.uk/mast/level2/shots/30421.zarr --from zarr --select \"equilibrium/time[70:75]\"",
+    "{prog} data input.nc --time 4.5 --time-method nearest --time-tolerance 0.001 --select equilibrium --output selected.h5"
+   ],
+   "runnable": true
+  },
+  {
+   "name": "list",
+   "hosts": [
+    "rust"
+   ],
+   "help": "what is available: devices, experiment shots, scenario templates, presets, corpus roots, the kernel's code table. Read-only — it composes nothing, fetches nothing, writes nothing. Device descriptions travel inside the release binary: a release answers `list devices` and `run --device` with no corpus on disk, and `--facts` / $FY_FACTS_PATH only prepend roots ahead of the built-in one.",
+   "args": [
+    {
+     "flags": [
+      "--facts"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "a facts corpus to consult BEFORE the built-in one; repeat, or separate several with the platform path separator. Prepends to $FY_FACTS_PATH rather than replacing it. A release carries its device descriptions compiled in, so this only puts a root ahead of them — it never takes them away."
+    },
+    {
+     "flags": [
+      "--cases"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "a case corpus (scenario templates and presets) to consult BEFORE the built-in one; repeat, or separate several with the platform path separator. Prepends to $FY_CASES_PATH rather than replacing it."
+    },
+    {
+     "flags": [
+      "--kernel"
+     ],
+     "metavar": "PATH",
+     "help": "(legacy override; built-in kernels are statically linked via Cargo feature builtin-kernel)"
+    },
+    {
+     "flags": [
+      "--json"
+     ],
+     "action": "store_true",
+     "help": "machine-readable answer"
+    },
+    {
+     "flags": [
+      "--format"
+     ],
+     "choices": [
+      "text",
+      "json"
+     ],
+     "help": "output representation (default text)"
+    }
+   ],
+   "commands": [
+    {
+     "name": "devices",
+     "help": "device entries: identifier, a short description, the declared licence, which IDS it carries, and which corpus supplies it (`<buildin>` = compiled into this binary)",
+     "args": [
+      {
+       "flags": [
+        "name"
+       ],
+       "nargs": "*",
+       "help": "print these devices in full (providers, epochs, bindings, licence)"
+      }
+     ]
+    },
+    {
+     "name": "experiments",
+     "help": "facts experiment entries: machine, shot, slices, supplying root",
+     "args": [
+      {
+       "flags": [
+        "name"
+       ],
+       "nargs": "*",
+       "help": "a machine, or a machine and a shot, to print in full"
+      }
+     ]
+    },
+    {
+     "name": "scenarios",
+     "help": "scenario templates: line, code, whether the kernel door accepts it today, ports",
+     "args": [
+      {
+       "flags": [
+        "name"
+       ],
+       "nargs": "*",
+       "help": "print these templates in full (parameter table, switches, ports)"
+      },
+      {
+       "flags": [
+        "--line"
+       ],
+       "choices": [
+        "analysis",
+        "model",
+        "design",
+        "control"
+       ],
+       "help": "only this scenario line"
+      }
+     ]
+    },
+    {
+     "name": "presets",
+     "help": "named plans in the case corpus: scenario, device, runnable, supplying root",
+     "args": [
+      {
+       "flags": [
+        "name"
+       ],
+       "nargs": "*",
+       "help": "print these presets in full (the plan document as it stands)"
+      },
+      {
+       "flags": [
+        "--line"
+       ],
+       "choices": [
+        "analysis",
+        "model",
+        "design",
+        "control"
+       ],
+       "help": "only this scenario line"
+      },
+      {
+       "flags": [
+        "--scenario"
+       ],
+       "metavar": "NAME",
+       "help": "only presets of this scenario"
+      }
+     ]
+    },
+    {
+     "name": "facts",
+     "help": "the facts search path: which corpora are in play, which one supplies each entry, and how many entries the binary itself carries",
+     "args": [
+      {
+       "flags": [
+        "--roots"
+       ],
+       "action": "store_true",
+       "help": "just the roots, in priority order"
+      },
+      {
+       "flags": [
+        "domain"
+       ],
+       "nargs": "?",
+       "help": "list this domain's entries and the root each supplied"
+      }
+     ]
+    },
+    {
+     "name": "kernel",
+     "help": "what the kernel completes: codes, entries, their declared blocks"
+    },
+    {
+     "name": "platform",
+     "help": "the data platform this fy talks to over HTTPS: its root ($FYLITE_PLATFORM), the trust roots ($FYLITE_CA_BUNDLE, else $SSL_CERT_FILE, else the compiled-in Mozilla roots), where tokens are stored and what is stored for this root (grant, expiry, scope — never the token). Read-only: it logs nobody in. Login happens where a token is first needed: a data URL on the platform root starts a device login in a terminal; $FYLITE_PLATFORM_TOKEN, or $FYLITE_CLIENT_ID + $FYLITE_CLIENT_SECRET, serve scripts. Logging out is removing the store file."
+    },
+    {
+     "name": "lines",
+     "help": "the four scenario lines and the default scenario of each"
+    },
+    {
+     "name": "builtins",
+     "help": "list built-in domain track workflows backing `fy run design|eq|pulse|diag` shortcuts",
+     "args": [
+      {
+       "flags": [
+        "--track"
+       ],
+       "choices": [
+        "design",
+        "eq",
+        "pulse",
+        "diag",
+        "data"
+       ],
+       "help": "filter built-in workflows by domain track"
+      }
+     ]
+    },
+    {
+     "name": "ops",
+     "help": "list available physics operators grouped by tokamak domain",
+     "args": [
+      {
+       "flags": [
+        "--domain"
+       ],
+       "choices": [
+        "design",
+        "eq",
+        "transport",
+        "hcd",
+        "edge",
+        "mhd",
+        "atomic",
+        "diag",
+        "data",
+        "external"
+       ],
+       "help": "filter operators by tokamak physics domain"
+      },
+      {
+       "flags": [
+        "--all"
+       ],
+       "action": "store_true",
+       "help": "include internal codes from CASE_CODES"
+      },
+      {
+       "flags": [
+        "--plugin"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "external physics operator manifest file or directory (spo:CapabilityDeclaration)"
+      }
+     ]
+    }
+   ],
+   "examples": [
+    "fy list lines",
+    "fy list scenarios --line analysis",
+    "fy list scenarios reconstruction            # parameters, ports, switches",
+    "fy list devices east",
+    "fy list kernel --json"
+   ]
+  },
+  {
+   "name": "validate",
+   "hosts": [
+    "rust"
+   ],
+   "help": "pre-flight validation: verify device readiness (code/device_check + COCOS 17 + units), observations (1-sigma + probe geometry), or plan documents",
+   "args": [
+    {
+     "flags": [
+      "--device"
+     ],
+     "metavar": "NAME|PATH",
+     "help": "built-in device (generic-d, generic-st, generic-iter), facts device name, or path to device.jsonld",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--plan"
+     ],
+     "metavar": "FILE",
+     "help": "plan document (.toml, .yaml, .jsonld, .json) to validate strictly",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--cert"
+     ],
+     "metavar": "FILE",
+     "help": "calibration certificate JSON/JSON-LD file (`fydida.calibration-cert/1`) to validate strictly",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--observations"
+     ],
+     "metavar": "FILE",
+     "help": "diagnostic observation or DIDA request file to validate (probe names, geometry, sigma > 0, COCOS 17, units)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--facts"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "a facts corpus to consult before built-in devices",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--require-circuit"
+     ],
+     "action": "store_true",
+     "help": "require PF coil resistances and passive vessel structure on --device",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--require-magnetics"
+     ],
+     "action": "store_true",
+     "help": "require flux loops and poloidal magnetic probes on --device",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--json"
+     ],
+     "action": "store_true",
+     "help": "machine-readable JSON validation report",
+     "inherit": false
+    }
+   ],
+   "examples": [
+    "fy validate --device generic-d",
+    "fy validate --device generic-d --require-circuit --require-magnetics --json",
+    "fy validate --observations observations.json",
+    "fy validate workflow my_workflow.jsonld --json",
+    "fy validate --cert calibration_cert.json --json"
+   ],
+   "runnable": true,
+   "commands": [
+    {
+     "name": "workflow",
+     "help": "Validate a `spo:Workflow` JSON-LD DAG or operator spec",
+     "args": [
+      {
+       "flags": [
+        "file"
+       ],
+       "nargs": "?",
+       "required": false,
+       "metavar": "FILE|builtin:...|-",
+       "help": "workflow/operator document path, `builtin:<track>/<name>`, or `-` to read from stdin"
+      },
+      {
+       "flags": [
+        "-c",
+        "--spec"
+       ],
+       "metavar": "SPEC",
+       "help": "inline workflow or single-operator spec (YAML, comma shorthand `operator: ...`, or JSON)"
+      },
+      {
+       "flags": [
+        "--replace-op"
+       ],
+       "action": "append",
+       "metavar": "[STEP=]OPERATOR",
+       "help": "replace a workflow step operator (e.g. step_1=ext/demo/my_gs)"
+      },
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a facts corpus to consult before built-in devices"
+      },
+      {
+       "flags": [
+        "--cases"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "a case corpus to consult before the built-in one"
+      },
+      {
+       "flags": [
+        "--json"
+       ],
+       "action": "store_true",
+       "help": "machine-readable JSON output"
+      },
+      {
+       "flags": [
+        "--plugin"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "external physics operator manifest file or directory (spo:CapabilityDeclaration)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "doctor",
+   "hosts": [
+    "rust"
+   ],
+   "help": "check runtime health: build features, sp-data layer, built-in/legacy kernel status, built-in devices, facts and scenario roots",
+   "args": [
+    {
+     "flags": [
+      "--facts"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "a facts corpus to inspect alongside built-in devices"
+    },
+    {
+     "flags": [
+      "--cases"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "a scenario corpus to inspect"
+    },
+    {
+     "flags": [
+      "--kernel"
+     ],
+     "metavar": "PATH",
+     "help": "(legacy) external kernel shared library to probe alongside built-in status"
+    },
+    {
+     "flags": [
+      "--json"
+     ],
+     "action": "store_true",
+     "help": "machine-readable JSON health report"
+    }
+   ],
+   "examples": [
+    "fy doctor",
+    "fy doctor --json"
+   ]
+  },
+  {
+   "name": "serve",
+   "hosts": [
+    "rust"
+   ],
+   "help": "Start a persistent FyLite server (`serve [http]` loopback HTTP API or `serve stdio` JSON-lines bridge)",
+   "args": [
+    {
+     "flags": [
+      "--personal-root"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "Personal workspace root (required)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--port"
+     ],
+     "metavar": "PORT",
+     "help": "Loopback port (default 8765; 0 selects a free port)",
+     "inherit": false
+    },
+    {
+     "flags": [
+      "--facts"
+     ],
+     "action": "append",
+     "metavar": "PATH",
+     "help": "Explicit facts root for native jobs",
+     "inherit": false
+    }
+   ],
+   "runnable": true,
+   "commands": [
+    {
+     "name": "http",
+     "hosts": [
+      "rust"
+     ],
+     "runnable": true,
+     "help": "Start the local loopback HTTP API server for SpWorkbench and native clients (default)",
+     "args": [
+      {
+       "flags": [
+        "--personal-root"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "Personal workspace root (required)"
+      },
+      {
+       "flags": [
+        "--port"
+       ],
+       "metavar": "PORT",
+       "help": "Loopback port (default 8765; 0 selects a free port)"
+      },
+      {
+       "flags": [
+        "--facts"
+       ],
+       "action": "append",
+       "metavar": "PATH",
+       "help": "Explicit facts root for native jobs"
+      }
+     ]
+    },
+    {
+     "name": "stdio",
+     "hosts": [
+      "rust"
+     ],
+     "runnable": true,
+     "help": "JSON-lines bridge for Python workflows; native document calls and opaque state transport",
+     "args": [],
+     "notes": [
+      "Reads one JSON request per stdin line and writes one JSON response per stdout line (replaces retired `fy host`)."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "help",
+   "hosts": [
+    "rust"
+   ],
+   "runnable": true,
+   "help": "Print usage help for fy or any command path (`fy help [command...]`)",
+   "args": [
+    {
+     "flags": [
+      "topic"
+     ],
+     "nargs": "*",
+     "help": "optional command path (e.g. `run`, `run eq`, `data facts`, `serve stdio`)"
+    }
+   ]
+  }
+ ],
+ "globals": [
+  {
+   "flags": [
+    "--nobanner"
+   ],
+   "action": "store_true",
+   "help": "do not print the startup banner (the notices it carries are still shown; $FY_NO_BANNER=1 does the same). Accepted before or after any command word."
+  },
+  {
+   "flags": [
+    "--version"
+   ],
+   "action": "store_true",
+   "help": "print this build's identity on one line and exit: <VERSION>+<commit> <flavour> <mode> <link> (e.g. 0.0.1-alpha+6ea7c9d3 internal full static). Accepted anywhere; no banner."
+  }
+ ],
+ "retired": {
+  "workflow builtins": "list builtins",
+  "workflow ops": "list ops",
+  "workflow op": "run op",
+  "workflow validate": "validate workflow",
+  "workflow plan": "run plan",
+  "workflow run": "run",
+  "workflow resume": "run resume",
+  "workflow inspect": "run inspect",
+  "workflow": "run",
+  "design": "run design",
+  "eq": "run eq",
+  "pulse": "run pulse",
+  "diag": "run diag",
+  "dida": "run diag",
+  "module": "run",
+  "facts": "data facts",
+  "host": "serve stdio",
+  "workbench": "serve",
+  "case describe": "list kernel",
+  "case plan": "run <the same plans> --dry-run",
+  "case run": "run <the same plans>",
+  "case json": "run <the same plans> --json",
+  "case list": "list presets",
+  "case show": "list presets <name>",
+  "case": "run"
+ },
+ "notes": [
+  "Six top-level verbs + help (FYL-ADR-120): `run` (compute & domain tasks: design, eq, pulse, diag, op/plan/resume/inspect), `data` (IDS IO, COCOS, records & `data facts` packages), `list` (devices, scenarios, builtins, ops, kernel), `validate` (device/plan/observations/cert & `validate workflow`), `doctor`, `serve` (loopback HTTP or `serve stdio`), and `help`. Every command accepts -h.",
+  "Files: fy reads JSON / JSON-LD, YAML, EFIT g-files and a-files, HDF5, netCDF and IMAS HDF5 entries (a directory holding master.h5 plus one <ids>.h5 per IDS), and writes JSON, g-file, HDF5, netCDF and IMAS HDF5. Inside every one of them the content is the same thing: IMAS IDS trees (equilibrium, core_profiles, ...), kept either in the fyo layout (JSON-LD documents, the default) or the IMAS layout (the Data Dictionary tree imas-python reads).",
+  "Environment: $FY_FACTS_PATH and $FY_CASES_PATH put facts / case corpora ahead of the built-in ones; $FYLITE_MDSIP_SERVER (host[:port]) and $FYLITE_MDSIP_USER name the MDSplus server for `run` and `data --from assembly`; $FYLITE_OFFLINE=1 forbids network access; $FYLITE_RUN_DIR is where run records go; $FY_NO_BANNER=1 hides the startup banner."
+ ],
+ "examples": [
+  "fy list devices                         # machines this build knows",
+  "fy data info g133221.01150              # inspect an EQDSK g-file",
+  "fy data g133221.01150 --from-cocos 1 -o eq.jsonld   # g-file -> COCOS 17 fyo document",
+  "fy run design point --device generic-d --ip-ma 1.0 --bt-t 5.0",
+  "fy run eq reconstruct --device generic-d --dry-run"
+ ]
+}

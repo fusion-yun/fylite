@@ -1,0 +1,27 @@
+{
+  "id": "builtin.eq.breakdown-and-forces.upstream-refusal",
+  "suite": "workflow",
+  "target": "eq/breakdown-and-forces",
+  "argv": [
+    "run",
+    "builtin:eq/breakdown-and-forces",
+    "step_1.card_limits=1"
+  ],
+  "expect_exit": 2,
+  "stderr_contains": "upstream step `step_1` refused; cannot satisfy edge to `step_2`",
+  "required_artifacts": [
+    "record/steps/step_1.jsonld"
+  ],
+  "absent_artifacts": [
+    "record/steps/step_2.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/steps/step_1.jsonld",
+      "pointer": "/comment/0",
+      "op": "contains",
+      "limit": "rate every PF coil"
+    }
+  ],
+  "reference": "An unrated PF coil fails the hardware limit check before the downstream forces step."
+}

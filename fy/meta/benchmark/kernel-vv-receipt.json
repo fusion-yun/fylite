@@ -1,0 +1,876 @@
+{
+  "schema": "fy.vv-receipt/1",
+  "repo": "fyKernel",
+  "commit": "f138931cf36bd785cea73d47cddce9fce38fe537",
+  "dirty": false,
+  "tier": "merge",
+  "generated_at": "2026-12-08T01:46:10Z",
+  "upstream_pins": {
+    "sp-doc": "8e1418ce98a59504b6224e875bbc5a177b4bd874"
+  },
+  "counts": {
+    "BLOCKED": 13,
+    "FAIL": 0,
+    "OPEN_DEFECT": 3,
+    "PASS": 57,
+    "STALE": 0
+  },
+  "items": [
+    {
+      "id": "kernel.gate.repo_governance",
+      "kind": "integration",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "tests/repo_governance_gates.rs (4/4): LGPL exclusion, metadata hygiene, fyo graph & parameter surface",
+      "reason": null
+    },
+    {
+      "id": "kernel.gate.gacode_regression",
+      "kind": "integration",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "tests/gacode_regression.rs (6/6): TGLF & NEO Miller/whole-case frozen upstream parity",
+      "reason": null
+    },
+    {
+      "id": "kernel.gate.fuse_iter_time_regression",
+      "kind": "integration",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "tests/fuse_iter_time_regression.rs (8/8): FUSE 115 time-dependent ITER burn & stored-energy parity",
+      "reason": null
+    },
+    {
+      "id": "kernel.gate.torax_qlknn_regression",
+      "kind": "integration",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "tests/torax_qlknn_regression.rs (3/3): TORAX/QLKNN composition, confinement & shear corrections",
+      "reason": null
+    },
+    {
+      "id": "kernel.gate.integration_suite",
+      "kind": "integration",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "tests/*.rs (91/91 files, all non-defect tests passing with 0 skips)",
+      "reason": null
+    },
+    {
+      "id": "kernel.eq.material_source_contourless",
+      "kind": "integration",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "tests/equilibrium_material_source.rs (contourless_source_keeps_pressure_stocks_current_constraint_and_nonroot_refusal)",
+      "reason": null
+    },
+    {
+      "id": "kernel.eq.shell_material_grid",
+      "kind": "integration",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "tests/equilibrium_shell_profiles.rs (shell_material_grid_keeps_full_capacities_coordinate_chain_and_analytic_q0)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-convention-ladder-flux-gauge",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/equilibrium/surfaces.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/equilibrium/surfaces.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-inverse-core-field-recovery",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/case/mod.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/case/mod.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-analytic-ballooning-first-stability",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/stability.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/stability.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-analytic-external-kink-qlimit",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/stability.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/stability.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-deltaw-normal-modes",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/screwpinch.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/screwpinch.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-deltaw-screw-pinch",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/screwpinch.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/screwpinch.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-deltaw-toroidal-fixed-boundary",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/toroidal.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/toroidal.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-deltaw-toroidal-free-boundary",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/toroidal.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/toroidal.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-deltaw-wall-and-rwm",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/toroidal.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/toroidal.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-energy-conformal-map",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/numerics/conformal.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/numerics/conformal.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-energy-coupled-assembly",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/variational.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/variational.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-energy-fluid-high-beta",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/fluid.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/fluid.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-energy-surface-current-beta-limit",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/stability.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/stability.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-energy-three-term-assembly",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/highbeta.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/highbeta.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-energy-vacuum-general-shape",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/vacuum.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/vacuum.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-energy-variational-cylinder",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/mhd/variational.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/mhd/variational.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-conservation-time-order",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/transport/transport.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/transport/transport.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-coupling-equilibrium-outer-loop",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/case/mod.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/case/mod.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-equations-boundary-family",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/transport/transport.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/transport/transport.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-equations-channel-descriptor",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/transport/transport.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/transport/transport.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-coupling-nn-weights-external",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/wave3_momentum_weight_assets.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/wave3_momentum_weight_assets.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-paradigm-flux-match-vs-pde",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/transport/transport.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/transport/transport.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-paradigm-momentum-channel",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/wave3_momentum_weight_assets.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/wave3_momentum_weight_assets.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-pedestal-sawtooth-kadomtsev",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/transport/transport.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/transport/transport.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-forward-green-response-shared",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_class_a_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_class_a_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-reconstruct-curvature-prior",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/eq_reconstruct_numerical_gates.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/eq_reconstruct_numerical_gates.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-reconstruct-twin-observable-space",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/eq_reconstruct_numerical_gates.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/eq_reconstruct_numerical_gates.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-reconstruct-mse-shelved",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/wave2_stability_cocos_mse.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/wave2_stability_cocos_mse.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-surface-mxh-gfile-fit",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_class_a_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_class_a_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-vertical-lti-export",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_class_a_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_class_a_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-closure-plugin-dispatch",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_class_a_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_class_a_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-sources-power-closure",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_class_a_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_class_a_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-evolve-analytic-circuit-limits",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/case/evolve_free_boundary_tests.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/case/evolve_free_boundary_tests.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-forward-free-boundary-convergence",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/equilibrium/equilibrium.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/equilibrium/equilibrium.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-forward-solovev-fixed-boundary",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/case/fixed_boundary_tests.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/case/fixed_boundary_tests.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-vertical-coil-forces-analytic",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/equilibrium/electromagnetics.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/equilibrium/electromagnetics.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-conservation-fyo-dd-contract",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/repo_governance_gates.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/repo_governance_gates.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-coupling-interpretive-inversion",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/transport/transport.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/transport/transport.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-paradigm-coupled-block-adr",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/transport/transport.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/transport/transport.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-paradigm-pereverzev",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/case/tests.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/case/tests.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-pedestal-eped-feedback",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/transport/pedestal.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/transport/pedestal.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-sources-eccd-metis",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/heating/rfray.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/heating/rfray.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-forward-self-contained-core",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-inverse-iter-reference-separatrix",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-reconstruct-fast-ion-pressure",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-reconstruct-kinetic-outer",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-reconstruct-twin-truth-recovery",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/mhd-deltaw-delivery-records",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-closure-15d-source-switches",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/tr-sources-icrh-metis",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
+    },
+    {
+      "id": "benchmark/records/eq-forward-boundary-rule-vs-kefit",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "OPEN_DEFECT",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "docs/user/benchmark/status.md (fail)",
+      "reason": "OPEN_DEFECT: retained open defect vs KEFIT boundary rule; live comparison requires fylite:live_cross_code"
+    },
+    {
+      "id": "benchmark/records/eq-forward-kefit-east137985",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "OPEN_DEFECT",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "docs/user/benchmark/status.md (fail)",
+      "reason": "OPEN_DEFECT: retained open defect on EAST #137985 vs KEFIT; live comparison requires fylite:live_cross_code"
+    },
+    {
+      "id": "benchmark/records/eq-forward-spectral-fixed-boundary",
+      "kind": "benchmark",
+      "suite": "v3_frozen_cross_code",
+      "status": "OPEN_DEFECT",
+      "duration_s": 0.0,
+      "metrics": {},
+      "reference": "docs/user/benchmark/status.md (fail, 2026-09-19 ruling)",
+      "reason": "OPEN_DEFECT: spectral MXH boundary representation RMS 1.0e-4 vs CHEASE NS80 at psi_N=0.995; l=m=12 non-convergence"
+    },
+    {
+      "id": "benchmark/records/eq-convention-gfile-cocos-roundtrip",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "g-file COCOS roundtrip moved to fylite host & spdata validation"
+    },
+    {
+      "id": "benchmark/records/eq-forward-chease-solovev",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "CHEASE Solov'ev live parity belongs in fylite cross-code suite or L1 frozen Rust table"
+    },
+    {
+      "id": "benchmark/records/eq-inverse-freegsnke-east137985",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "FreeGSNKE EAST #137985 inverse shape parity belongs in fylite live cross-code suite"
+    },
+    {
+      "id": "benchmark/records/eq-reconstruct-kefit-twin",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "KEFIT twin live benchmark belongs in fylite cross-code suite"
+    },
+    {
+      "id": "benchmark/records/eq-reconstruct-posterior-bands",
+      "kind": "benchmark",
+      "suite": "v2_convergence",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fyDIDA:uq"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "posterior band benchmark superseded by fyDIDA universal_uq_suite"
+    },
+    {
+      "id": "benchmark/records/eq-surface-chease-fixed-boundary-east",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "CHEASE EAST fixed-boundary comparison belongs in fylite live cross-code suite"
+    },
+    {
+      "id": "benchmark/records/mhd-vertical-freegsnke-east137985",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "FreeGSNKE EAST #137985 vertical stability parity belongs in fylite live cross-code suite"
+    },
+    {
+      "id": "benchmark/records/tr-closure-dt-burn-astra",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "ASTRA D-T burn live parity belongs in fylite (frozen burn covered by heating tests)"
+    },
+    {
+      "id": "benchmark/records/tr-closure-lazy-plugin-resolution",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:host"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "stdlib/lazy plugin resolution retired with legacy Python host; covered by fylite SDK"
+    },
+    {
+      "id": "benchmark/records/tr-pedestal-fast-inventory-metis",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "METIS fast-inventory benchmark belongs in fylite live cross-code suite"
+    },
+    {
+      "id": "benchmark/records/tr-sources-ec-toray-cfedr",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "TORAY CFEDR EC comparison belongs in fylite live cross-code suite"
+    },
+    {
+      "id": "benchmark/records/tr-sources-lh-genray",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "GENRAY LH comparison belongs in fylite live cross-code suite"
+    },
+    {
+      "id": "benchmark/records/tr-sources-nbi-nubeam",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "NUBEAM steady-state NBI reference missing; belongs in fylite live cross-code suite"
+    }
+  ]
+}

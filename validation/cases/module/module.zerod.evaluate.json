@@ -1,0 +1,66 @@
+{
+  "id": "module.zerod.evaluate",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"zerod\",\"settings\":{\"tite\":0.9,\"pn\":1.0,\"pt\":1.5,\"edge_frac\":0.05,\"r0\":6.2,\"a\":1.75,\"kappa\":1.9,\"zeff\":1.8,\"li\":0.9,\"dtf\":0.5,\"n_rho\":41,\"bt\":5.3,\"t_bd\":0.0,\"t_ru\":1.0,\"t_ft\":2.0,\"t_end\":3.0,\"stage\":\"evaluate\"},\"inputs\":{\"summary\":{\"@type\":\"fyo:summary\",\"time\":[0.0,1.0,2.0,3.0],\"global_quantities\":{\"ip\":{\"value\":[0.0,15000000.0,15000000.0,0.0]}},\"local\":{\"magnetic_axis\":{\"n_e\":{\"value\":[1e+19,1e+20,1e+20,1e+19]},\"t_e\":{\"value\":[100.0,20000.0,20000.0,100.0]}}},\"heating_current_drive\":{\"power_additional\":{\"value\":[0.0,33000000.0,33000000.0,0.0]}}}}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Synthetic 0D waveform and zero-current fusion-power limit in fylite_kernel/tests/test_zerod_code.py",
+  "target": "code/zerod",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/summary/global_quantities/ip/value",
+      "op": "eq",
+      "limit": [
+        0.0,
+        15000000.0,
+        15000000.0,
+        0.0
+      ],
+      "unit": "A"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/p_fus/0",
+      "op": "eq",
+      "limit": 0.0,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/p_fus/3",
+      "op": "eq",
+      "limit": 0.0,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/summary/fusion/power/value/1",
+      "op": "sum_approx",
+      "limit": null,
+      "terms": [
+        "/steps/step_1/outputs/summary/fusion/neutron_power_total/value/1"
+      ],
+      "atol": 1e-06,
+      "unit": "W",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/entry/p_fus/1"
+    }
+  ],
+  "physics": true,
+  "variants": {
+    "stage": "evaluate"
+  }
+}

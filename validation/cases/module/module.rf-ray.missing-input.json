@@ -1,0 +1,16 @@
+{
+  "id": "module.rf-ray.missing-input",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"rf_ray\",\"inputs\":{\"equilibrium\":\"missing-validation-input.jsonld\"}}"
+  ],
+  "expect_exit": 2,
+  "reference": "Required IDS ports in the public module catalogue",
+  "target": "code/rf_ray",
+  "stderr_contains": "input `equilibrium`: `missing-validation-input.jsonld` is not a file",
+  "absent_artifacts": [
+    "record/workflow_record.jsonld"
+  ]
+}

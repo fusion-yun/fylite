@@ -1,0 +1,32 @@
+{
+  "id": "module.vstab",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"vstab\",\"inputs\":{\"vertical/fylite:m\":[2e-06],\"vertical/fylite:r\":[0.002],\"vertical/fylite:g\":[1e-06],\"vertical/fylite:ip\":[400000.0],\"vertical/fylite:k\":[40000.0],\"vertical/fylite:direction\":[1.0],\"vertical/fylite:b_act\":[1.0]},\"settings\":{\"mode\":\"control\",\"t_end\":0.001,\"dt\":1e-06,\"kp\":0.0,\"kd\":0.0,\"xi0\":0.001}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Single conductor analytic growth rate (R/M) k/(k_ideal-k), k_ideal=I_p² g²/M",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/gamma_openloop/numeric_value",
+      "op": "approx",
+      "limit": 1000.0,
+      "atol": 1e-08,
+      "unit": "s^-1"
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "code/vstab",
+  "physics": true
+}

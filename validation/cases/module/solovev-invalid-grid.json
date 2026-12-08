@@ -1,0 +1,9 @@
+{
+  "id": "eq.solovev.invalid-grid",
+  "suite": "module",
+  "argv": ["run", "eq", "solovev", "--nr", "50", "--method", "uniform_fdm"],
+  "expect_exit": 1,
+  "stderr_contains": "nr must be one of 33, 65, 129 (got 50)",
+  "absent_artifacts": ["record/record.jsonld", "record/report.json"],
+  "reference": "Supported odd grids from fy/src/eq_workflow/solovev.rs"
+}

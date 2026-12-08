@@ -1,0 +1,39 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "scenarios/pulse/generic-iter-evolve",
+  "type": "fyo:ScenarioSpecification",
+  "title": {
+    "zh": "通用 ITER 尺度 Normal 级 1.5D 脉冲演化 (HDF5)",
+    "en": "Generic ITER-class Normal-tier 1.5D pulse evolution (HDF5)"
+  },
+  "device": "generic-iter",
+  "format": "hdf5",
+  "command": [
+    "run",
+    "{repo}/scenario/pulse/generic-iter-evolve/input/plan.jsonld",
+    "--device",
+    "generic-iter",
+    "--offline",
+    "--format",
+    "hdf5",
+    "-o",
+    "{out}"
+  ],
+  "inputs": [
+    "input/plan.jsonld"
+  ],
+  "outputs": [
+    "record.jsonld",
+    "summary.h5",
+    "equilibrium.h5",
+    "core_profiles.h5",
+    "core_sources.h5",
+    "core_transport.h5",
+    "pf_active.h5",
+    "entry.h5"
+  ],
+  "tolerances": {
+    "rtol": 1e-06,
+    "atol": 1e-09
+  }
+}

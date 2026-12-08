@@ -1,0 +1,45 @@
+{
+  "id": "module.core-edge",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"core_edge\",\"settings\":{},\"inputs\":{\"equilibrium\":\"seed:solovev-eq\",\"core_profiles\":\"seed:core-profiles\"}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Coupled core and edge stored thermal energy sums to the total thermal inventory",
+  "target": "code/core_edge",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/w_core_last_j/numeric_value",
+      "op": "sum_approx",
+      "limit": null,
+      "terms": [
+        "/steps/step_1/outputs/w_layer_last_j/numeric_value"
+      ],
+      "atol": 1e-08,
+      "unit": "J",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/w_total_last_j/numeric_value"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/windows_completed/numeric_value",
+      "op": "same",
+      "limit": null,
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/n_windows/numeric_value"
+    }
+  ],
+  "physics": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "module.scenario-design",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"scenario_design\",\"inputs\":{\"device\":\"generic-d\"},\"settings\":{\"mode\":\"scan2d\"}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Four-by-four design sweep, exhaustive outcome partition",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_points/numeric_value",
+      "op": "eq",
+      "limit": 16.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_feasible/numeric_value",
+      "op": "sum_approx",
+      "limit": 16,
+      "atol": 0,
+      "terms": [
+        "/steps/step_1/outputs/n_infeasible/numeric_value",
+        "/steps/step_1/outputs/n_unknown/numeric_value",
+        "/steps/step_1/outputs/n_failed/numeric_value"
+      ]
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "code/scenario_design",
+  "physics": true,
+  "variants": {
+    "mode": "scan2d"
+  }
+}

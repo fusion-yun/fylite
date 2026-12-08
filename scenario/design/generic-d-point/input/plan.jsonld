@@ -1,0 +1,263 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "fyo": "https://fusion-yun.github.io/fyo/latest/",
+    "spo": "https://fusion-yun.github.io/spo/latest/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "id": "@id",
+    "type": "@type",
+    "title": "rdfs:label",
+    "comment": "rdfs:comment",
+    "caveat": {
+      "@id": "spo:caveat",
+      "@container": "@set"
+    },
+    "prescribed_task_kind": {
+      "@id": "fyo:prescribed_task_kind",
+      "@type": "@id"
+    },
+    "prescribes_code": "spo:prescribes_code",
+    "bound_to": "spo:bound_to",
+    "bound_endpoint": "spo:bound_endpoint",
+    "endpoint_uri": "spo:endpoint_uri",
+    "binds_port": "spo:binds_port",
+    "port_name": "spo:port_name",
+    "port_direction": "spo:port_direction",
+    "bound_concretization": "spo:bound_concretization",
+    "storage_uri": "spo:storage_uri",
+    "checksum": "spo:checksum",
+    "byte_size": "spo:byte_size",
+    "numeric_value": "spo:numeric_value",
+    "has_unit": "spo:has_unit",
+    "run_state": "spo:run_state",
+    "started_at": "spo:started_at",
+    "ended_at": "spo:ended_at",
+    "executed_code": "spo:executed_code",
+    "realizes": "spo:realizes",
+    "has_output": "spo:has_output",
+    "has_input": "spo:has_input",
+    "name": "spo:name",
+    "version": "spo:version",
+    "about_discharge": "fyo:about_discharge",
+    "pulse_number": "fyo:pulse_number",
+    "performed_on": "fyo:performed_on",
+    "parameters": {
+      "@id": "spo:has_parameter_setting",
+      "@container": "@list"
+    },
+    "inputs": {
+      "@id": "spo:has_port_binding",
+      "@container": "@set"
+    },
+    "sets_parameter": {
+      "@id": "spo:sets_parameter",
+      "@type": "@id"
+    },
+    "literal_value": {
+      "@id": "spo:literal_value",
+      "@type": "@json"
+    },
+    "format_iri": {
+      "@id": "spo:format_iri",
+      "@type": "@id"
+    },
+    "concretized_as": {
+      "@reverse": "http://purl.obolibrary.org/obo/BFO_0000059",
+      "@container": "@set"
+    }
+  },
+  "id": "plan/generic-d-point",
+  "type": "spo:ComputationPlan",
+  "title": {
+    "zh": "通用 D 形截面装置 0D 运行点设计",
+    "en": "Generic D-shaped tokamak 0D operating point design"
+  },
+  "prescribes_code": {
+    "id": "code/universal_pulse",
+    "type": "spo:Code"
+  },
+  "parameters": [],
+  "inputs": [
+    {
+      "type": "spo:PortBinding",
+      "binds_port": {
+        "type": "spo:PortDefinition",
+        "port_name": "pulse_schedule",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "start_s": 0.0,
+        "end_s": 0.1,
+        "channels": {
+          "d_gas": {
+            "kind": "gas",
+            "actuator": "gas_d",
+            "species": "D",
+            "waveforms": {
+              "particles_per_s": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    5e+19
+                  ],
+                  [
+                    0.1,
+                    5e+19
+                  ]
+                ]
+              }
+            }
+          },
+          "t_gas": {
+            "kind": "gas",
+            "actuator": "gas_t",
+            "species": "T",
+            "waveforms": {
+              "particles_per_s": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    5e+19
+                  ],
+                  [
+                    0.1,
+                    5e+19
+                  ]
+                ]
+              }
+            }
+          },
+          "ec": {
+            "kind": "ec_launcher",
+            "actuator": "gyrotron",
+            "waveforms": {
+              "power_w": {
+                "interpolation": "linear",
+                "samples": [
+                  [
+                    0.0,
+                    2000000.0
+                  ],
+                  [
+                    0.1,
+                    2000000.0
+                  ]
+                ]
+              },
+              "poloidal_angle_rad": {
+                "interpolation": "hold",
+                "samples": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.1,
+                    0.0
+                  ]
+                ]
+              },
+              "toroidal_angle_rad": {
+                "interpolation": "hold",
+                "samples": [
+                  [
+                    0.0,
+                    0.15
+                  ],
+                  [
+                    0.1,
+                    0.15
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "spo:PortBinding",
+      "binds_port": {
+        "type": "spo:PortDefinition",
+        "port_name": "universal_launch",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "tier": "fast",
+        "shape": {
+          "r0_m": 1.85,
+          "z0_m": 0.0,
+          "a_m": 0.45,
+          "elongation": 1.7,
+          "delta_upper": 0.35,
+          "delta_lower": 0.35
+        },
+        "reference_field_t": 2.5,
+        "n_cells": 12,
+        "initial_ip_a": 430312.50000000006,
+        "target_ip_waveform": [
+          [
+            0.0,
+            430312.50000000006
+          ],
+          [
+            0.05,
+            430312.50000000006
+          ],
+          [
+            0.1,
+            430312.50000000006
+          ]
+        ],
+        "initial_te_ev": 3500.0,
+        "initial_ti_ev": 3000.0,
+        "initial_ne_m3": 4.5e+19,
+        "impurities": [
+          [
+            "Ne",
+            0.001
+          ]
+        ],
+        "wall_reflectivity": 0.8,
+        "gs_drift_tol": 0.25,
+        "divertor_ip_threshold_a": 129093.75000000001,
+        "superconducting_pf": true,
+        "coil_names": [
+          "PF1U",
+          "PF2L",
+          "PF3U",
+          "PF4L",
+          "PF5U",
+          "PF6L",
+          "PF7U",
+          "PF8L",
+          "PF9U",
+          "PF10L",
+          "PF11U",
+          "PF12L",
+          "PF13U",
+          "PF14L"
+        ]
+      }
+    },
+    {
+      "type": "spo:PortBinding",
+      "binds_port": {
+        "type": "spo:PortDefinition",
+        "port_name": "universal_integration",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "initial_dt_s": 0.02,
+        "minimum_dt_s": 1e-05,
+        "maximum_dt_s": 0.08,
+        "maximum_steps": 200,
+        "relative_tolerance": 0.25,
+        "absolute_tolerance": 1e-09,
+        "event_tolerance_s": 0.0001
+      }
+    }
+  ]
+}

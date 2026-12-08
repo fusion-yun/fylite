@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 文档入口 · Documentation
+    url: https://github.com/fusion-yun/fylite/blob/develop/docs/INDEX.md
+    about: 查阅用户手册、L0/L1/L2 配置规范、Python 3.14 SDK 与参考文档。Browse the User Guide & Reference Manual.
+  - name: 安全问题 · Security
+    url: https://github.com/fusion-yun/fylite/blob/develop/SECURITY.md
+    about: 安全问题请勿公开提交，按 SECURITY.md 邮件联系。Do not file security issues publicly.

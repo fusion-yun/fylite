@@ -1,0 +1,42 @@
+{
+  "id": "module.graph-transport",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"graph_transport\",\"inputs\":{},\"settings\":{\"physics_mode\":\"reduced\",\"solver\":\"anderson\",\"n_cells\":8,\"t_start\":0.0,\"t_stop\":0.12,\"dt_init\":0.04}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Published time and equation budget ratios are at most unity per accepted step",
+  "target": "code/graph_transport",
+  "physics": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/accepted_steps/numeric_value",
+      "op": "eq",
+      "limit": 5.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/max_time_error_ratio/numeric_value",
+      "op": "le",
+      "limit": 1.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/max_equation_budget_ratio/numeric_value",
+      "op": "le",
+      "limit": 1.0
+    }
+  ]
+}

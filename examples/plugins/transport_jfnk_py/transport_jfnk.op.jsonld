@@ -1,0 +1,89 @@
+{
+  "@context": {
+    "@vocab": "https://fusion-yun.github.io/fyo/latest/",
+    "fyo": "https://fusion-yun.github.io/fyo/latest/",
+    "spo": "https://fusion-yun.github.io/spo/latest/"
+  },
+  "@type": "spo:CapabilityDeclaration",
+  "capability_id": "ext/examples/transport_jfnk_py",
+  "capability_version": "0.1.0",
+  "declared_by_code": {
+    "@type": "spo:Code",
+    "id": "ext/examples/transport_jfnk_py",
+    "name": "transport-jfnk-py",
+    "version": "0.1.0",
+    "license": "Apache-2.0"
+  },
+  "exposed_port": [
+    {
+      "@type": "spo:PortDefinition",
+      "port_name": "core_profiles",
+      "port_direction": "output",
+      "expects_kind": "fyo:core_profiles",
+      "required": true
+    }
+  ],
+  "exposed_parameter": [
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "n_grid",
+      "value_type": "integer",
+      "default_value": "16",
+      "has_unit": "1",
+      "required": false,
+      "description": "Normalized radial cell count"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "q_core_ev_s",
+      "value_type": "float",
+      "default_value": "80000.0",
+      "has_unit": "eV.s^-1",
+      "required": false,
+      "description": "Peak central auxiliary heating rate"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "te_edge_ev",
+      "value_type": "float",
+      "default_value": "200.0",
+      "has_unit": "eV",
+      "required": false,
+      "description": "Pedestal/edge electron temperature boundary condition"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "chi_base",
+      "value_type": "float",
+      "default_value": "0.5",
+      "has_unit": "m^2.s^-1",
+      "required": false,
+      "description": "Background electron thermal diffusivity"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "chi_stiff",
+      "value_type": "float",
+      "default_value": "0.35",
+      "has_unit": "m^2.s^-1",
+      "required": false,
+      "description": "Gyro-Bohm turbulent stiffness factor"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "dt",
+      "value_type": "float",
+      "default_value": "0.02",
+      "has_unit": "s",
+      "required": false,
+      "description": "Implicit backward-Euler coupling step size"
+    }
+  ],
+  "execution": {
+    "transport": "cli",
+    "command": ["python3.14", "transport_jfnk_plugin.py"],
+    "timeout_s": 30,
+    "deterministic": true,
+    "digest_files": ["transport_jfnk_plugin.py"]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "builtin.data.merge",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:data/merge",
+    "--bind",
+    "step_1.a={repo}/validation/fixtures/merge-equilibrium.jsonld",
+    "--bind",
+    "step_1.b={repo}/validation/fixtures/merge-core-profiles.jsonld",
+    "step_2.output=merged.fyo.jsonld"
+  ],
+  "expect_exit": 0,
+  "reference": "Disjoint IDS merge preserves both source IDS on the common fixture clock",
+  "target": "data/merge",
+  "physics": true,
+  "cross_step": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld",
+    "record/merged.fyo.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/merged.fyo.jsonld",
+      "pointer": "/equilibrium/time_slice/0/global_quantities/ip",
+      "op": "eq",
+      "limit": 500000.0,
+      "unit": "A"
+    },
+    {
+      "artifact": "record/merged.fyo.jsonld",
+      "pointer": "/core_profiles/profiles_1d/0/grid/rho_tor_norm",
+      "op": "eq",
+      "limit": [
+        0.0,
+        1.0
+      ],
+      "unit": "1"
+    },
+    {
+      "artifact": "record/merged.fyo.jsonld",
+      "pointer": "/equilibrium/time",
+      "op": "eq",
+      "limit": [
+        0.25
+      ],
+      "unit": "s"
+    },
+    {
+      "artifact": "record/merged.fyo.jsonld",
+      "pointer": "/core_profiles/time",
+      "op": "eq",
+      "limit": [
+        0.25
+      ],
+      "unit": "s"
+    }
+  ],
+  "inputs": {
+    "validation/fixtures/merge-equilibrium.jsonld": "d37d6b3cdc5a8aae94e10035d851f99ec8b50f187a829905f59924517817399d",
+    "validation/fixtures/merge-core-profiles.jsonld": "753bcffbd50b43baa79b02220571d38b9d3bb41256d918331962c100895f7249"
+  }
+}

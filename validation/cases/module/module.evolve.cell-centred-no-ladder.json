@@ -1,0 +1,29 @@
+{
+  "id": "module.evolve.cell-centred-no-ladder",
+  "suite": "module",
+  "target": "code/evolve",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"evolve\",\"settings\":{\"grid\":\"cell_centred\",\"te_axis\":1000.0,\"ti_axis\":1000.0,\"ne_axis\":1e+19,\"edge_te\":1000.0,\"edge_ti\":1000.0,\"edge_ne\":1e+19,\"dt\":0.001,\"n_steps\":3,\"n\":17,\"chi0\":1.0,\"a\":0.45,\"r0\":1.8,\"q95\":3.0,\"kappa\":1.7,\"delta\":0.08,\"b0\":2.0,\"ip_a\":500000.0},\"inputs\":{\"equilibrium\":\"seed:solovev-eq\"}}"
+  ],
+  "reference": "A cell-centred solve requires a bound ladder at cell centres.",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "expect_exit": 1,
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "rejected"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "grid = cell_centred runs on a bound ladder"
+    }
+  ]
+}

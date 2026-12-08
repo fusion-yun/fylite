@@ -1,0 +1,98 @@
+{
+  "@id": "plan/synthetic-graph-lifecycle",
+  "@type": "spo:ComputationPlan",
+  "prescribes_code": {
+    "id": "code/graph_lifecycle"
+  },
+  "inputs": [
+    {
+      "binds_port": {
+        "port_name": "graph_lifecycle",
+        "port_direction": "input"
+      },
+      "bound_to": {
+        "startup": {
+          "r0": 3.0,
+          "a": 1.0,
+          "kappa": 1.7,
+          "b_tor": 4.5,
+          "b_stray": 0.0001,
+          "v_loop": 15.0,
+          "p_prefill_pa": 0.0015,
+          "p_ec_assist_w": 1500000.0,
+          "impurity_species": "C",
+          "impurity_fraction": 0.0,
+          "li": 0.5,
+          "t_end": 0.3,
+          "dt": 0.0001
+        },
+        "graph": {
+          "phase_current_feedback": true,
+          "n_cells": 16,
+          "t_start": 0.0,
+          "t_stop": 0.305,
+          "dt_init": 0.000125,
+          "min_dt": 1e-08,
+          "max_dt": 0.001,
+          "time_rtol": 0.05,
+          "time_atol": 0.001,
+          "event_tol_s": 1e-09,
+          "solver": "Jfnk",
+          "projection": "Algebraic",
+          "jfnk_krylov": 48,
+          "jfnk_tol": 1e-11,
+          "p_aux_low_w": 2000000.0,
+          "p_aux_high_w": 2000000.0,
+          "lh_te_threshold_ev": 14000.0,
+          "hl_te_threshold_ev": 2000.0,
+          "chi_core": 1.5,
+          "chi_barrier": 0.15,
+          "r0": 3.0,
+          "amin": 1.0,
+          "edge_te": 1.0,
+          "edge_ti": 1e-05,
+          "edge_ne": 1e+17,
+          "v_pinch": 0.0
+        },
+        "heating_onset_s": 0.300125,
+        "shutdown": {
+          "start_s": 0.301,
+          "full_voltage_s": 0.303,
+          "loop_voltage_v": -25.0,
+          "handoff_current_a": 250000.0
+        },
+        "exterior_history": [
+          {
+            "time_s": 0.300125,
+            "toroidal_flux_faces_wb": [
+              25.098713106188562,
+              25.09889527948462
+            ],
+            "psi_wb": [
+              1.416889992171221,
+              1.4169446441600382
+            ],
+            "volumes_m3": [
+              3.629166584224825e-05
+            ],
+            "electrons": [
+              3629166584224.8247
+            ],
+            "electron_heat_j": [
+              8.721848853207911e-07
+            ],
+            "ion_heat_j": [
+              8.72184885320791e-12
+            ]
+          }
+        ],
+        "tail_step_s": 0.001,
+        "tail_end_s": 10.0,
+        "ramp_to_zero_s": 0.01,
+        "cutoff_a": 1000.0,
+        "thermal_receiver": "thermal receiver",
+        "fast_receiver": "fast-energy receiver"
+      }
+    }
+  ]
+}

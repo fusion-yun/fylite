@@ -1,0 +1,49 @@
+{
+  "id": "builtin.pulse.edge",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:pulse/edge",
+    "a=2.0",
+    "betan=1.8",
+    "bt=5.3",
+    "delta=0.485",
+    "ip=15.0",
+    "kappa=1.85",
+    "mass=2.5",
+    "neped=7.0",
+    "r=6.2",
+    "zeffped=1.8"
+  ],
+  "expect_exit": 0,
+  "reference": "ITER EPED1-NN published reconciliation and 20% bands in fylite_kernel/src/case/pedestal_tests.rs",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_ped/numeric_value",
+      "op": "approx",
+      "limit": 92000.0,
+      "atol": 18400.0,
+      "unit": "Pa"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/width/numeric_value",
+      "op": "approx",
+      "limit": 0.04,
+      "atol": 0.008,
+      "unit": "1"
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "pulse/edge",
+  "physics": true
+}

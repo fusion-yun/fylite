@@ -1,0 +1,24 @@
+{
+  "id": "module.breakdown.unrated-coils",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"breakdown\",\"inputs\":{\"device\":\"generic-d\"},\"settings\":{\"card_limits\":1,\"r0\":1.85}}"
+  ],
+  "expect_exit": 1,
+  "reference": "Zero-current, no pre-imposed poloidal field for the built-in generic-d coil card",
+  "target": "code/breakdown",
+  "physics": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "rate every PF coil"
+    }
+  ]
+}

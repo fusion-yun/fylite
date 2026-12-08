@@ -1,0 +1,2763 @@
+{
+ "@context": {
+  "@version": 1.1,
+  "fyo": "https://fusion-yun.github.io/fyo/latest/",
+  "spo": "https://fusion-yun.github.io/spo/latest/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "id": "@id",
+  "type": "@type",
+  "title": "rdfs:label",
+  "comment": "rdfs:comment",
+  "caveat": {
+   "@id": "spo:caveat",
+   "@container": "@set"
+  },
+  "prescribed_task_kind": {
+   "@id": "fyo:prescribed_task_kind",
+   "@type": "@id"
+  },
+  "prescribes_code": "spo:prescribes_code",
+  "bound_to": "spo:bound_to",
+  "bound_endpoint": "spo:bound_endpoint",
+  "endpoint_uri": "spo:endpoint_uri",
+  "binds_port": "spo:binds_port",
+  "port_name": "spo:port_name",
+  "port_direction": "spo:port_direction",
+  "bound_concretization": "spo:bound_concretization",
+  "storage_uri": "spo:storage_uri",
+  "checksum": "spo:checksum",
+  "byte_size": "spo:byte_size",
+  "numeric_value": "spo:numeric_value",
+  "has_unit": "spo:has_unit",
+  "run_state": "spo:run_state",
+  "started_at": "spo:started_at",
+  "ended_at": "spo:ended_at",
+  "executed_code": "spo:executed_code",
+  "realizes": "spo:realizes",
+  "has_output": "spo:has_output",
+  "has_input": "spo:has_input",
+  "name": "spo:name",
+  "version": "spo:version",
+  "about_discharge": "fyo:about_discharge",
+  "pulse_number": "fyo:pulse_number",
+  "performed_on": "fyo:performed_on",
+  "parameters": {
+   "@id": "spo:has_parameter_setting",
+   "@container": "@list"
+  },
+  "inputs": {
+   "@id": "spo:has_port_binding",
+   "@container": "@set"
+  },
+  "sets_parameter": {
+   "@id": "spo:sets_parameter",
+   "@type": "@id"
+  },
+  "literal_value": {
+   "@id": "spo:literal_value",
+   "@type": "@json"
+  },
+  "format_iri": {
+   "@id": "spo:format_iri",
+   "@type": "@id"
+  },
+  "concretized_as": {
+   "@reverse": "http://purl.obolibrary.org/obo/BFO_0000059",
+   "@container": "@set"
+  }
+ },
+ "id": "run/20261208T003931Z-plan",
+ "type": "spo:ComputationRecord",
+ "title": "通用 ITER 尺度 Normal 级 1.5D 脉冲演化 (HDF5)",
+ "realizes": {
+  "id": "plan/generic-iter-evolve",
+  "type": "fyo:ScenarioSpecification",
+  "concretized_as": [
+   {
+    "type": "spo:Concretization",
+    "storage_uri": "scenario/pulse/generic-iter-evolve/input/plan.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:ccd703f9a176f0085e000e00afd30d079526959b9e73956a561929c95590afb8",
+    "byte_size": 6506
+   },
+   {
+    "type": "spo:Concretization",
+    "storage_uri": "plan.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "comment": "the composed plan as it was run (every override applied)"
+   }
+  ]
+ },
+ "executed_code": {
+  "id": "code/universal_pulse",
+  "type": "spo:Code",
+  "name": "fylite",
+  "comment": "kernel entry `universal_pulse`",
+  "concretized_as": [
+   {
+    "type": "spo:Concretization",
+    "storage_uri": "fy",
+    "checksum": "sha256:4ee18386de694ec1ff063c327075fccf68198b824037a0509434ad7330c2aaf3"
+   }
+  ]
+ },
+ "environment": {
+  "type": "spo:ExecutionEnvironment",
+  "kernel_sha256": "4ee18386de694ec1ff063c327075fccf68198b824037a0509434ad7330c2aaf3",
+  "app_version": "0.0.1",
+  "platform": "linux",
+  "kernel_uri": "fy"
+ },
+ "run_state": "succeeded",
+ "started_at": "2026-12-08T00:39:31Z",
+ "ended_at": "2026-12-08T00:39:45Z",
+ "parameters": [],
+ "inputs": [
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "pulse_schedule",
+    "port_direction": "input"
+   },
+   "bound_to": {
+    "start_s": 0.0,
+    "end_s": 20.0,
+    "channels": {
+     "d_gas": {
+      "kind": "gas",
+      "actuator": "gas_d",
+      "species": "D",
+      "waveforms": {
+       "particles_per_s": {
+        "interpolation": "linear",
+        "samples": [
+         [0.0, 5.0e19],
+         [20.0, 5.0e19]
+        ]
+       }
+      }
+     },
+     "t_gas": {
+      "kind": "gas",
+      "actuator": "gas_t",
+      "species": "T",
+      "waveforms": {
+       "particles_per_s": {
+        "interpolation": "linear",
+        "samples": [
+         [0.0, 5.0e19],
+         [20.0, 5.0e19]
+        ]
+       }
+      }
+     },
+     "ec": {
+      "kind": "ec_launcher",
+      "actuator": "gyrotron",
+      "waveforms": {
+       "power_w": {
+        "interpolation": "linear",
+        "samples": [
+         [0.0, 20000000.0],
+         [20.0, 20000000.0]
+        ]
+       },
+       "poloidal_angle_rad": {
+        "interpolation": "hold",
+        "samples": [
+         [0.0, 0.0],
+         [20.0, 0.0]
+        ]
+       },
+       "toroidal_angle_rad": {
+        "interpolation": "hold",
+        "samples": [
+         [0.0, 0.15],
+         [20.0, 0.15]
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "universal_launch",
+    "port_direction": "input"
+   },
+   "bound_to": {
+    "tier": "normal",
+    "shape": {
+     "r0_m": 6.2,
+     "z0_m": 0.0,
+     "a_m": 2.0,
+     "elongation": 1.7,
+     "delta_upper": 0.33,
+     "delta_lower": 0.33
+    },
+    "reference_field_t": 5.3,
+    "n_cells": 12,
+    "initial_ip_a": 5000000.0,
+    "target_ip_waveform": [
+     [0.0, 5000000.0],
+     [10.0, 10000000.0],
+     [20.0, 10000000.0]
+    ],
+    "initial_te_ev": 3500.0,
+    "initial_ti_ev": 3000.0,
+    "initial_ne_m3": 5.0e19,
+    "impurities": [
+     [
+      "Ne",
+      0.001
+     ]
+    ],
+    "wall_reflectivity": 0.8,
+    "gs_drift_tol": 0.25,
+    "divertor_ip_threshold_a": 1000000.0,
+    "superconducting_pf": true,
+    "coil_names": ["CS3U", "CS2U", "CS1U", "CS1L", "CS2L", "CS3L", "PF1", "PF2", "PF3", "PF4", "PF5", "PF6"]
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "universal_integration",
+    "port_direction": "input"
+   },
+   "bound_to": {
+    "initial_dt_s": 0.5,
+    "minimum_dt_s": 0.00001,
+    "maximum_dt_s": 4.0,
+    "maximum_steps": 200,
+    "relative_tolerance": 0.25,
+    "absolute_tolerance": 1.0e-9,
+    "event_tolerance_s": 0.0001
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "device",
+    "port_direction": "input"
+   },
+   "bound_to": {
+    "@context": {
+     "fyo": "https://fusion-yun.github.io/fyo/latest/",
+     "dcterms": "http://purl.org/dc/terms/",
+     "prov": "http://www.w3.org/ns/prov#"
+    },
+    "@id": "urn:fylite:builtin:generic-iter:device",
+    "@type": "fyo:DeviceDescription",
+    "_dd_version": "4",
+    "_machine": "generic-iter",
+    "provenance": {
+     "schema_owner": "spdata",
+     "source": "Synthetic generic burning-plasma-scale D-shaped tokamak (R0=6.20 m, a=2.00 m, kappa~1.7, B0=-5.3 T; COCOS 17).",
+     "license": "Apache-2.0 synthetic generic device",
+     "note": "Zero-copyright built-in large-tokamak synthetic device for out-of-the-box burning-plasma 0D/1.5D and free-boundary workflows."
+    },
+    "tf": {
+     "@type": "fyo:tf",
+     "ids_properties": {
+      "homogeneous_time": 1
+     },
+     "r0": 6.2,
+     "time": [0.0],
+     "b_field_phi_vacuum_r": {
+      "data": [-32.86],
+      "time": [0.0],
+      "unit": "T.m"
+     }
+    },
+    "pf_active": {
+     "@type": "fyo:pf_active",
+     "coil": [
+      {
+       "name": "CS3U",
+       "resistance": 0.00012,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.7,
+           "z": 5.44,
+           "width": 0.73,
+           "height": 2.0
+          }
+         },
+         "turns_with_sign": 550.0
+        }
+       ]
+      },
+      {
+       "name": "CS2U",
+       "resistance": 0.00012,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.7,
+           "z": 3.27,
+           "width": 0.73,
+           "height": 2.0
+          }
+         },
+         "turns_with_sign": 550.0
+        }
+       ]
+      },
+      {
+       "name": "CS1U",
+       "resistance": 0.00012,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.7,
+           "z": 1.1,
+           "width": 0.73,
+           "height": 2.0
+          }
+         },
+         "turns_with_sign": 550.0
+        }
+       ]
+      },
+      {
+       "name": "CS1L",
+       "resistance": 0.00012,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.7,
+           "z": -1.1,
+           "width": 0.73,
+           "height": 2.0
+          }
+         },
+         "turns_with_sign": 550.0
+        }
+       ]
+      },
+      {
+       "name": "CS2L",
+       "resistance": 0.00012,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.7,
+           "z": -3.27,
+           "width": 0.73,
+           "height": 2.0
+          }
+         },
+         "turns_with_sign": 550.0
+        }
+       ]
+      },
+      {
+       "name": "CS3L",
+       "resistance": 0.00012,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.7,
+           "z": -5.44,
+           "width": 0.73,
+           "height": 2.0
+          }
+         },
+         "turns_with_sign": 550.0
+        }
+       ]
+      },
+      {
+       "name": "PF1",
+       "resistance": 0.00018,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 3.94,
+           "z": 7.57,
+           "width": 0.96,
+           "height": 0.98
+          }
+         },
+         "turns_with_sign": 248.0
+        }
+       ]
+      },
+      {
+       "name": "PF2",
+       "resistance": 0.00022,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 8.29,
+           "z": 6.54,
+           "width": 0.58,
+           "height": 0.71
+          }
+         },
+         "turns_with_sign": 115.0
+        }
+       ]
+      },
+      {
+       "name": "PF3",
+       "resistance": 0.00028,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 11.99,
+           "z": 3.28,
+           "width": 0.7,
+           "height": 0.95
+          }
+         },
+         "turns_with_sign": 186.0
+        }
+       ]
+      },
+      {
+       "name": "PF4",
+       "resistance": 0.00028,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 11.96,
+           "z": -2.23,
+           "width": 0.64,
+           "height": 0.95
+          }
+         },
+         "turns_with_sign": 170.0
+        }
+       ]
+      },
+      {
+       "name": "PF5",
+       "resistance": 0.00024,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 8.39,
+           "z": -6.73,
+           "width": 0.81,
+           "height": 0.95
+          }
+         },
+         "turns_with_sign": 216.0
+        }
+       ]
+      },
+      {
+       "name": "PF6",
+       "resistance": 0.0002,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 4.33,
+           "z": -7.47,
+           "width": 1.56,
+           "height": 1.11
+          }
+         },
+         "turns_with_sign": 460.0
+        }
+       ]
+      }
+     ],
+     "supply": [
+      {
+       "name": "PS_CS3U",
+       "current_limit_max": 45000.0,
+       "voltage_limit_max": 2400.0
+      },
+      {
+       "name": "PS_CS2U",
+       "current_limit_max": 45000.0,
+       "voltage_limit_max": 2400.0
+      },
+      {
+       "name": "PS_CS1U",
+       "current_limit_max": 45000.0,
+       "voltage_limit_max": 2400.0
+      },
+      {
+       "name": "PS_CS1L",
+       "current_limit_max": 45000.0,
+       "voltage_limit_max": 2400.0
+      },
+      {
+       "name": "PS_CS2L",
+       "current_limit_max": 45000.0,
+       "voltage_limit_max": 2400.0
+      },
+      {
+       "name": "PS_CS3L",
+       "current_limit_max": 45000.0,
+       "voltage_limit_max": 2400.0
+      },
+      {
+       "name": "PS_PF1",
+       "current_limit_max": 48000.0,
+       "voltage_limit_max": 1500.0
+      },
+      {
+       "name": "PS_PF2",
+       "current_limit_max": 55000.0,
+       "voltage_limit_max": 1500.0
+      },
+      {
+       "name": "PS_PF3",
+       "current_limit_max": 55000.0,
+       "voltage_limit_max": 1500.0
+      },
+      {
+       "name": "PS_PF4",
+       "current_limit_max": 55000.0,
+       "voltage_limit_max": 1500.0
+      },
+      {
+       "name": "PS_PF5",
+       "current_limit_max": 52000.0,
+       "voltage_limit_max": 1500.0
+      },
+      {
+       "name": "PS_PF6",
+       "current_limit_max": 52000.0,
+       "voltage_limit_max": 1500.0
+      }
+     ]
+    },
+    "wall": {
+     "@type": "fyo:wall",
+     "description_2d": [
+      {
+       "limiter": {
+        "unit": [
+         {
+          "name": "generic_iter_first_wall",
+          "outline": {
+           "r": [4.05, 4.05, 4.45, 5.2, 6.2, 7.4, 8.2, 8.38, 8.38, 8.15, 7.2, 5.7, 4.7, 4.15, 4.05, 4.05],
+           "z": [-2.2, 2.1, 3.2, 3.62, 3.55, 2.85, 1.5, 0.5, -0.8, -2.1, -3.3, -3.85, -3.45, -2.7, -2.2, -2.2]
+          }
+         }
+        ]
+       },
+       "vessel": {
+        "unit": [
+         {
+          "name": "ss316ln_inner_shell",
+          "element": [
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 3.7,
+              "z": -1.8,
+              "width": 0.08,
+              "height": 1.6
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 3.7,
+              "z": 0.0,
+              "width": 0.08,
+              "height": 1.8
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 3.7,
+              "z": 1.8,
+              "width": 0.08,
+              "height": 1.6
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 5.3,
+              "z": 4.0,
+              "width": 2.2,
+              "height": 0.08
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 7.5,
+              "z": 3.4,
+              "width": 1.8,
+              "height": 0.08
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 8.75,
+              "z": 1.6,
+              "width": 0.08,
+              "height": 1.5
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 8.75,
+              "z": -0.2,
+              "width": 0.08,
+              "height": 1.8
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 8.75,
+              "z": -2.0,
+              "width": 0.08,
+              "height": 1.5
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 7.2,
+              "z": -4.05,
+              "width": 2.0,
+              "height": 0.08
+             }
+            },
+            "resistivity": 8.0e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 4.9,
+              "z": -4.15,
+              "width": 2.0,
+              "height": 0.08
+             }
+            },
+            "resistivity": 8.0e-7
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "magnetics": {
+     "@type": "fyo:magnetics",
+     "flux_loop": [
+      {
+       "name": "FL_IN_MID",
+       "position": [
+        {
+         "r": 3.92,
+         "z": 0.0
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_IN_UP",
+       "position": [
+        {
+         "r": 3.96,
+         "z": 2.0
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_IN_LO",
+       "position": [
+        {
+         "r": 3.96,
+         "z": -2.0
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_TOP_IN",
+       "position": [
+        {
+         "r": 5.0,
+         "z": 3.8
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_TOP_OUT",
+       "position": [
+        {
+         "r": 7.4,
+         "z": 3.15
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_OUT_UP",
+       "position": [
+        {
+         "r": 8.55,
+         "z": 1.5
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_OUT_MID",
+       "position": [
+        {
+         "r": 8.56,
+         "z": 0.0
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_OUT_LO",
+       "position": [
+        {
+         "r": 8.55,
+         "z": -1.5
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_BOT_OUT",
+       "position": [
+        {
+         "r": 7.2,
+         "z": -3.7
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_BOT_IN",
+       "position": [
+        {
+         "r": 4.8,
+         "z": -3.8
+        }
+       ],
+       "weight": 1.0
+      }
+     ],
+     "b_field_pol_probe": [
+      {
+       "name": "BP_01_OUT_MID",
+       "position": [
+        {
+         "r": 8.48,
+         "z": 0.0
+        }
+       ],
+       "poloidal_angle": 1.5707963267948966,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_02_OUT_UP",
+       "position": [
+        {
+         "r": 8.2,
+         "z": 1.7
+        }
+       ],
+       "poloidal_angle": 2.0943951023931953,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_03_TOP_OUT",
+       "position": [
+        {
+         "r": 7.1,
+         "z": 3.1
+        }
+       ],
+       "poloidal_angle": 2.6179938779914944,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_04_TOP",
+       "position": [
+        {
+         "r": 5.8,
+         "z": 3.65
+        }
+       ],
+       "poloidal_angle": 3.141592653589793,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_05_IN_UP",
+       "position": [
+        {
+         "r": 4.1,
+         "z": 2.4
+        }
+       ],
+       "poloidal_angle": -2.0943951023931953,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_06_IN_MID",
+       "position": [
+        {
+         "r": 3.98,
+         "z": 0.0
+        }
+       ],
+       "poloidal_angle": -1.5707963267948966,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_07_IN_LO",
+       "position": [
+        {
+         "r": 4.1,
+         "z": -2.2
+        }
+       ],
+       "poloidal_angle": -1.0471975511965976,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_08_BOT_IN",
+       "position": [
+        {
+         "r": 4.9,
+         "z": -3.65
+        }
+       ],
+       "poloidal_angle": -0.39269908169872414,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_09_BOT",
+       "position": [
+        {
+         "r": 6.1,
+         "z": -3.85
+        }
+       ],
+       "poloidal_angle": 0.0,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_10_BOT_OUT",
+       "position": [
+        {
+         "r": 7.5,
+         "z": -2.9
+        }
+       ],
+       "poloidal_angle": 0.6108652381980153,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_11_OUT_LO",
+       "position": [
+        {
+         "r": 8.3,
+         "z": -1.4
+        }
+       ],
+       "poloidal_angle": 1.0471975511965976,
+       "weight": 1.0
+      }
+     ]
+    }
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "device.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:f60528563426fca1a721ce6f3a5386fe99b569ab321ef4bcab6cfd45996537c9",
+    "byte_size": 9652
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "summary",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003931Z-plan/summary",
+    "type": "fyo:summary",
+    "comment": [
+     "ids_properties",
+     "time",
+     "global_quantities",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "summary.h5",
+    "format_iri": "[TBD]",
+    "checksum": "sha256:367c888d96b50072687ded9fe55d46049ecd8af01a075df55ebbcb9bf947560c",
+    "byte_size": 17944
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "equilibrium",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003931Z-plan/equilibrium",
+    "type": "fyo:equilibrium",
+    "comment": [
+     "ids_properties",
+     "time",
+     "time_slice",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "equilibrium.h5",
+    "format_iri": "[TBD]",
+    "checksum": "sha256:2f40d6b152faa78ede4cc7673068ef54dd9adb101fdd6f6f4a9d6762b34b1115",
+    "byte_size": 197640
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "core_profiles",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003931Z-plan/core_profiles",
+    "type": "fyo:core_profiles",
+    "comment": [
+     "ids_properties",
+     "time",
+     "profiles_1d",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "core_profiles.h5",
+    "format_iri": "[TBD]",
+    "checksum": "sha256:6479e709f3126d4e14ec2c7e17870074f4bc39ec683bbe951a1fbf01589d6b3c",
+    "byte_size": 194000
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "core_sources",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003931Z-plan/core_sources",
+    "type": "fyo:core_sources",
+    "comment": [
+     "ids_properties",
+     "time",
+     "source",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "core_sources.h5",
+    "format_iri": "[TBD]",
+    "checksum": "sha256:abdd5a6ceea21da69b0daab2d0686ae2c4f3b96d9ef1219473dc49043c1b1d54",
+    "byte_size": 582912
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "core_transport",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003931Z-plan/core_transport",
+    "type": "fyo:core_transport",
+    "comment": [
+     "ids_properties",
+     "time",
+     "model",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "core_transport.h5",
+    "format_iri": "[TBD]",
+    "checksum": "sha256:e24b7d8ba1ee11da6b979971e14ba556ef39caef48f8865af8d3d83ea9eca96b",
+    "byte_size": 147504
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "pf_active",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003931Z-plan/pf_active",
+    "type": "fyo:pf_active",
+    "comment": [
+     "ids_properties",
+     "time",
+     "coil",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "pf_active.h5",
+    "format_iri": "[TBD]",
+    "checksum": "sha256:428ee8aa57e7013f8930ffab11b8eaff6a19b16c8af36971df1e70a5609b1b47",
+    "byte_size": 45560
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "entry",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "record": {
+     "fylite:scaling_closure_contract": {
+      "fyo_interface_revision": 31,
+      "fyo_interface_digest": "93c07aaf4eb4fa99",
+      "delivery_grade": "blind predictive",
+      "capped_reasons": ["synthetic_or_cross_code_only_no_experimental_shot_holdout"],
+      "missing_for_next_grade": ["experimental_shot_holdout"],
+      "contract": {
+       "model_id": "fylite-universal-pulse",
+       "model_version": "1.0.0",
+       "family": "tokamak_0d_1.5d_universal_pulse",
+       "fidelity": "normal ({\"equilibrium\":\"normal\",\"current\":\"normal\",\"transport\":\"normal\",\"fast_ions\":\"normal\",\"pedestal_boundary\":\"normal\",\"mhd\":\"normal\",\"circuit\":\"normal\",\"fuelling_radiation\":\"normal\"})",
+       "source_reference": "docs/note/universal-pulse-gap-assessment-2026-11-25.md; FYL-SCAL-10",
+       "source_digest": "93c07aaf4eb4fa99",
+       "calibration_dataset": "native-conservation+analytic-manufactured+public-facts",
+       "applicability_machine": "urn:fylite:builtin:generic-iter:device",
+       "wall_material": "W",
+       "plasma_regime": "0s-breakdown-to-Ip0-limiter-sn-dn-loc-soc-l-h-itb",
+       "input_units": "SI (m, s, A, Wb, eV, m^-3, V)",
+       "input_measure": "toroidal-flux rho_N & finite-volume material cells",
+       "flux_coordinate": "rho_N = sqrt((Phi - Phi_axis)/(Phi_LCFS - Phi_axis)), COCOS 17 full-turn Wb",
+       "output_units": "SI IMAS/fyo 6-IDS co-clocked",
+       "independent_inputs": ["device", "pulse_schedule", "universal_launch", "universal_integration"],
+       "prescribed_inputs": ["coil_limits", "wall_recycling", "impurity_species_fractions"],
+       "fitted_inputs": ["qlknn_itg_tem_etg_thresholds", "pedestal_pb_kbm_scaling"],
+       "loss_power_definition": "P_loss = P_aux + P_ohm + P_alpha - P_rad - dW_th/dt",
+       "included_losses": ["conduction_convection", "adas_line_bremsstrahlung", "trubnikov_synchrotron", "fast_ion_prompt_orbit_cx"],
+       "energy_partition": "exact_electron_ion_fast_em_finite_volume_ledger",
+       "validity_domain": "q95 >= 1.7, f_GW <= 1.2, beta_N <= beta_N_limit, tokamak axisymmetric 0D/1.5D",
+       "ood_policy": "audits Greenwald/betaN/q95/VS/supply limits online and terminates physically or refuses",
+       "extrapolation_flag": false,
+       "normalization_multiplier": 1.0,
+       "clamp_details": "smooth C1 Hermite thermalization on [1.25, 1.75] Ti; anti-windup PF V_max/slew_max/I_max",
+       "uncertainty_model": "adaptive step-doubling + native conservation & manufactured twin bounds",
+       "validation_corpus": "facts/{cfedr-15ma,cfedr-20ma,iter-15ma,sparc-12t,jt60sa-5p5ma,mast-u-st}",
+       "validation_status": "verified"
+      }
+     },
+     "fylite:universal_summary": {
+      "t_end": 20.0,
+      "accepted_windows": 13.0,
+      "max_inventory_relative_defect": 3.4418720608902844e-15,
+      "max_flux_relative_defect": 3.4371314551118364e-16,
+      "max_em_relative_defect": 9.559419368257799e-16,
+      "gs_recompute_count": 4.0,
+      "sawtooth_count": 0.0,
+      "elm_count": 412.0,
+      "pellet_penetration_rho": 1.0,
+      "synchrotron_w": 16045750.72492915,
+      "radiated_w": 16049979.299673554
+     },
+     "fylite:channel_fidelity": {
+      "equilibrium": "normal",
+      "current": "normal",
+      "transport": "normal",
+      "fast_ions": "normal",
+      "pedestal_boundary": "normal",
+      "mhd": "normal",
+      "circuit": "normal",
+      "fuelling_radiation": "normal"
+     },
+     "fylite:pulse_budget": {
+      "max_equation_budget_ratio": 0.00034906451867340116,
+      "max_interface_defect": 0.00009519706149512785,
+      "max_time_error_ratio": 0.7867390613487414,
+      "max_event_bracket_s": 0.0000882922926885854,
+      "max_inventory_conservation_rel": 3.4418720608902844e-15,
+      "max_flux_conservation_rel": 3.4371314551118364e-16,
+      "total_accepted_steps": 13,
+      "total_rejected_trials": 0,
+      "total_event_evaluations": 14,
+      "total_jvp_evaluations": 1688,
+      "total_gmres_iterations": 139
+     },
+     "fylite:pulse_events": [
+      {
+       "event_name": "confinement_transition",
+       "before_time_s": 3.7215663154991194,
+       "after_time_s": 3.721654607791808,
+       "bracket_width_s": 0.0000882922926885854,
+       "evaluations": 14,
+       "mode_before": 17,
+       "mode_after": 33
+      }
+     ],
+     "fylite:impurity_peaking_factor": {
+      "Ne": 4.813343518406567
+     },
+     "fylite:trust_badge": {
+      "schema": "fylite.trust-badge/1",
+      "tier": "normal",
+      "status": "verified",
+      "conservation": {
+       "conserved": true,
+       "max_inventory_rel": 3.4418720608902844e-15,
+       "max_flux_rel": 3.4371314551118364e-16,
+       "max_em_rel": 9.559419368257799e-16
+      },
+      "domain": {
+       "in_validity_domain": true,
+       "extrapolation_flag": false,
+       "surrogate_domain_policy": "reject",
+       "eped_in_domain": null
+      },
+      "solver": {
+       "accepted_steps": 13,
+       "rejected_trials": 0,
+       "max_equation_budget_ratio": 0.00034906451867340116,
+       "max_interface_defect": 0.00009519706149512785,
+       "terminal_reason": null
+      },
+      "benchmark": {
+       "schema": "fy.vv-receipt/1",
+       "kernel_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+       "kernel_dirty": true,
+       "recorded": "2026-12-05T03:03:11Z",
+       "counts": {
+        "BLOCKED": 40,
+        "FAIL": 0,
+        "OPEN_DEFECT": 6,
+        "PASS": 27,
+        "STALE": 0
+       },
+       "reference_kernel_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+       "revalidation_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+       "revalidation_dirty": true,
+       "revalidation_recorded": "2026-12-05T03:03:11Z",
+       "revalidation_pass": 27,
+       "revalidation_unevaluated": 46
+      }
+     },
+     "fylite:pulse_completion": {
+      "tier": "normal",
+      "reason": "schedule_end",
+      "scheduled_end_s": 20.0,
+      "accepted_end_s": 20.0,
+      "topology": "lower_single_null",
+      "confinement": "h_mode",
+      "mhd_mode": "discrete_crash"
+     },
+     "fylite:pulse_summary_extensions": {
+      "fylite:ne_line_m3": {
+       "value": [3.675115740740742e19, 3.2672269723051635e19, 2.766598459614005e19, 2.057899211804211e19, 1.3871412367309031e19, 1.1616466272196737e19, 1.0047904122341585e19, 9.056861425251975e18, 7.583946301298241e18, 5.635180542428655e18, 3.925143399505078e18, 2.483493327377274e18, 1.6264330271560911e18, 1.3405710294657828e18]
+      },
+      "fylite:beta_n_thermal": {
+       "value": [0.3773984592877171, 0.39833111412295946, 0.37863538910165967, 0.3271988943123197, 0.2663303857644389, 0.24090855715981596, 0.2662463375380278, 0.27501172512919186, 0.2656810921580788, 0.22313573597740696, 0.16546185599104804, 0.10801063924113906, 0.09321687067244086, 0.0878681680613437]
+      },
+      "fylite:edge_psi_rate_wb_s": {
+       "value": [
+        null,
+        0.8755145988045001,
+        0.7843033744551984,
+        0.7221880108345643,
+        0.6444273061300274,
+        0.613528366561864,
+        0.4592666443581379,
+        0.44600017664739,
+        0.4320633478878232,
+        0.4118779645703668,
+        0.41281647365965063,
+        0.2217600316622215,
+        -0.13798086466043102,
+        -0.09516628136458662
+       ],
+       "fylite:time_sample": "last_substep"
+      },
+      "fylite:last_substep_start_s": {
+       "value": [
+        null,
+        0.25,
+        0.7772580977604844,
+        1.5158029456832873,
+        2.6007852017539514,
+        3.2244807076622974,
+        3.971654607791808,
+        4.461230755717678,
+        5.179959199495289,
+        6.543958538132932,
+        8.714402790459417,
+        11.905013854197614,
+        15.810027708395229,
+        18.905013854197612
+       ],
+       "fylite:time_sample": "last_substep"
+      },
+      "fylite:magnetic_energy_poloidal_j": {
+       "value": [29806653.245278586, 31475389.305822812, 33226186.875234213, 36178211.605437666, 40240479.056804135, 43488188.26492246, 44851972.90279299, 46177852.58323243, 48915841.16665315, 55140678.566696614, 69013276.36899288, 88141686.1194919, 69074834.64214712, 66056116.594403416]
+      },
+      "fylite:cs_flux_linkage_wb": {
+       "value": [0.0, 0.17894371370989082, -2.0300498713877824, -5.868696297588392, -11.31163277866096, -13.48111888831701, -15.662937070135207, -17.753783452033712, -21.93547621583073, -29.657777680144036, -40.877535145225515, -49.737727805144075, -33.91066257030738, -26.98404560961398]
+      },
+      "fylite:pellet_penetration_rho": {
+       "value": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      },
+      "fylite:synchrotron_power_w": {
+       "value": [
+        null,
+        123443.0003620888,
+        185171.20745823975,
+        333294.1791449741,
+        745232.5077826327,
+        1061020.1885388,
+        2003467.6728498505,
+        2987370.6159532927,
+        4859993.838030647,
+        7768130.294512878,
+        10816858.146716803,
+        13384084.161106987,
+        15235515.712334434,
+        16045750.72492915
+       ],
+       "fylite:time_sample": "last_substep"
+      },
+      "fylite:sawtooth_count": {
+       "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      },
+      "fylite:elm_count": {
+       "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 23.0, 39.0, 74.0, 136.0, 204.0, 342.0, 404.0, 412.0]
+      },
+      "fylite:power_radiated_time_sample": "last_substep"
+     },
+     "fylite:pulse_equilibrium_receipts": [
+      {
+       "fylite:flux_window": null,
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 0.0,
+        "requested_a": 5000000.0,
+        "integrated_source_a": 4999999.999999997,
+        "plasma_mesh_ampere_a": 5000000.0000000065,
+        "contour_ampere_a": 4937985.70609555,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7141181409367303, 2.8564725637469213, 6.427063268430573, 11.425890254987685, 17.85295352341826, 25.708253073722293, 34.991788905899796, 45.70356101995074, 57.84356941587516, 71.41181409367304, 86.40829505334436, 102.83301229488917]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 0.0
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "prior_edge_poloidal_flux_wb": 22.354435231327383,
+        "edge_poloidal_flux_wb": 22.573313881028508,
+        "edge_voltage_v": 0.8755145988045001,
+        "signed_enclosed_current_a": [15518.471063596402, 136398.10680589144, 369276.3904404725, 701682.899713491, 1115444.6314452395, 1589193.600357203, 2105081.799082895, 2653586.7326194867, 3243446.992936905, 3895989.6505071656, 4602101.058682805, 5217561.316845393],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 5106456.780924108,
+         "prior_voltage_v": [-3.3692025078214316, -3.9194268181610417, -4.363636363636363, -4.363636363636363, -3.9219199755428016, -3.3782675927349346, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-3.7483468729103997, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -3.7574119578239027, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-519692.6789060337, -496440.92130984535, -546596.626609543, -547775.4503190808, -499769.2120433178, -535613.745065317, 15449.918578574676, -29802.271385717067, -8514.056168635552, -16086.345178538826, -12200.378629957951, 47253.12525272127]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 0.0,
+        "requested_a": 5000000.0,
+        "integrated_source_a": 4999999.999999997,
+        "plasma_mesh_ampere_a": 5000000.0000000065,
+        "contour_ampere_a": 4937985.70609555,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "prior_core_atoms": 1.9537019660861964e22,
+        "core_atoms": 1.8248646568848216e22,
+        "prior_wall_atoms": 2.0729453470417853e21,
+        "wall_atoms": 2.9128303569716694e21,
+        "non_wall_core_source_atoms": 2.484685092403942e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 4.6947192513219144e21,
+        "wall_received_atoms": 4.6947192513219144e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 3.3814993083841333e21,
+        "pumped_atoms": 4.733349330078963e20
+       },
+       "fylite:elm_window": {
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "duration_s": 0.25,
+        "mode": "discrete_crash",
+        "pedestal_active": false,
+        "forecast_core_power_w": 15189321.114864007,
+        "critical_heat_j": 1804337.113327818,
+        "cycle_period_s": null,
+        "prior_discrete_crashes": 0,
+        "discrete_crashes": 0,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 0.0,
+         "input": 4361840.688525777,
+         "retained": 0.0,
+         "exhausted": 4361840.688525777,
+         "elm_exhaust": 0.0
+        },
+        "fuel_atoms": {
+         "prior": 0.0,
+         "input": 4.6947192513219144e21,
+         "retained": 0.0,
+         "exhausted": 4.6947192513219144e21,
+         "elm_exhaust": 0.0
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7141181409367303, 2.8564725637469213, 6.427063268430573, 11.425890254987685, 17.85295352341826, 25.708253073722293, 34.991788905899796, 45.70356101995074, 57.84356941587516, 71.41181409367304, 86.40829505334436, 102.83301229488917]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 0.5
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 0.7772580977604844,
+        "end_s": 1.0545161955209688,
+        "prior_edge_poloidal_flux_wb": 22.798358226942725,
+        "edge_poloidal_flux_wb": 23.015812688611305,
+        "edge_voltage_v": 0.7843033744551984,
+        "signed_enclosed_current_a": [15678.514367879661, 136233.80989665893, 368291.6071326139, 701714.158243275, 1118816.6873657848, 1596553.7619984886, 2118111.3366886955, 2678895.78199396, 3297551.4932619156, 4005621.190108307, 4784468.119184642, 5470886.331784697],
+        "faraday_relative_defect": 1.5435968857004368e-16,
+        "supplies": {
+         "prior_ip_a": 5343173.51196907,
+         "prior_voltage_v": [-3.9021011040805327, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -3.9111661889940357, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.065181377262748, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.074246462176251, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-1182956.6660222847, -1076268.6741966873, -1143511.98847761, -1146112.9251633924, -1083085.5413098864, -1216535.512710678, 40193.3794016281, -62515.8161548246, -18344.176227602256, -34462.61861627705, -25623.26895906063, 107245.5095854037]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 0.0,
+        "requested_a": 5000000.0,
+        "integrated_source_a": 4999999.999999997,
+        "plasma_mesh_ampere_a": 5000000.0000000065,
+        "contour_ampere_a": 4937985.70609555,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 0.7772580977604844,
+        "end_s": 1.0545161955209688,
+        "prior_core_atoms": 1.6851990325817502e22,
+        "core_atoms": 1.55260733096102e22,
+        "prior_wall_atoms": 3.6747545871957067e21,
+        "wall_atoms": 4.260358608382063e21,
+        "non_wall_core_source_atoms": 2.747930527844849e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 4.846923762493514e21,
+        "wall_received_atoms": 4.846923762493514e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 3.4935274410077716e21,
+        "pumped_atoms": 7.677923002993849e20
+       },
+       "fylite:elm_window": {
+        "start_s": 0.7772580977604844,
+        "end_s": 1.0545161955209688,
+        "duration_s": 0.2772580977604844,
+        "mode": "discrete_crash",
+        "pedestal_active": false,
+        "forecast_core_power_w": 20164799.55497639,
+        "critical_heat_j": 1878321.9960615674,
+        "cycle_period_s": null,
+        "prior_discrete_crashes": 0,
+        "discrete_crashes": 0,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 0.0,
+         "input": 5955731.206849019,
+         "retained": 0.0,
+         "exhausted": 5955731.206849019,
+         "elm_exhaust": 0.0
+        },
+        "fuel_atoms": {
+         "prior": 0.0,
+         "input": 4.846923762493514e21,
+         "retained": 0.0,
+         "exhausted": 4.846923762493514e21,
+         "elm_exhaust": 0.0
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7141181409367303, 2.8564725637469213, 6.427063268430573, 11.425890254987685, 17.85295352341826, 25.708253073722293, 34.991788905899796, 45.70356101995074, 57.84356941587516, 71.41181409367304, 86.40829505334436, 102.83301229488917]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 1.0545161955209688
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 1.5158029456832873,
+        "end_s": 1.977089695845606,
+        "prior_edge_poloidal_flux_wb": 23.36484187745931,
+        "edge_poloidal_flux_wb": 23.697977637983374,
+        "edge_voltage_v": 0.7221880108345643,
+        "signed_enclosed_current_a": [15930.139364666971, 136089.12010593878, 367331.001085425, 701961.6003331349, 1122946.8453598327, 1605661.0089195892, 2135084.980320567, 2714524.2645923863, 3377648.396998842, 4171476.2911504824, 5077265.089602398, 5903912.0168952625],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 5685265.777055813,
+         "prior_voltage_v": [-4.029068035162692, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.0381331200761945, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.2925376143597855, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.301602699273288, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-2356658.5483231274, -2023625.076547893, -2140116.741717656, -2145090.003598509, -2036291.2347949892, -2419510.738362977, 86141.95275405914, -117150.5354583761, -35303.16412755527, -65789.60706459939, -48305.02427416252, 211697.6832211741]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 0.0,
+        "requested_a": 5000000.0,
+        "integrated_source_a": 4999999.999999997,
+        "plasma_mesh_ampere_a": 5000000.0000000065,
+        "contour_ampere_a": 4937985.70609555,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 1.5158029456832873,
+        "end_s": 1.977089695845606,
+        "prior_core_atoms": 1.3554495252628821e22,
+        "core_atoms": 1.1794127101416297e22,
+        "prior_wall_atoms": 4.829539077871738e21,
+        "wall_atoms": 5.104873762614739e21,
+        "non_wall_core_source_atoms": 4.55934416950006e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 6.484880499613353e21,
+        "wall_received_atoms": 6.484880499613353e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 4.6789189067058163e21,
+        "pumped_atoms": 1.5306269081645364e21
+       },
+       "fylite:elm_window": {
+        "start_s": 1.5158029456832873,
+        "end_s": 1.977089695845606,
+        "duration_s": 0.46128675016231857,
+        "mode": "discrete_crash",
+        "pedestal_active": false,
+        "forecast_core_power_w": 22191119.462420106,
+        "critical_heat_j": 1811317.274844988,
+        "cycle_period_s": null,
+        "prior_discrete_crashes": 0,
+        "discrete_crashes": 0,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 0.0,
+         "input": 10574939.42067908,
+         "retained": 0.0,
+         "exhausted": 10574939.42067908,
+         "elm_exhaust": 0.0
+        },
+        "fuel_atoms": {
+         "prior": 0.0,
+         "input": 6.484880499613353e21,
+         "retained": 0.0,
+         "exhausted": 6.484880499613353e21,
+         "elm_exhaust": 0.0
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7141181409367303, 2.8564725637469213, 6.427063268430573, 11.425890254987685, 17.85295352341826, 25.708253073722293, 34.991788905899796, 45.70356101995074, 57.84356941587516, 71.41181409367304, 86.40829505334436, 102.83301229488917]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 1.977089695845606
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 2.6007852017539514,
+        "end_s": 3.2244807076622974,
+        "prior_edge_poloidal_flux_wb": 24.128415443609676,
+        "edge_poloidal_flux_wb": 24.530341858327596,
+        "edge_voltage_v": 0.6444273061300274,
+        "signed_enclosed_current_a": [16222.954131213253, 136161.01826132153, 366837.87717165006, 702324.4840746528, 1126485.4130375597, 1613922.5080021122, 2151185.3376298444, 2750274.017942993, 3463033.1372301495, 4363207.756299697, 5455638.59160302, 6508998.393302746],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 6204080.196051932,
+         "prior_voltage_v": [-4.363276736603969, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-4052246.532533754, -3277918.2465214324, -3493373.82272816, -3501427.2142733065, -3299818.895844213, -4149789.2480095713, 155596.69142495547, -191437.45794785384, -59271.839499001915, -109439.03170856755, -79630.2513148985, 359668.9114121155]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 0.0,
+        "requested_a": 5000000.0,
+        "integrated_source_a": 4999999.999999997,
+        "plasma_mesh_ampere_a": 5000000.0000000065,
+        "contour_ampere_a": 4937985.70609555,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 2.6007852017539514,
+        "end_s": 3.2244807076622974,
+        "prior_core_atoms": 9.79298395825127e21,
+        "core_atoms": 8.115131406157073e21,
+        "prior_wall_atoms": 5.100048398085398e21,
+        "wall_atoms": 4.866516808162905e21,
+        "non_wall_core_source_atoms": 6.151188872441651e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 6.259679882092586e21,
+        "wall_received_atoms": 6.259679882092586e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 4.5203154412739683e21,
+        "pumped_atoms": 1.972896030741111e21
+       },
+       "fylite:elm_window": {
+        "start_s": 2.6007852017539514,
+        "end_s": 3.2244807076622974,
+        "duration_s": 0.623695505908346,
+        "mode": "discrete_crash",
+        "pedestal_active": false,
+        "forecast_core_power_w": 22662617.08671908,
+        "critical_heat_j": 1647304.7816693268,
+        "cycle_period_s": null,
+        "prior_discrete_crashes": 0,
+        "discrete_crashes": 0,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 0.0,
+         "input": 14043090.793096092,
+         "retained": 0.0,
+         "exhausted": 14043090.793096092,
+         "elm_exhaust": 0.0
+        },
+        "fuel_atoms": {
+         "prior": 0.0,
+         "input": 6.259679882092586e21,
+         "retained": 0.0,
+         "exhausted": 6.259679882092586e21,
+         "elm_exhaust": 0.0
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7141181409367303, 2.8564725637469213, 6.427063268430573, 11.425890254987685, 17.85295352341826, 25.708253073722293, 34.991788905899796, 45.70356101995074, 57.84356941587516, 71.41181409367304, 86.40829505334436, 102.83301229488917]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 3.2244807076622974
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 3.2244807076622974,
+        "end_s": 3.721654607791808,
+        "prior_edge_poloidal_flux_wb": 24.530341858327596,
+        "edge_poloidal_flux_wb": 24.835372149171246,
+        "edge_voltage_v": 0.613528366561864,
+        "signed_enclosed_current_a": [17952.8937174121, 149548.12477869302, 396899.31163791195, 747661.183877932, 1186479.9187082092, 1688017.5279186252, 2238754.0321790907, 2851599.125705135, 3583637.669619039, 4513500.943530085, 5652890.508039995, 6756152.223715933],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 6508998.393302746,
+         "prior_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-4728372.477050415, -3778522.5082336576, -4033961.572136235, -4043240.340686944, -3804109.191068921, -4839688.188842435, 183045.27022874262, -221388.97083218556, -69216.17248851778, -127304.85073104638, -92471.28585189389, 418351.47495610296]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 3.2244807076622974,
+        "requested_a": 6508998.393302746,
+        "integrated_source_a": 6508998.393302751,
+        "plasma_mesh_ampere_a": 6508998.393302801,
+        "contour_ampere_a": 6422266.227154896,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 3.2244807076622974,
+        "end_s": 3.721654607791808,
+        "prior_core_atoms": 8.115131406157073e21,
+        "core_atoms": 6.975149942284019e21,
+        "prior_wall_atoms": 4.866516808162905e21,
+        "wall_atoms": 4.5765314422974117e21,
+        "non_wall_core_source_atoms": 4.8998961312477544e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 4.2804534927224566e21,
+        "wall_received_atoms": 4.2804534927224566e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 3.0914730675369295e21,
+        "pumped_atoms": 1.47896579105102e21
+       },
+       "fylite:elm_window": {
+        "start_s": 3.2244807076622974,
+        "end_s": 3.721654607791808,
+        "duration_s": 0.49717390012951057,
+        "mode": "discrete_crash",
+        "pedestal_active": false,
+        "forecast_core_power_w": 22515940.3267526,
+        "critical_heat_j": 1557730.37544137,
+        "cycle_period_s": null,
+        "prior_discrete_crashes": 0,
+        "discrete_crashes": 0,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 0.0,
+         "input": 10565786.468013508,
+         "retained": 0.0,
+         "exhausted": 10565786.468013508,
+         "elm_exhaust": 0.0
+        },
+        "fuel_atoms": {
+         "prior": 0.0,
+         "input": 4.2804534927224566e21,
+         "retained": 0.0,
+         "exhausted": 4.2804534927224566e21,
+         "elm_exhaust": 0.0
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7368504288602875, 2.94740171544115, 6.631653859742588, 11.7896068617646, 18.421260721507192, 26.526615438970353, 36.1056710141541, 47.1584274470584, 59.68488473768329, 73.68504288602877, 89.15890189209479, 106.10646175588141]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 3.721654607791808
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 3.971654607791808,
+        "end_s": 4.221654607791808,
+        "prior_edge_poloidal_flux_wb": 24.9551445259118,
+        "edge_poloidal_flux_wb": 25.069961187001333,
+        "edge_voltage_v": 0.4592666443581379,
+        "signed_enclosed_current_a": [18019.50457756588, 149540.4191494071, 396709.9141869516, 747562.0210174822, 1187071.2022553384, 1689817.0032454324, 2242243.547031537, 2859054.7756942813, 3600871.226936981, 4550156.209513925, 5726339.18714675, 7007695.166638112],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 6880957.467094722,
+         "prior_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-5408479.165921128, -4282316.203163495, -4578229.462888317, -4588739.974791218, -4311607.483270122, -5533638.418063499, 210531.7445909343, -251681.80751435817, -79411.99841203523, -145505.68942589918, -105562.63982615391, 477220.792107234]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 3.2244807076622974,
+        "requested_a": 6508998.393302746,
+        "integrated_source_a": 6508998.393302751,
+        "plasma_mesh_ampere_a": 6508998.393302801,
+        "contour_ampere_a": 6422266.227154896,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 3.971654607791808,
+        "end_s": 4.221654607791808,
+        "prior_core_atoms": 6.463495480348025e21,
+        "core_atoms": 6.019966634248519e21,
+        "prior_wall_atoms": 4.098899955975053e21,
+        "wall_atoms": 3.681370376307851e21,
+        "non_wall_core_source_atoms": 2.4540836530200076e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 9.443247190641217e20,
+        "wall_received_atoms": 6.569481429172393e20,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 4.7625503643441594e20,
+        "pumped_atoms": 5.982226861500258e20
+       },
+       "fylite:elm_window": {
+        "start_s": 3.971654607791808,
+        "end_s": 4.221654607791808,
+        "duration_s": 0.25,
+        "mode": "discrete_crash",
+        "pedestal_active": true,
+        "forecast_core_power_w": 13431034.042134643,
+        "critical_heat_j": 1630213.398887942,
+        "cycle_period_s": 0.03400197529127713,
+        "prior_discrete_crashes": 20,
+        "discrete_crashes": 3,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 933883.7003870037,
+         "input": 3642093.882622165,
+         "retained": 1735782.4958578644,
+         "exhausted": 2840195.087151304,
+         "elm_exhaust": 314386.5233610154
+        },
+        "fuel_atoms": {
+         "prior": 3.478405760426848e20,
+         "input": 9.443247190641217e20,
+         "retained": 6.352171521895672e20,
+         "exhausted": 6.569481429172393e20,
+         "elm_exhaust": 1.1360951096805677e20
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7368504288602875, 2.94740171544115, 6.631653859742588, 11.7896068617646, 18.421260721507192, 26.526615438970353, 36.1056710141541, 47.1584274470584, 59.68488473768329, 73.68504288602877, 89.15890189209479, 106.10646175588141]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 4.221654607791808
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 4.461230755717678,
+        "end_s": 4.7008069036435485,
+        "prior_edge_poloidal_flux_wb": 25.17834228811558,
+        "edge_poloidal_flux_wb": 25.28519329241102,
+        "edge_voltage_v": 0.44600017664739,
+        "signed_enclosed_current_a": [18067.98922317846, 149543.33343275017, 396588.38145769644, 747458.6975196425, 1187423.75025664, 1691077.7989277865, 2244685.120049007, 2864203.467525394, 3613120.8600952174, 4578445.457610146, 5799104.774413841, 7253007.205936645],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 7130027.211853277,
+         "prior_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-6060425.35187489, -4765596.132963897, -5100672.492110819, -5112362.525288478, -4798434.111188218, -6198839.820687079, 236702.8351843442, -280957.22923506587, -89463.95666693861, -163284.69453208486, -118362.82393504762, 533425.0918515042]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 3.2244807076622974,
+        "requested_a": 6508998.393302746,
+        "integrated_source_a": 6508998.393302751,
+        "plasma_mesh_ampere_a": 6508998.393302801,
+        "contour_ampere_a": 6422266.227154896,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 4.461230755717678,
+        "end_s": 4.7008069036435485,
+        "prior_core_atoms": 5.774558197560385e21,
+        "core_atoms": 5.548687001258348e21,
+        "prior_wall_atoms": 3.404472925359141e21,
+        "wall_atoms": 3.167767462495276e21,
+        "non_wall_core_source_atoms": 2.3370404405308215e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 9.170091211761468e20,
+        "wall_received_atoms": 9.24361049628127e20,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 6.677675204687996e20,
+        "pumped_atoms": 4.932989920231925e20
+       },
+       "fylite:elm_window": {
+        "start_s": 4.461230755717678,
+        "end_s": 4.7008069036435485,
+        "duration_s": 0.23957614792587023,
+        "mode": "discrete_crash",
+        "pedestal_active": true,
+        "forecast_core_power_w": 15162115.612259816,
+        "critical_heat_j": 1793819.292250864,
+        "cycle_period_s": 0.030318014081004856,
+        "prior_discrete_crashes": 31,
+        "discrete_crashes": 8,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 1775306.742863748,
+         "input": 3790165.004130134,
+         "retained": 1832455.6480061815,
+         "exhausted": 3733016.0989877,
+         "elm_exhaust": 881542.7894296547
+        },
+        "fuel_atoms": {
+         "prior": 6.507964099829001e20,
+         "input": 9.170091211761468e20,
+         "retained": 6.434444815309198e20,
+         "exhausted": 9.24361049628127e20,
+         "elm_exhaust": 3.147288778343922e20
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7368504288602875, 2.94740171544115, 6.631653859742588, 11.7896068617646, 18.421260721507192, 26.526615438970353, 36.1056710141541, 47.1584274470584, 59.68488473768329, 73.68504288602877, 89.15890189209479, 106.10646175588141]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 4.7008069036435485
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 5.179959199495289,
+        "end_s": 5.659111495347029,
+        "prior_edge_poloidal_flux_wb": 25.495676348839183,
+        "edge_poloidal_flux_wb": 25.702700493933026,
+        "edge_voltage_v": 0.4320633478878232,
+        "signed_enclosed_current_a": [18139.287733946603, 149558.14052302265, 396434.94813781994, 747353.3992996229, 1187966.9674412273, 1692871.7833739996, 2248235.735496921, 2871875.1542279157, 3631766.5373873007, 4625562.680990052, 5948022.398288067, 7749385.796076937],
+        "faraday_relative_defect": 1.3822336215757167e-16,
+        "supplies": {
+         "prior_ip_a": 7500165.673383958,
+         "prior_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-7364584.380500957, -5732822.450530756, -6146734.44726025, -6160782.347510069, -5772749.161395452, -7529494.214932359, 288815.5129051523, -339841.39583688043, -109950.49656094088, -199301.4596644227, -144308.78593286613, 645548.4662817881]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 3.2244807076622974,
+        "requested_a": 6508998.393302746,
+        "integrated_source_a": 6508998.393302751,
+        "plasma_mesh_ampere_a": 6508998.393302801,
+        "contour_ampere_a": 6422266.227154896,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 5.179959199495289,
+        "end_s": 5.659111495347029,
+        "prior_core_atoms": 5.143026075432199e21,
+        "core_atoms": 4.771066601488635e21,
+        "prior_wall_atoms": 2.793651955517879e21,
+        "wall_atoms": 2.4861633181698265e21,
+        "non_wall_core_source_atoms": 4.659262026863973e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 1.6292048551732146e21,
+        "wall_received_atoms": 1.677477183759207e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 1.2106527609610148e21,
+        "pumped_atoms": 7.743130601462447e20
+       },
+       "fylite:elm_window": {
+        "start_s": 5.179959199495289,
+        "end_s": 5.659111495347029,
+        "duration_s": 0.47915229585174046,
+        "mode": "discrete_crash",
+        "pedestal_active": true,
+        "forecast_core_power_w": 16412714.448643528,
+        "critical_heat_j": 1886417.9046652275,
+        "cycle_period_s": 0.026932189236177097,
+        "prior_discrete_crashes": 56,
+        "discrete_crashes": 18,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 1885148.4047962653,
+         "input": 7867202.51736271,
+         "retained": 1863804.895023444,
+         "exhausted": 7888546.0271355305,
+         "elm_exhaust": 2037912.8617516728
+        },
+        "fuel_atoms": {
+         "prior": 5.998002348855101e20,
+         "input": 1.6292048551732146e21,
+         "retained": 5.515279062995158e20,
+         "exhausted": 1.677477183759207e21,
+         "elm_exhaust": 6.170064865792288e20
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7368504288602875, 2.94740171544115, 6.631653859742588, 11.7896068617646, 18.421260721507192, 26.526615438970353, 36.1056710141541, 47.1584274470584, 59.68488473768329, 73.68504288602877, 89.15890189209479, 106.10646175588141]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 5.659111495347029
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 6.543958538132932,
+        "end_s": 7.4288055809188345,
+        "prior_edge_poloidal_flux_wb": 26.079526048804695,
+        "edge_poloidal_flux_wb": 26.443975047743464,
+        "edge_voltage_v": 0.4118779645703668,
+        "signed_enclosed_current_a": [18345.05928326, 150624.70156005924, 399482.655805263, 754084.6942636255, 1200815.0780343788, 1714031.878764473, 2280376.2931649317, 2921399.8415319244, 3710501.2505994947, 4765121.636720091, 6282572.921948006, 8682025.81018079],
+        "faraday_relative_defect": 1.3434870031401211e-16,
+        "supplies": {
+         "prior_ip_a": 8213021.350920041,
+         "prior_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-9773703.060938915, -7520837.268443487, -8081746.78107383, -8100145.706878831, -7573841.835017944, -9987500.068920007, 384417.13936875237, -449502.20999001444, -148834.14941156522, -267072.8846712866, -193176.5888236257, 851817.3466260417]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 6.543958538132932,
+        "requested_a": 8213021.350920041,
+        "integrated_source_a": 8213021.350920039,
+        "plasma_mesh_ampere_a": 8213021.35091991,
+        "contour_ampere_a": 8046262.9179440215,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 6.543958538132932,
+        "end_s": 7.4288055809188345,
+        "prior_core_atoms": 4.181166942138477e21,
+        "core_atoms": 3.674576097110868e21,
+        "prior_wall_atoms": 2.0555142635739957e21,
+        "wall_atoms": 1.7158491980124198e21,
+        "non_wall_core_source_atoms": 8.613284664200213e19,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 2.266578549846668e21,
+        "wall_received_atoms": 2.32106145028858e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 1.6738548581770524e21,
+        "pumped_atoms": 9.868716576731039e20
+       },
+       "fylite:elm_window": {
+        "start_s": 6.543958538132932,
+        "end_s": 7.4288055809188345,
+        "duration_s": 0.8848470427859025,
+        "mode": "discrete_crash",
+        "pedestal_active": true,
+        "forecast_core_power_w": 15976450.529770544,
+        "critical_heat_j": 1873441.0016878478,
+        "cycle_period_s": 0.02920116527733182,
+        "prior_discrete_crashes": 106,
+        "discrete_crashes": 30,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 1795296.442348291,
+         "input": 13073401.84988152,
+         "retained": 1692038.3855590553,
+         "exhausted": 13176659.90667075,
+         "elm_exhaust": 3149686.339680422
+        },
+        "fuel_atoms": {
+         "prior": 4.7587925538305357e20,
+         "input": 2.266578549846668e21,
+         "retained": 4.2139635494114106e20,
+         "exhausted": 2.32106145028858e21,
+         "elm_exhaust": 7.976397201007205e20
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7537800245944516, 3.0151200983778064, 6.784020221350064, 12.060480393511225, 18.844500614861293, 27.136080885400258, 36.93522120512814, 48.2419215740449, 61.05618199215058, 75.37800245944517, 91.20738297592864, 108.54432354160103]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 7.4288055809188345
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 8.714402790459417,
+        "end_s": 10.0,
+        "prior_edge_poloidal_flux_wb": 26.96594690990645,
+        "edge_poloidal_flux_wb": 27.49666261649568,
+        "edge_voltage_v": 0.41281647365965063,
+        "signed_enclosed_current_a": [18450.45486799182, 150669.2978585397, 399326.4193167062, 753977.6323696376, 1201500.8223837754, 1716322.8118131708, 2285035.706717636, 2931653.049194071, 3736892.01862595, 4849534.647872353, 6640581.338283704, 10061471.923308417],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 9368423.477213865,
+         "prior_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-13275046.650830422, -10121468.563640155, -10898108.665855959, -10922824.274480456, -10193454.347783545, -13559808.400466662, 522347.7242246383, -610234.2282204331, -206934.99765638815, -367463.15641608165, -265633.78623535065, 1150301.3825139662]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 6.543958538132932,
+        "requested_a": 8213021.350920041,
+        "integrated_source_a": 8213021.350920039,
+        "plasma_mesh_ampere_a": 8213021.35091991,
+        "contour_ampere_a": 8046262.9179440215,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 8.714402790459417,
+        "end_s": 10.0,
+        "prior_core_atoms": 3.071912542881005e21,
+        "core_atoms": 2.588380768346253e21,
+        "prior_wall_atoms": 1.3554126854169984e21,
+        "wall_atoms": 1.0997974523075507e21,
+        "non_wall_core_source_atoms": 1.2606303038535929e20,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 2.3214264101118261e21,
+        "wall_received_atoms": 2.375249120317451e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 1.7118316051917187e21,
+        "pumped_atoms": 9.190327482351794e20
+       },
+       "fylite:elm_window": {
+        "start_s": 8.714402790459417,
+        "end_s": 10.0,
+        "duration_s": 1.2855972095405832,
+        "mode": "discrete_crash",
+        "pedestal_active": true,
+        "forecast_core_power_w": 13837138.238488138,
+        "critical_heat_j": 1715768.0337640927,
+        "cycle_period_s": 0.03774427387735923,
+        "prior_discrete_crashes": 170,
+        "discrete_crashes": 34,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 1677664.9819228875,
+         "input": 17039081.217849977,
+         "retained": 1612722.8429704448,
+         "exhausted": 17104023.356802415,
+         "elm_exhaust": 3366872.6747406917
+        },
+        "fuel_atoms": {
+         "prior": 3.774291304157199e20,
+         "input": 2.3214264101118261e21,
+         "retained": 3.236064202100944e20,
+         "exhausted": 2.375249120317451e21,
+         "elm_exhaust": 6.893062312053096e20
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7537800245944516, 3.0151200983778064, 6.784020221350064, 12.060480393511225, 18.844500614861293, 27.136080885400258, 36.93522120512814, 48.2419215740449, 61.05618199215058, 75.37800245944517, 91.20738297592864, 108.54432354160103]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 10.0
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 11.905013854197614,
+        "end_s": 13.810027708395229,
+        "prior_edge_poloidal_flux_wb": 28.297920692297815,
+        "edge_poloidal_flux_wb": 28.72037662492165,
+        "edge_voltage_v": 0.2217600316622215,
+        "signed_enclosed_current_a": [18865.757889930723, 153019.6510356383, 405895.42470582534, 767941.0018737447, 1225384.5246759236, 1752095.1304709024, 2334569.255532045, 3000591.5186202084, 3844254.899468327, 5075116.721558854, 7338036.014809811, 11370665.240144191],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 11069878.144636022,
+         "prior_voltage_v": [-3.8073458615922937, -4.363636363636363, -4.363636363636363, -4.363636363636363, -4.363636363636363, -3.8164109465057967, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [-0.8436400828907594, -0.8040070176638201, -0.936746050237336, -0.9372628549146625, -0.8065001750455809, -0.8527051678042623, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-15849504.782927385, -12471378.56104483, -13443190.812735816, -13477119.19993338, -12566533.25524937, -16255568.272338903, 457952.1267096562, -866322.4042049947, -278248.1212819432, -495612.54315396806, -383087.1939276166, 1320632.2318436152]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 11.905013854197614,
+        "requested_a": 11069878.144636022,
+        "integrated_source_a": 11069878.14463602,
+        "plasma_mesh_ampere_a": 11069878.14463611,
+        "contour_ampere_a": 10762663.77039557,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 11.905013854197614,
+        "end_s": 13.810027708395229,
+        "prior_core_atoms": 2.0648366371955873e21,
+        "core_atoms": 1.6755904629727138e21,
+        "prior_wall_atoms": 8.439733314650037e20,
+        "wall_atoms": 6.644632667704428e20,
+        "non_wall_core_source_atoms": 1.8839389701055647e20,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 2.2350461023195725e21,
+        "wall_received_atoms": 2.3006735901135908e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 1.6574060310861374e21,
+        "pumped_atoms": 8.227776237220141e20
+       },
+       "fylite:elm_window": {
+        "start_s": 11.905013854197614,
+        "end_s": 13.810027708395229,
+        "duration_s": 1.9050138541976143,
+        "mode": "discrete_crash",
+        "pedestal_active": true,
+        "forecast_core_power_w": 11964863.648912422,
+        "critical_heat_j": 1358128.628251016,
+        "cycle_period_s": 0.025669018782919904,
+        "prior_discrete_crashes": 267,
+        "discrete_crashes": 75,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 1413381.0093295262,
+         "input": 17801702.429043796,
+         "retained": 1011651.7365941568,
+         "exhausted": 18203431.701779153,
+         "elm_exhaust": 4914302.710042933
+        },
+        "fuel_atoms": {
+         "prior": 2.454757469044612e20,
+         "input": 2.2350461023195725e21,
+         "retained": 1.7984825911044266e20,
+         "exhausted": 2.3006735901135908e21,
+         "elm_exhaust": 8.771552195593799e20
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7699430465591882, 3.079772186236753, 6.929487419032694, 12.319088744947011, 19.248576163979706, 27.717949676130775, 37.72720928140023, 49.276354979788046, 62.36538677129425, 76.99430465591882, 93.16310863366176, 110.8717987045231]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 13.810027708395229
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 15.810027708395229,
+        "end_s": 17.81002770839523,
+        "prior_edge_poloidal_flux_wb": 28.499311511259336,
+        "edge_poloidal_flux_wb": 28.223349781938474,
+        "edge_voltage_v": -0.13798086466043102,
+        "signed_enclosed_current_a": [18965.42557184923, 153025.63813879289, 405687.88450515666, 767789.6361974078, 1226106.8401395378, 1754583.647473112, 2339761.1202667565, 3012527.4534259173, 3880925.114813026, 5220160.977357513, 7635994.237744299, 9842586.480329996],
+        "faraday_relative_defect": 0.0,
+        "supplies": {
+         "prior_ip_a": 10605238.798507882,
+         "prior_voltage_v": [3.5498962537819803, 4.363636363636363, 4.363636363636363, 4.363636363636363, 4.363636363636363, 3.5408311688684773, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [4.363636363636363, 4.363636363636363, 4.363636363636363, 4.363636363636363, 4.363636363636363, 4.363636363636363, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-10689711.92653312, -8165248.980238323, -9080313.919569492, -9121909.276590826, -8274211.488015112, -11220425.286718262, -504533.89864372957, -1199178.2107435225, -295308.7155701852, -550092.9610807823, -543655.4551624645, 583361.5117615674]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 11.905013854197614,
+        "requested_a": 11069878.144636022,
+        "integrated_source_a": 11069878.14463602,
+        "plasma_mesh_ampere_a": 11069878.14463611,
+        "contour_ampere_a": 10762663.77039557,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 15.810027708395229,
+        "end_s": 17.81002770839523,
+        "prior_core_atoms": 1.3536691314398465e21,
+        "core_atoms": 1.1098660929494151e21,
+        "prior_wall_atoms": 5.190570196547263e20,
+        "wall_atoms": 4.14899750384155e20,
+        "non_wall_core_source_atoms": 1.989171778688649e20,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 1.5631640469152334e21,
+        "wall_received_atoms": 1.5556562367847698e21,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 1.1204438305559393e21,
+        "pumped_atoms": 5.3936967549940145e20
+       },
+       "fylite:elm_window": {
+        "start_s": 15.810027708395229,
+        "end_s": 17.81002770839523,
+        "duration_s": 2.0,
+        "mode": "discrete_crash",
+        "pedestal_active": true,
+        "forecast_core_power_w": 7069672.2559568705,
+        "critical_heat_j": 1015357.3197796742,
+        "cycle_period_s": 0.12822625061202533,
+        "prior_discrete_crashes": 390,
+        "discrete_crashes": 14,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 865609.5158048604,
+         "input": 12136663.235365085,
+         "retained": 867562.368621051,
+         "exhausted": 12134710.382548895,
+         "elm_exhaust": 734933.0032263519
+        },
+        "fuel_atoms": {
+         "prior": 1.7086136532372816e20,
+         "input": 1.5631640469152334e21,
+         "retained": 1.783691754541917e20,
+         "exhausted": 1.5556562367847698e21,
+         "elm_exhaust": 1.514485424105113e20
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7699430465591882, 3.079772186236753, 6.929487419032694, 12.319088744947011, 19.248576163979706, 27.717949676130775, 37.72720928140023, 49.276354979788046, 62.36538677129425, 76.99430465591882, 93.16310863366176, 110.8717987045231]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 17.81002770839523
+      },
+      {
+       "fylite:flux_window": {
+        "start_s": 18.905013854197612,
+        "end_s": 20.0,
+        "prior_edge_poloidal_flux_wb": 28.05905010665906,
+        "edge_poloidal_flux_wb": 27.954844347017303,
+        "edge_voltage_v": -0.09516628136458662,
+        "signed_enclosed_current_a": [19012.022756819715, 153023.03658197273, 405583.1133213305, 767709.4005799916, 1226457.5236080228, 1755842.9999652293, 2342470.023372827, 3018851.0454777274, 3900911.8278768235, 5292534.646320003, 7685768.780427149, 9147816.389440032],
+        "faraday_relative_defect": 1.266156076308998e-16,
+        "supplies": {
+         "prior_ip_a": 9429404.546260776,
+         "prior_voltage_v": [4.363636363636363, 4.363636363636363, 4.363636363636363, 4.363636363636363, 4.363636363636363, 4.357831426966596, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "applied_voltage_v": [1.962121261011661, 2.6570535207638697, 3.9136906306996964, 3.9131738260223705, 2.654560363382108, 1.9530561760981582, -1.368411772416524, -3.0738956984517647, -1.862505058025504, -2.034489715068859, -1.5440612521319514, -0.6364918088306699],
+         "current_aturn": [-8402227.196835695, -6402779.603401943, -6692524.571284385, -6738483.392366794, -6520420.832704519, -9003193.889260974, -971739.0297229887, -1377507.9875738407, -307810.10197248263, -584306.7710724898, -629379.3891358712, 240750.29584441308]
+        }
+       },
+       "fylite:magnetic_axis_feedback": null,
+       "fylite:equilibrium_current": {
+        "source_time_s": 11.905013854197614,
+        "requested_a": 11069878.144636022,
+        "integrated_source_a": 11069878.14463602,
+        "plasma_mesh_ampere_a": 11069878.14463611,
+        "contour_ampere_a": 10762663.77039557,
+        "geometry_rescaled": false
+       },
+       "fylite:equilibrium_feedback": null,
+       "fylite:wall_window": {
+        "start_s": 18.905013854197612,
+        "end_s": 20.0,
+        "prior_core_atoms": 1.0089938344085341e21,
+        "core_atoms": 9.188667547426577e20,
+        "prior_wall_atoms": 3.7414823520983246e20,
+        "wall_atoms": 3.350622851448316e20,
+        "non_wall_core_source_atoms": 1.0914373990367243e20,
+        "prescribed_edge_inward_atoms": 0.0,
+        "outward_atoms": 7.124147848447222e20,
+        "wall_received_atoms": 7.12535579349584e20,
+        "pellet_shine_atoms": 0.0,
+        "recycled_atoms": 5.1314396527517316e20,
+        "pumped_atoms": 2.3847756413941187e20
+       },
+       "fylite:elm_window": {
+        "start_s": 18.905013854197612,
+        "end_s": 20.0,
+        "duration_s": 1.0949861458023875,
+        "mode": "discrete_crash",
+        "pedestal_active": true,
+        "forecast_core_power_w": 5424500.4965893105,
+        "critical_heat_j": 820413.306002664,
+        "cycle_period_s": null,
+        "prior_discrete_crashes": 412,
+        "discrete_crashes": 0,
+        "prescribed_edge_heat_inward_j": 0.0,
+        "heat_j": {
+         "prior": 764265.5095251615,
+         "input": 5297550.066194762,
+         "retained": 725727.0258761062,
+         "exhausted": 5336088.549843816,
+         "elm_exhaust": 0.0
+        },
+        "fuel_atoms": {
+         "prior": 1.6277616207291718e20,
+         "input": 7.124147848447222e20,
+         "retained": 1.6265536756805534e20,
+         "exhausted": 7.12535579349584e20,
+         "elm_exhaust": 0.0
+        }
+       },
+       "profiles_1d": {
+        "fylite:toroidal_flux_wb": [0.0, 0.7699430465591882, 3.079772186236753, 6.929487419032694, 12.319088744947011, 19.248576163979706, 27.717949676130775, 37.72720928140023, 49.276354979788046, 62.36538677129425, 76.99430465591882, 93.16310863366176, 110.8717987045231]
+       },
+       "boundary_type": "LowerSingleNull",
+       "time": 20.0
+      }
+     ],
+     "fylite:pulse_source_receipts": [
+      {
+       "identifier": {
+        "name": "radiation",
+        "index": 7
+       },
+       "profiles_1d": [
+        {
+         "fylite:radiation_window": {
+          "start_s": 0.25,
+          "end_s": 0.5,
+          "dt_s": 0.25,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 1.9318918757699703e19,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 2.0416529982751514e18,
+            "final_core_nuclei": 1.7277265759424549e19,
+            "radiated_j": 54489.43845418779
+           }
+          },
+          "bremsstrahlung_j": 159180.47281359462,
+          "synchrotron_j": 30860.7500905222,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 244530.66135830455
+         },
+         "time": 0.5
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 0.7772580977604844,
+          "end_s": 1.0545161955209688,
+          "dt_s": 0.2772580977604844,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 1.52747358934282e19,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 1.782941538991542e18,
+            "final_core_nuclei": 1.3491794354436657e19,
+            "radiated_j": 36197.60893284433
+           }
+          },
+          "bremsstrahlung_j": 137379.19655393268,
+          "synchrotron_j": 51340.216739883566,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 224917.02222666057
+         },
+         "time": 1.0545161955209688
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 1.5158029456832873,
+          "end_s": 1.977089695845606,
+          "dt_s": 0.46128675016231857,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 1.1026063522549078e19,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 2.0621203558072003e18,
+            "final_core_nuclei": 8.963943166741881e18,
+            "radiated_j": 31121.309556198852
+           }
+          },
+          "bremsstrahlung_j": 148916.156554121,
+          "synchrotron_j": 153744.18874580276,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 333781.65485612256
+         },
+         "time": 1.977089695845606
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 2.6007852017539514,
+          "end_s": 3.2244807076622974,
+          "dt_s": 0.623695505908346,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 6.794177146205557e18,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 1.6762365398606513e18,
+            "final_core_nuclei": 5.117940606344905e18,
+            "radiated_j": 17823.991581343314
+           }
+          },
+          "bremsstrahlung_j": 113278.33931912317,
+          "synchrotron_j": 464798.1659608347,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 595900.496861301
+         },
+         "time": 3.2244807076622974
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 3.2244807076622974,
+          "end_s": 3.721654607791808,
+          "dt_s": 0.49717390012951057,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 5.117940606344905e18,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 1.0528175259261809e18,
+            "final_core_nuclei": 4.065123080418724e18,
+            "radiated_j": 9310.261840990008
+           }
+          },
+          "bremsstrahlung_j": 69607.12402683594,
+          "synchrotron_j": 527511.5452519838,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 606428.9311198097
+         },
+         "time": 3.721654607791808
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 3.971654607791808,
+          "end_s": 4.221654607791808,
+          "dt_s": 0.25,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 3.7796650945550054e18,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 2.68965904648683e17,
+            "final_core_nuclei": 3.510699189906322e18,
+            "radiated_j": 3108.1719937828507
+           }
+          },
+          "bremsstrahlung_j": 30579.078979849517,
+          "synchrotron_j": 500866.9182124626,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 534554.1691860951
+         },
+         "time": 4.221654607791808
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 4.461230755717678,
+          "end_s": 4.7008069036435485,
+          "dt_s": 0.23957614792587023,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 3.265713369129934e18,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 2.3172895894342442e17,
+            "final_core_nuclei": 3.033984410186509e18,
+            "radiated_j": 2355.0934088085924
+           }
+          },
+          "bremsstrahlung_j": 26039.55861129948,
+          "synchrotron_j": 715702.744597024,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 744097.3966171321
+         },
+         "time": 4.7008069036435485
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 5.179959199495289,
+          "end_s": 5.659111495347029,
+          "dt_s": 0.47915229585174046,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 2.6236124937623316e18,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 3.577831324797859e17,
+            "final_core_nuclei": 2.265829361282546e18,
+            "radiated_j": 3305.9886661350647
+           }
+          },
+          "bremsstrahlung_j": 41775.829472547666,
+          "synchrotron_j": 2328677.2053176956,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 2373759.0234563784
+         },
+         "time": 5.659111495347029
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 6.543958538132932,
+          "end_s": 7.4288055809188345,
+          "dt_s": 0.8848470427859025,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 1.7526764352815514e18,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 3.911156132545724e17,
+            "final_core_nuclei": 1.3615608220269788e18,
+            "radiated_j": 3310.8676520388644
+           }
+          },
+          "bremsstrahlung_j": 49861.932077482204,
+          "synchrotron_j": 6873607.119075303,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 6926779.918804823
+         },
+         "time": 7.4288055809188345
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 8.714402790459417,
+          "end_s": 10.0,
+          "dt_s": 1.2855972095405832,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 9.627979841020454e17,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 2.844942875316645e17,
+            "final_core_nuclei": 6.783036965703803e17,
+            "radiated_j": 1974.8982763443696
+           }
+          },
+          "bremsstrahlung_j": 38991.979524279785,
+          "synchrotron_j": 13906122.649415448,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 13947089.527216075
+         },
+         "time": 10.0
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 11.905013854197614,
+          "end_s": 13.810027708395229,
+          "dt_s": 1.9050138541976143,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 4.171056098695859e17,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 1.5935900232450774e17,
+            "final_core_nuclei": 2.577466075450777e17,
+            "radiated_j": 826.7012664918644
+           }
+          },
+          "bremsstrahlung_j": 25135.118021679515,
+          "synchrotron_j": 25496865.752655663,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 25522827.571943834
+         },
+         "time": 13.810027708395229
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 15.810027708395229,
+          "end_s": 17.81002770839523,
+          "dt_s": 2.0,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 1.578023908173484e17,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 6.09728199679587e16,
+            "final_core_nuclei": 9.682957084938976e16,
+            "radiated_j": 215.25199137257616
+           }
+          },
+          "bremsstrahlung_j": 12067.25204761821,
+          "synchrotron_j": 30471031.424668867,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 30483313.928707857
+         },
+         "time": 17.81002770839523
+        },
+        {
+         "fylite:radiation_window": {
+          "start_s": 18.905013854197612,
+          "end_s": 20.0,
+          "dt_s": 1.0949861458023875,
+          "elements": {
+           "Ne": {
+            "initial_core_nuclei": 7.242225921859941e16,
+            "injected_nuclei": 0.0,
+            "wall_nuclei": 1.7977334583097202e16,
+            "final_core_nuclei": 5.444492463550218e16,
+            "radiated_j": 44.05371690334528
+           }
+          },
+          "bremsstrahlung_j": 4586.177044703396,
+          "synchrotron_j": 17569874.742796037,
+          "pellet_cooling_j": 0.0,
+          "implicit_electron_sink_j": 17574504.973557644
+         },
+         "time": 20.0
+        }
+       ]
+      }
+     ]
+    },
+    "id": "run/20261208T003931Z-plan/entry",
+    "type": "fyo:entry",
+    "comment": []
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "entry.h5",
+    "format_iri": "[TBD]",
+    "checksum": "sha256:840995b930d5f9099e22de0ab3925dd1c428febc5e26ed1a7b5a2836e5836dcd",
+    "byte_size": 303264
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "t_end",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 20.0,
+    "has_unit": "s"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "accepted_windows",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 13.0,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "max_inventory_relative_defect",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 3.4418720608902844e-15,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "max_flux_relative_defect",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 3.4371314551118364e-16,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "max_em_relative_defect",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 9.559419368257799e-16,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "gs_recompute_count",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 4.0,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "sawtooth_count",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 0.0,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "elm_count",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 412.0,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "pellet_penetration_rho",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 1.0,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "synchrotron_w",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 16045750.72492915,
+    "has_unit": "W"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "radiated_w",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 16049979.299673554,
+    "has_unit": "W"
+   }
+  }
+ ],
+ "fylite:state": {
+  "type": "fylite:CarriedState",
+  "code": "code/universal_pulse",
+  "entry": "universal_pulse",
+  "t": 20.0,
+  "settings": {
+   "t_start": 20.0
+  },
+  "documents": {
+   "equilibrium": "equilibrium.h5",
+   "core_profiles": "core_profiles.h5"
+  },
+  "entry_block": "entry.h5",
+  "comment": "what a next run needs to continue this one: settings go on as they are (`resume` is set by the caller), documents bind to the ports they name. The names are the kernel's own (`X_out` -> `X_in`); see `resume.rs`."
+ }
+}
+

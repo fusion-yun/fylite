@@ -1,0 +1,16 @@
+{
+  "id": "module.icrh.missing-input",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\": \"icrh\", \"inputs\": {\"core_profiles\": \"missing-validation-input.jsonld\"}}"
+  ],
+  "expect_exit": 2,
+  "reference": "Missing required IDS input is refused",
+  "target": "code/icrh",
+  "stderr_contains": "input `core_profiles`: `missing-validation-input.jsonld` is not a file",
+  "absent_artifacts": [
+    "record/workflow_record.jsonld"
+  ]
+}

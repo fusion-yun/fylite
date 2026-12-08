@@ -1,0 +1,29 @@
+{
+  "id": "module.pressure.circular-source",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\": \"pressure\", \"inputs\": {\"ne\": [4e+19, 1e+19], \"te\": [1500.0, 100.0], \"ni\": [4e+19, 1e+19], \"ti\": [1500.0, 100.0]}, \"settings\": {\"ion_species\": 1, \"ne_source\": \"data:derived-from-reconstruction/run-1\", \"te_source\": \"data:synthetic/te\", \"ni_sources\": \"model:ni=ne\", \"ti_sources\": \"model:Ti=Te\"}}"
+  ],
+  "expect_exit": 1,
+  "reference": "Pressure provenance must be independent of the reconstruction it constrains",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "rejected"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "cannot constrain its own reconstruction"
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "code/pressure"
+}

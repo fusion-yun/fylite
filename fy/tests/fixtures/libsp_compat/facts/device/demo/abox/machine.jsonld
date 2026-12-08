@@ -1,0 +1,32 @@
+{
+  "device": "DEMO",
+  "provider_selection_rule": "fyo:provider_selection_rule/shot_chain-1",
+  "epochs": [
+    {
+      "id": "now",
+      "valid_shots": [
+        0,
+        null
+      ],
+      "static": "static/now",
+      "ids": {
+        "wall": "@provider"
+      }
+    }
+  ],
+  "providers": {
+    "wall": {
+      "default": "base",
+      "available": {
+        "base": {
+          "backend": "static",
+          "path": "static/now/wall.jsonld",
+          "valid_shots": [
+            0,
+            null
+          ]
+        }
+      }
+    }
+  }
+}

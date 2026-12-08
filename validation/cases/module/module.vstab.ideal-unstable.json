@@ -1,0 +1,29 @@
+{
+  "id": "module.vstab.ideal-unstable",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"vstab\",\"inputs\":{\"vertical/fylite:m\":[2e-06],\"vertical/fylite:r\":[0.002],\"vertical/fylite:g\":[1e-06],\"vertical/fylite:ip\":[400000.0],\"vertical/fylite:k\":[90000.0],\"vertical/fylite:direction\":[1.0],\"vertical/fylite:b_act\":[1.0]},\"settings\":{\"mode\":\"control\",\"t_end\":0.001,\"dt\":1e-06,\"kp\":0.0,\"kd\":0.0,\"xi0\":0.001}}"
+  ],
+  "expect_exit": 1,
+  "reference": "Input bounds for code/vstab",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "rejected"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "ideal-unstable"
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "code/vstab"
+}

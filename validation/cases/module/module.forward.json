@@ -1,0 +1,42 @@
+{
+  "id": "module.forward",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"forward\",\"inputs\":{\"device\":\"generic-d\",\"equilibrium\":\"seed:solovev-eq\",\"discharge\":\"seed:pf-currents\"},\"settings\":{\"method\":\"uniform_fdm\",\"ip\":500000,\"beta0\":0.02,\"r0\":1.8,\"r_min\":1.0,\"r_max\":2.5,\"z_min\":-1.2,\"z_max\":1.2,\"nw\":33,\"nh\":33}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Prescribed 500 kA current target in the synthetic equilibrium seed",
+  "target": "code/forward",
+  "physics": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/ip/numeric_value",
+      "op": "approx",
+      "limit": 500000.0,
+      "atol": 0,
+      "rtol": 1e-06,
+      "unit": "A"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/converged/numeric_value",
+      "op": "eq",
+      "limit": 1.0
+    }
+  ],
+  "variants": {
+    "method": "uniform_fdm"
+  }
+}

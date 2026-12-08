@@ -1,0 +1,16 @@
+{
+  "id": "module.forces.missing-input",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"forces\",\"inputs\":{\"discharge\":\"missing-validation-input.jsonld\"}}"
+  ],
+  "expect_exit": 2,
+  "reference": "Required IDS ports in the public module catalogue",
+  "target": "code/forces",
+  "stderr_contains": "input `discharge`: `missing-validation-input.jsonld` is not a file",
+  "absent_artifacts": [
+    "record/workflow_record.jsonld"
+  ]
+}

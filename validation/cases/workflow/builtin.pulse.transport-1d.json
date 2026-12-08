@@ -1,0 +1,42 @@
+{
+  "id": "builtin.pulse.transport-1d",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:pulse/transport-1d"
+  ],
+  "expect_exit": 0,
+  "reference": "Published time and equation budget ratios are at most unity per accepted step",
+  "target": "pulse/transport-1d",
+  "physics": true,
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/accepted_steps/numeric_value",
+      "op": "eq",
+      "limit": 5.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/max_time_error_ratio/numeric_value",
+      "op": "le",
+      "limit": 1.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/max_equation_budget_ratio/numeric_value",
+      "op": "le",
+      "limit": 1.0
+    }
+  ]
+}

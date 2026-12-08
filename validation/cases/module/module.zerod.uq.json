@@ -1,0 +1,43 @@
+{
+  "id": "module.zerod.uq",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"zerod\",\"settings\":{\"tite\":0.9,\"pn\":1.0,\"pt\":1.5,\"edge_frac\":0.05,\"r0\":6.2,\"a\":1.75,\"kappa\":1.9,\"zeff\":1.8,\"li\":0.9,\"dtf\":0.5,\"n_rho\":41,\"bt\":5.3,\"t_bd\":0.0,\"t_ru\":1.0,\"t_ft\":2.0,\"t_end\":3.0,\"stage\":\"uq\",\"n_sample\":2,\"slice\":1},\"inputs\":{\"summary\":{\"@type\":\"fyo:summary\",\"time\":[0.0,1.0,2.0,3.0],\"global_quantities\":{\"ip\":{\"value\":[0.0,15000000.0,15000000.0,0.0]}},\"local\":{\"magnetic_axis\":{\"n_e\":{\"value\":[1e+19,1e+20,1e+20,1e+19]},\"t_e\":{\"value\":[100.0,20000.0,20000.0,100.0]}}},\"heating_current_drive\":{\"power_additional\":{\"value\":[0.0,33000000.0,33000000.0,0.0]}}},\"uq/fylite:sample_ip\":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],\"uq/fylite:sample_ne_axis\":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],\"uq/fylite:sample_te_axis\":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],\"uq/fylite:sample_p_aux\":[1000000.0,1000000.0,1000000.0,1000000.0,1000000.0,1000000.0,1000000.0,1000000.0]}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Both zero density draws have identically zero fusion power",
+  "target": "code/zerod",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_sample/numeric_value",
+      "op": "eq",
+      "limit": 2.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/uq_samples_p_fus",
+      "op": "eq",
+      "limit": [
+        0.0,
+        0.0
+      ],
+      "unit": "W"
+    }
+  ],
+  "physics": true,
+  "variants": {
+    "stage": "uq"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "builtin.pulse.adas",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:pulse/adas"
+  ],
+  "expect_exit": 0,
+  "reference": "ADAS21 species catalogue from fylite_kernel/tests/test_adas_species_code.py",
+  "target": "pulse/adas",
+  "physics": false,
+  "open_defect": {
+    "owner": "fylite",
+    "date": "2026-12-04",
+    "reason": "code/adas_species currently returns species catalog metadata without cooling-rate physics output"
+  },
+  "cross_step": false,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_species/numeric_value",
+      "op": "eq",
+      "limit": 22.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment",
+      "op": "contains",
+      "limit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment",
+      "op": "contains",
+      "limit": "He"
+    }
+  ]
+}

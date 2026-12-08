@@ -1,0 +1,38 @@
+{
+ "@context": {
+  "fyo": "https://fusion-yun.github.io/fyo/latest/",
+  "is_about": "http://purl.obolibrary.org/obo/IAO_0000136"
+ },
+ "@id": "run/20261208T003826Z-plan/core_transport",
+ "@type": "fyo:core_transport",
+ "ids_properties": {
+  "homogeneous_time": 1
+ },
+ "time": [0.0, 0.02, 0.06, 0.1],
+ "model": [
+  {
+   "identifier": {
+    "name": "fast_inventory",
+    "description": "Global thermal confinement"
+   },
+   "profiles_1d": [
+    {
+     "time": 0.0
+    },
+    {
+     "time": 0.02
+    },
+    {
+     "time": 0.06
+    },
+    {
+     "time": 0.1
+    }
+   ]
+  }
+ ],
+ "is_about": {
+  "@id": "urn:fylite:builtin:generic-d:device"
+ }
+}
+

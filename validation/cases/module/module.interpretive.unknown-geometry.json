@@ -1,0 +1,27 @@
+{
+  "id": "module.interpretive.unknown-geometry",
+  "suite": "module",
+  "target": "code/interpretive",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"interpretive\",\"settings\":{\"n\":17,\"a\":0.45,\"r0\":1.8,\"kappa\":1.7,\"q95\":3,\"delta\":0.08,\"b0\":2,\"p_e\":1,\"p_i\":1,\"interpretive_density\":\"n_i_thermal_total\",\"geometry\":\"invalid-validation-geometry\"},\"inputs\":{\"equilibrium\":\"seed:solovev-eq\",\"core_profiles\":\"{repo}/validation/fixtures/interpretive-neutral-core-profiles.jsonld\"}}"
+  ],
+  "physics": false,
+  "reference": "Unsupported geometry is rejected before calculating the transport inversion",
+  "expect_exit": 1,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "inputs": {
+    "validation/fixtures/interpretive-neutral-core-profiles.jsonld": "8152359e865f85c9b82c410e6e0b58e6bb3e4764adb06020d5c4fa632edf568c"
+  },
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "invalid-validation-geometry"
+    }
+  ]
+}

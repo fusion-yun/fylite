@@ -1,0 +1,114 @@
+{
+  "@context": {
+    "@vocab": "https://fusion-yun.github.io/fyo/latest/",
+    "fyo": "https://fusion-yun.github.io/fyo/latest/",
+    "spo": "https://fusion-yun.github.io/spo/latest/"
+  },
+  "@type": "spo:CapabilityDeclaration",
+  "capability_id": "ext/examples/solovev_shm",
+  "capability_version": "0.1.0",
+  "declared_by_code": {
+    "@type": "spo:Code",
+    "id": "ext/examples/solovev_shm",
+    "name": "solovev-shm",
+    "version": "0.1.0",
+    "license": "Apache-2.0"
+  },
+  "exposed_port": [
+    {
+      "@type": "spo:PortDefinition",
+      "port_name": "equilibrium",
+      "port_direction": "input",
+      "expects_kind": "fyo:equilibrium",
+      "required": false
+    },
+    {
+      "@type": "spo:PortDefinition",
+      "port_name": "equilibrium",
+      "port_direction": "output",
+      "expects_kind": "fyo:equilibrium",
+      "required": true
+    }
+  ],
+  "exposed_parameter": [
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "r0",
+      "value_type": "float",
+      "default_value": "1.8",
+      "has_unit": "m",
+      "required": false,
+      "description": "Plasma major radius"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "a",
+      "value_type": "float",
+      "default_value": "0.45",
+      "has_unit": "m",
+      "required": false,
+      "description": "Minor radius"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "kappa",
+      "value_type": "float",
+      "default_value": "1.7",
+      "has_unit": "1",
+      "required": false,
+      "description": "Plasma elongation"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "delta",
+      "value_type": "float",
+      "default_value": "0.0",
+      "has_unit": "1",
+      "required": false,
+      "description": "LCFS triangularity shaping"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "b0",
+      "value_type": "float",
+      "default_value": "2.0",
+      "has_unit": "T",
+      "required": false,
+      "description": "Vacuum toroidal field at r0"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "ip_a",
+      "value_type": "float",
+      "default_value": "1000000.0",
+      "has_unit": "A",
+      "required": false,
+      "description": "Total plasma current (COCOS 17)"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "nr",
+      "value_type": "integer",
+      "default_value": "33",
+      "has_unit": "1",
+      "required": false,
+      "description": "Radial grid count"
+    },
+    {
+      "@type": "spo:ParameterDefinition",
+      "parameter_name": "nz",
+      "value_type": "integer",
+      "default_value": "33",
+      "has_unit": "1",
+      "required": false,
+      "description": "Vertical grid count"
+    }
+  ],
+  "execution": {
+    "transport": "shm-worker",
+    "command": ["python3.14", "solovev_shm_worker.py"],
+    "timeout_s": 30,
+    "deterministic": true,
+    "digest_files": ["solovev_shm_worker.py"]
+  }
+}

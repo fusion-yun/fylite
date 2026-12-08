@@ -1,0 +1,55 @@
+{
+  "id": "module.bootstrap",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"bootstrap\",\"inputs\":{\"device\":\"generic-d\",\"equilibrium\":\"seed:solovev-eq\",\"core_profiles\":\"seed:core-profiles\"},\"settings\":{\"ne0\":6e+19,\"peaking\":1.0,\"zeff\":1.8,\"r_min\":1.0,\"r_max\":2.5,\"z_min\":-1.2,\"z_max\":1.2,\"nw\":33,\"nh\":33,\"vintage\":\"redl2021\"}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Decomposition of toroidal current into bootstrap, ohmic and diamagnetic terms",
+  "target": "code/bootstrap",
+  "physics": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/i_bs/numeric_value",
+      "op": "sum_approx",
+      "limit": null,
+      "terms": [
+        "/steps/step_1/outputs/i_ohm/numeric_value",
+        "/steps/step_1/outputs/i_dia/numeric_value"
+      ],
+      "atol": 1e-08,
+      "unit": "A",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/i_tot/numeric_value"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/f_bs/numeric_value",
+      "op": "ge",
+      "limit": 0,
+      "unit": "1"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/f_bs/numeric_value",
+      "op": "le",
+      "limit": 1,
+      "unit": "1"
+    }
+  ],
+  "variants": {
+    "vintage": "redl2021"
+  }
+}

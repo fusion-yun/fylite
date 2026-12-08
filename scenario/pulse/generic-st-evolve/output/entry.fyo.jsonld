@@ -1,0 +1,498 @@
+{
+ "@context": {
+  "fyo": "https://fusion-yun.github.io/fyo/latest/"
+ },
+ "@id": "run/20261208T003947Z-plan/entry",
+ "@type": "fyo:entry",
+ "record": {
+  "fylite:scaling_closure_contract": {
+   "fyo_interface_revision": 31,
+   "fyo_interface_digest": "93c07aaf4eb4fa99",
+   "delivery_grade": "blind predictive",
+   "capped_reasons": ["synthetic_or_cross_code_only_no_experimental_shot_holdout"],
+   "missing_for_next_grade": ["continuous_pulse_free_boundary_sol_events_resume", "experimental_shot_holdout"],
+   "contract": {
+    "model_id": "fylite-universal-pulse",
+    "model_version": "1.0.0",
+    "family": "tokamak_0d_1.5d_universal_pulse",
+    "fidelity": "fast ({\"equilibrium\":\"fast\",\"current\":\"fast\",\"transport\":\"fast\",\"fast_ions\":\"fast\",\"pedestal_boundary\":\"fast\",\"mhd\":\"fast\",\"circuit\":\"fast\",\"fuelling_radiation\":\"fast\"})",
+    "source_reference": "docs/note/universal-pulse-gap-assessment-2026-11-25.md; FYL-SCAL-10",
+    "source_digest": "93c07aaf4eb4fa99",
+    "calibration_dataset": "native-conservation+analytic-manufactured+public-facts",
+    "applicability_machine": "urn:fylite:builtin:generic-st:device",
+    "wall_material": "W",
+    "plasma_regime": "0s-breakdown-to-Ip0-limiter-sn-dn-loc-soc-l-h-itb",
+    "input_units": "SI (m, s, A, Wb, eV, m^-3, V)",
+    "input_measure": "toroidal-flux rho_N & finite-volume material cells",
+    "flux_coordinate": "rho_N = sqrt((Phi - Phi_axis)/(Phi_LCFS - Phi_axis)), COCOS 17 full-turn Wb",
+    "output_units": "SI IMAS/fyo 6-IDS co-clocked",
+    "independent_inputs": ["device", "pulse_schedule", "universal_launch", "universal_integration"],
+    "prescribed_inputs": ["coil_limits", "wall_recycling", "impurity_species_fractions"],
+    "fitted_inputs": ["h98y2_confinement_scaling"],
+    "loss_power_definition": "P_loss = P_aux + P_ohm + P_alpha - P_rad - dW_th/dt",
+    "included_losses": ["conduction_convection", "adas_line_bremsstrahlung", "trubnikov_synchrotron", "fast_ion_prompt_orbit_cx"],
+    "energy_partition": "exact_electron_ion_fast_em_finite_volume_ledger",
+    "validity_domain": "q95 >= 1.7, f_GW <= 1.2, beta_N <= beta_N_limit, tokamak axisymmetric 0D/1.5D",
+    "ood_policy": "audits Greenwald/betaN/q95/VS/supply limits online and terminates physically or refuses",
+    "extrapolation_flag": false,
+    "normalization_multiplier": 1.0,
+    "clamp_details": "smooth C1 Hermite thermalization on [1.25, 1.75] Ti; anti-windup PF V_max/slew_max/I_max",
+    "uncertainty_model": "adaptive step-doubling + native conservation & manufactured twin bounds",
+    "validation_corpus": "facts/{cfedr-15ma,cfedr-20ma,iter-15ma,sparc-12t,jt60sa-5p5ma,mast-u-st}",
+    "validation_status": "verified"
+   }
+  },
+  "fylite:universal_summary": {
+   "t_end": 0.5,
+   "accepted_windows": 15.0,
+   "max_inventory_relative_defect": 2.2410242321113639e-13,
+   "max_flux_relative_defect": 2.265467752885883e-16,
+   "max_em_relative_defect": 9.652673514311054e-16,
+   "gs_recompute_count": 0.0
+  },
+  "fylite:channel_fidelity": {
+   "equilibrium": "fast",
+   "current": "fast",
+   "transport": "fast",
+   "fast_ions": "fast",
+   "pedestal_boundary": "fast",
+   "mhd": "fast",
+   "circuit": "fast",
+   "fuelling_radiation": "fast"
+  },
+  "fylite:pulse_budget": {
+   "max_equation_budget_ratio": 0.22410242321113638,
+   "max_interface_defect": 0.0,
+   "max_time_error_ratio": 0.9511488483000989,
+   "max_event_bracket_s": 0.0,
+   "max_inventory_conservation_rel": 2.2410242321113639e-13,
+   "max_flux_conservation_rel": 2.265467752885883e-16,
+   "total_accepted_steps": 15,
+   "total_rejected_trials": 6,
+   "total_event_evaluations": 0,
+   "total_jvp_evaluations": 0,
+   "total_gmres_iterations": 0
+  },
+  "fylite:pulse_events": [],
+  "fylite:trust_badge": {
+   "schema": "fylite.trust-badge/1",
+   "tier": "fast",
+   "status": "verified",
+   "conservation": {
+    "conserved": true,
+    "max_inventory_rel": 2.2410242321113639e-13,
+    "max_flux_rel": null,
+    "max_em_rel": 9.652673514311054e-16
+   },
+   "domain": {
+    "in_validity_domain": true,
+    "extrapolation_flag": false,
+    "surrogate_domain_policy": null,
+    "eped_in_domain": null
+   },
+   "solver": {
+    "accepted_steps": 15,
+    "rejected_trials": 6,
+    "max_equation_budget_ratio": 0.22410242321113638,
+    "max_interface_defect": 0.0,
+    "terminal_reason": null
+   },
+   "benchmark": {
+    "schema": "fy.vv-receipt/1",
+    "kernel_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+    "kernel_dirty": true,
+    "recorded": "2026-12-05T03:03:11Z",
+    "counts": {
+     "BLOCKED": 40,
+     "FAIL": 0,
+     "OPEN_DEFECT": 6,
+     "PASS": 27,
+     "STALE": 0
+    },
+    "reference_kernel_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+    "revalidation_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+    "revalidation_dirty": true,
+    "revalidation_recorded": "2026-12-05T03:03:11Z",
+    "revalidation_pass": 27,
+    "revalidation_unevaluated": 46
+   }
+  },
+  "fylite:pulse_completion": {
+   "tier": "fast",
+   "reason": "schedule_end",
+   "scheduled_end_s": 0.5,
+   "accepted_end_s": 0.5
+  },
+  "fylite:pulse_summary_extensions": {
+   "fylite:ne_line_m3": {
+    "value": [3.2453849888972878e19, 3.2468201071688966e19, 3.248125147690697e19, 3.249678588081595e19, 3.2514379748493345e19, 3.2535781123908977e19, 3.2561145442039046e19, 3.2592529821051675e19, 3.2631942970936988e19, 3.268145667536944e19, 3.2710656024232133e19, 3.2739335549559435e19, 3.278259327086937e19, 3.2805128624034755e19, 3.2827293445885006e19, 3.284630892634103e19]
+   },
+   "fylite:beta_n_thermal": {
+    "value": [1.881899927637697, 2.4483116763299417, 3.0073090523749877, 3.5314825329952817, 4.256806143260786, 4.950805764271813, 5.8154263403671145, 6.639681643357342, 7.4173808389691605, 7.897947276878111, 13.025945668336735, 10.783046255017247, 10.590629244058126, 23.307103396791817, 24.050846356326495, 24.678297132936894]
+   },
+   "fylite:f_radiation": {
+    "value": [
+     null,
+     0.0051521527647051,
+     0.005387121294375996,
+     0.005621224151634435,
+     0.005939130287408236,
+     0.0062770497713256395,
+     0.006650817961755578,
+     0.007038543609324764,
+     0.0074633906194038575,
+     0.007916234144753346,
+     0.00868185326422905,
+     0.008790172374753106,
+     0.009061602614829481,
+     0.00959037083983577,
+     0.009766913771369049,
+     0.009943335195290328
+    ],
+    "fylite:time_sample": "last_substep"
+   },
+   "fylite:edge_psi_rate_wb_s": {
+    "value": [
+     null,
+     1.0790948921378853,
+     1.027469387943177,
+     0.9960285418246819,
+     1.0397156862370345,
+     1.0502913321959932,
+     1.1037779267621637,
+     1.1449629910525911,
+     1.2158289507026683,
+     1.2725139006661725,
+     0.22044020204830217,
+     1.0749472948170802,
+     1.270321589619763,
+     -0.5580191858837913,
+     -1.0509038604171206,
+     -1.0581013252000506
+    ],
+    "fylite:time_sample": "last_substep"
+   },
+   "fylite:last_substep_start_s": {
+    "value": [
+     null,
+     0.0073072585337272955,
+     0.021357821075272305,
+     0.036364780123166796,
+     0.05466934797801273,
+     0.07697163841473476,
+     0.10439670821469171,
+     0.1386355109287748,
+     0.18217103688415281,
+     0.23871270153356045,
+     0.2901428387741521,
+     0.3288406147951181,
+     0.378267752509819,
+     0.42430850637610107,
+     0.45623351470022955,
+     0.4860980094311469
+    ],
+    "fylite:time_sample": "last_substep"
+   },
+   "fylite:power_radiated_time_sample": "last_substep"
+  },
+  "fylite:pulse_transport_diagnostics": [
+   {
+    "identifier": {
+     "name": "fast_inventory",
+     "description": "Global thermal confinement"
+    },
+    "profiles_1d": [
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": null,
+       "ion": null
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": null,
+       "ion": null
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.0
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 48503.96795429776,
+       "ion": 27526.37207079587
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.014614517067454591
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 63011.130398611866,
+       "ion": 30257.328078715265
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.02810112508309002
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 80385.06193064737,
+       "ion": 33664.69138034054
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.04462843516324358
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 101205.7492896936,
+       "ion": 37698.201008226264
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.06471026079278189
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 126367.17631818193,
+       "ion": 42378.45850983458
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.08923301603668762
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 157251.68355708048,
+       "ion": 47782.425582546224
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.11956040039269579
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 195716.88053727814,
+       "ion": 54029.81467984221
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.15771062146485382
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 244521.77666627118,
+       "ion": 61270.38934257044
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.2066314523034518
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 307515.012944841,
+       "ion": 69682.19132117806
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.2707939507636691
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 342733.7411667021,
+       "ion": 74342.76335524688
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.3094917267846351
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 377763.2426207184,
+       "ion": 78694.915007802
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.3481895028056011
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 431990.0608083123,
+       "ion": 84864.00894938971
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.40834600221403683
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 459038.63531181216,
+       "ion": 87937.1259691158
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.4402710105381653
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 485842.1416564441,
+       "ion": 90860.38710881163
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.4721960188622938
+     },
+     {
+      "fylite:thermal_confinement_time": {
+       "units": "s",
+       "fylite:time_sample": "last_substep",
+       "electron": 1.5,
+       "ion": 1.5
+      },
+      "fylite:thermal_confinement_loss": {
+       "units": "W",
+       "fylite:time_sample": "last_substep",
+       "electron": 508738.7362816611,
+       "ion": 93296.32745687291
+      },
+      "grid": {
+       "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+      },
+      "time": 0.5
+     }
+    ]
+   }
+  ]
+ }
+}
+

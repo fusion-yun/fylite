@@ -1,0 +1,6 @@
+{
+ "name": "fylite_kernel",
+ "commit": "f138931cf36bd785cea73d47cddce9fce38fe537",
+ "recorded": "2026-12-08",
+ "comment": "★基准内核：本册以它为「当前」。内核一换就更新本文件——所有记在旧内核上的记录当场转 stale，CI 据此重跑。"
+}

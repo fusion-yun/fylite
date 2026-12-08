@@ -1,0 +1,29 @@
+{
+  "id": "module.pedestal.zero-current",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"pedestal\",\"inputs\":{},\"settings\":{\"a\":2.0,\"betan\":1.8,\"bt\":5.3,\"delta\":0.485,\"ip\":0.0,\"kappa\":1.85,\"mass\":2.5,\"neped\":7.0,\"r\":6.2,\"zeffped\":1.8}}"
+  ],
+  "expect_exit": 1,
+  "reference": "Input bounds for code/pedestal",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "rejected"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "refuses these inputs"
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "code/pedestal"
+}

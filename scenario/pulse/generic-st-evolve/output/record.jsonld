@@ -1,0 +1,1619 @@
+{
+ "@context": {
+  "@version": 1.1,
+  "fyo": "https://fusion-yun.github.io/fyo/latest/",
+  "spo": "https://fusion-yun.github.io/spo/latest/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "id": "@id",
+  "type": "@type",
+  "title": "rdfs:label",
+  "comment": "rdfs:comment",
+  "caveat": {
+   "@id": "spo:caveat",
+   "@container": "@set"
+  },
+  "prescribed_task_kind": {
+   "@id": "fyo:prescribed_task_kind",
+   "@type": "@id"
+  },
+  "prescribes_code": "spo:prescribes_code",
+  "bound_to": "spo:bound_to",
+  "bound_endpoint": "spo:bound_endpoint",
+  "endpoint_uri": "spo:endpoint_uri",
+  "binds_port": "spo:binds_port",
+  "port_name": "spo:port_name",
+  "port_direction": "spo:port_direction",
+  "bound_concretization": "spo:bound_concretization",
+  "storage_uri": "spo:storage_uri",
+  "checksum": "spo:checksum",
+  "byte_size": "spo:byte_size",
+  "numeric_value": "spo:numeric_value",
+  "has_unit": "spo:has_unit",
+  "run_state": "spo:run_state",
+  "started_at": "spo:started_at",
+  "ended_at": "spo:ended_at",
+  "executed_code": "spo:executed_code",
+  "realizes": "spo:realizes",
+  "has_output": "spo:has_output",
+  "has_input": "spo:has_input",
+  "name": "spo:name",
+  "version": "spo:version",
+  "about_discharge": "fyo:about_discharge",
+  "pulse_number": "fyo:pulse_number",
+  "performed_on": "fyo:performed_on",
+  "parameters": {
+   "@id": "spo:has_parameter_setting",
+   "@container": "@list"
+  },
+  "inputs": {
+   "@id": "spo:has_port_binding",
+   "@container": "@set"
+  },
+  "sets_parameter": {
+   "@id": "spo:sets_parameter",
+   "@type": "@id"
+  },
+  "literal_value": {
+   "@id": "spo:literal_value",
+   "@type": "@json"
+  },
+  "format_iri": {
+   "@id": "spo:format_iri",
+   "@type": "@id"
+  },
+  "concretized_as": {
+   "@reverse": "http://purl.obolibrary.org/obo/BFO_0000059",
+   "@container": "@set"
+  }
+ },
+ "id": "run/20261208T003947Z-plan",
+ "type": "spo:ComputationRecord",
+ "title": "通用球形环 Fast 级放电演化",
+ "realizes": {
+  "id": "plan/generic-st-evolve",
+  "type": "fyo:ScenarioSpecification",
+  "concretized_as": [
+   {
+    "type": "spo:Concretization",
+    "storage_uri": "scenario/pulse/generic-st-evolve/input/plan.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:e375820095efe7585edb00577072e3e0ea5a27be57611a71c488c8c56311ead7",
+    "byte_size": 6416
+   },
+   {
+    "type": "spo:Concretization",
+    "storage_uri": "plan.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "comment": "the composed plan as it was run (every override applied)"
+   }
+  ]
+ },
+ "executed_code": {
+  "id": "code/universal_pulse",
+  "type": "spo:Code",
+  "name": "fylite",
+  "comment": "kernel entry `universal_pulse`",
+  "concretized_as": [
+   {
+    "type": "spo:Concretization",
+    "storage_uri": "fy",
+    "checksum": "sha256:4ee18386de694ec1ff063c327075fccf68198b824037a0509434ad7330c2aaf3"
+   }
+  ]
+ },
+ "environment": {
+  "type": "spo:ExecutionEnvironment",
+  "kernel_sha256": "4ee18386de694ec1ff063c327075fccf68198b824037a0509434ad7330c2aaf3",
+  "app_version": "0.0.1",
+  "platform": "linux",
+  "kernel_uri": "fy"
+ },
+ "run_state": "succeeded",
+ "started_at": "2026-12-08T00:39:47Z",
+ "ended_at": "2026-12-08T00:39:50Z",
+ "parameters": [],
+ "inputs": [
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "pulse_schedule",
+    "port_direction": "input"
+   },
+   "bound_to": {
+    "start_s": 0.0,
+    "end_s": 0.5,
+    "channels": {
+     "d_gas": {
+      "kind": "gas",
+      "actuator": "gas_d",
+      "species": "D",
+      "waveforms": {
+       "particles_per_s": {
+        "interpolation": "linear",
+        "samples": [
+         [0.0, 5.0e19],
+         [0.5, 5.0e19]
+        ]
+       }
+      }
+     },
+     "t_gas": {
+      "kind": "gas",
+      "actuator": "gas_t",
+      "species": "T",
+      "waveforms": {
+       "particles_per_s": {
+        "interpolation": "linear",
+        "samples": [
+         [0.0, 5.0e19],
+         [0.5, 5.0e19]
+        ]
+       }
+      }
+     },
+     "ec": {
+      "kind": "ec_launcher",
+      "actuator": "gyrotron",
+      "waveforms": {
+       "power_w": {
+        "interpolation": "linear",
+        "samples": [
+         [0.0, 2000000.0],
+         [0.5, 2000000.0]
+        ]
+       },
+       "poloidal_angle_rad": {
+        "interpolation": "hold",
+        "samples": [
+         [0.0, 0.0],
+         [0.5, 0.0]
+        ]
+       },
+       "toroidal_angle_rad": {
+        "interpolation": "hold",
+        "samples": [
+         [0.0, 0.15],
+         [0.5, 0.15]
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "universal_launch",
+    "port_direction": "input"
+   },
+   "bound_to": {
+    "tier": "fast",
+    "shape": {
+     "r0_m": 0.85,
+     "z0_m": 0.0,
+     "a_m": 0.5,
+     "elongation": 2.0,
+     "delta_upper": 0.4,
+     "delta_lower": 0.4
+    },
+    "reference_field_t": 0.8,
+    "n_cells": 12,
+    "initial_ip_a": 600000.0,
+    "target_ip_waveform": [
+     [0.0, 600000.0],
+     [0.25, 600000.0],
+     [0.5, 600000.0]
+    ],
+    "initial_te_ev": 1500.0,
+    "initial_ti_ev": 1200.0,
+    "initial_ne_m3": 4.0e19,
+    "impurities": [
+     [
+      "Ne",
+      0.001
+     ]
+    ],
+    "wall_reflectivity": 0.8,
+    "gs_drift_tol": 0.25,
+    "divertor_ip_threshold_a": 150000.0,
+    "superconducting_pf": true,
+    "coil_names": ["CS_CORE", "PF1U", "PF1L", "PF2U", "PF2L", "PF3U", "PF3L", "PF4U", "PF4L"]
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "universal_integration",
+    "port_direction": "input"
+   },
+   "bound_to": {
+    "initial_dt_s": 0.05,
+    "minimum_dt_s": 0.00001,
+    "maximum_dt_s": 0.2,
+    "maximum_steps": 200,
+    "relative_tolerance": 0.25,
+    "absolute_tolerance": 1.0e-9,
+    "event_tolerance_s": 0.0001
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "device",
+    "port_direction": "input"
+   },
+   "bound_to": {
+    "@context": {
+     "fyo": "https://fusion-yun.github.io/fyo/latest/",
+     "dcterms": "http://purl.org/dc/terms/",
+     "prov": "http://www.w3.org/ns/prov#"
+    },
+    "@id": "urn:fylite:builtin:generic-st:device",
+    "@type": "fyo:DeviceDescription",
+    "_dd_version": "4",
+    "_machine": "generic-st",
+    "provenance": {
+     "schema_owner": "spdata",
+     "source": "Synthetic generic Spherical Tokamak (R0=0.85 m, a=0.55 m, A=1.55, kappa~2.1, B0=-0.8 T; COCOS 17).",
+     "license": "Apache-2.0 synthetic generic device",
+     "note": "Zero-copyright built-in synthetic Spherical Tokamak device for out-of-the-box low-aspect-ratio 0D/1.5D and equilibrium workflows."
+    },
+    "tf": {
+     "@type": "fyo:tf",
+     "ids_properties": {
+      "homogeneous_time": 1
+     },
+     "r0": 0.85,
+     "time": [0.0],
+     "b_field_phi_vacuum_r": {
+      "data": [-0.68],
+      "time": [0.0],
+      "unit": "T.m"
+     }
+    },
+    "pf_active": {
+     "@type": "fyo:pf_active",
+     "coil": [
+      {
+       "name": "CS_CORE",
+       "resistance": 0.0022,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 0.17,
+           "z": 0.0,
+           "width": 0.06,
+           "height": 2.2
+          }
+         },
+         "turns_with_sign": 280.0
+        }
+       ]
+      },
+      {
+       "name": "PF1U",
+       "resistance": 0.001,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 0.42,
+           "z": 1.38,
+           "width": 0.14,
+           "height": 0.14
+          }
+         },
+         "turns_with_sign": 48.0
+        }
+       ]
+      },
+      {
+       "name": "PF1L",
+       "resistance": 0.001,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 0.42,
+           "z": -1.38,
+           "width": 0.14,
+           "height": 0.14
+          }
+         },
+         "turns_with_sign": 48.0
+        }
+       ]
+      },
+      {
+       "name": "PF2U",
+       "resistance": 0.0012,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 0.92,
+           "z": 1.48,
+           "width": 0.16,
+           "height": 0.16
+          }
+         },
+         "turns_with_sign": 60.0
+        }
+       ]
+      },
+      {
+       "name": "PF2L",
+       "resistance": 0.0012,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 0.92,
+           "z": -1.48,
+           "width": 0.16,
+           "height": 0.16
+          }
+         },
+         "turns_with_sign": 60.0
+        }
+       ]
+      },
+      {
+       "name": "PF3U",
+       "resistance": 0.0015,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.68,
+           "z": 0.92,
+           "width": 0.18,
+           "height": 0.18
+          }
+         },
+         "turns_with_sign": 64.0
+        }
+       ]
+      },
+      {
+       "name": "PF3L",
+       "resistance": 0.0015,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.68,
+           "z": -0.92,
+           "width": 0.18,
+           "height": 0.18
+          }
+         },
+         "turns_with_sign": 64.0
+        }
+       ]
+      },
+      {
+       "name": "PF4U",
+       "resistance": 0.0016,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.78,
+           "z": 0.34,
+           "width": 0.18,
+           "height": 0.18
+          }
+         },
+         "turns_with_sign": 56.0
+        }
+       ]
+      },
+      {
+       "name": "PF4L",
+       "resistance": 0.0016,
+       "element": [
+        {
+         "geometry": {
+          "geometry_type": 2,
+          "rectangle": {
+           "r": 1.78,
+           "z": -0.34,
+           "width": 0.18,
+           "height": 0.18
+          }
+         },
+         "turns_with_sign": 56.0
+        }
+       ]
+      }
+     ],
+     "supply": [
+      {
+       "name": "PS_CS",
+       "current_limit_max": 28000.0,
+       "voltage_limit_max": 1200.0
+      },
+      {
+       "name": "PS_PF1U",
+       "current_limit_max": 18000.0,
+       "voltage_limit_max": 900.0
+      },
+      {
+       "name": "PS_PF1L",
+       "current_limit_max": 18000.0,
+       "voltage_limit_max": 900.0
+      },
+      {
+       "name": "PS_PF2U",
+       "current_limit_max": 18000.0,
+       "voltage_limit_max": 900.0
+      },
+      {
+       "name": "PS_PF2L",
+       "current_limit_max": 18000.0,
+       "voltage_limit_max": 900.0
+      },
+      {
+       "name": "PS_PF3U",
+       "current_limit_max": 15000.0,
+       "voltage_limit_max": 1000.0
+      },
+      {
+       "name": "PS_PF3L",
+       "current_limit_max": 15000.0,
+       "voltage_limit_max": 1000.0
+      },
+      {
+       "name": "PS_PF4U",
+       "current_limit_max": 15000.0,
+       "voltage_limit_max": 1000.0
+      },
+      {
+       "name": "PS_PF4L",
+       "current_limit_max": 15000.0,
+       "voltage_limit_max": 1000.0
+      }
+     ]
+    },
+    "wall": {
+     "@type": "fyo:wall",
+     "description_2d": [
+      {
+       "limiter": {
+        "unit": [
+         {
+          "name": "generic_st_first_wall",
+          "outline": {
+           "r": [0.26, 0.26, 0.42, 0.72, 1.1, 1.44, 1.48, 1.48, 1.44, 1.1, 0.72, 0.42, 0.26, 0.26],
+           "z": [-0.9, 0.9, 1.24, 1.26, 1.04, 0.56, 0.2, -0.2, -0.56, -1.04, -1.26, -1.24, -0.9, -0.9]
+          }
+         }
+        ]
+       },
+       "vessel": {
+        "unit": [
+         {
+          "name": "ss316l_inner_shell",
+          "element": [
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 0.23,
+              "z": -0.55,
+              "width": 0.015,
+              "height": 0.5
+             }
+            },
+            "resistivity": 7.4e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 0.23,
+              "z": 0.0,
+              "width": 0.015,
+              "height": 0.52
+             }
+            },
+            "resistivity": 7.4e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 0.23,
+              "z": 0.55,
+              "width": 0.015,
+              "height": 0.5
+             }
+            },
+            "resistivity": 7.4e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 0.75,
+              "z": 1.32,
+              "width": 0.56,
+              "height": 0.02
+             }
+            },
+            "resistivity": 7.4e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 1.54,
+              "z": 0.55,
+              "width": 0.02,
+              "height": 0.5
+             }
+            },
+            "resistivity": 7.4e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 1.54,
+              "z": 0.0,
+              "width": 0.02,
+              "height": 0.52
+             }
+            },
+            "resistivity": 7.4e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 1.54,
+              "z": -0.55,
+              "width": 0.02,
+              "height": 0.5
+             }
+            },
+            "resistivity": 7.4e-7
+           },
+           {
+            "geometry": {
+             "geometry_type": 2,
+             "rectangle": {
+              "r": 0.75,
+              "z": -1.32,
+              "width": 0.56,
+              "height": 0.02
+             }
+            },
+            "resistivity": 7.4e-7
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "magnetics": {
+     "@type": "fyo:magnetics",
+     "flux_loop": [
+      {
+       "name": "FL_CC_MID",
+       "position": [
+        {
+         "r": 0.25,
+         "z": 0.0
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_CC_UP",
+       "position": [
+        {
+         "r": 0.25,
+         "z": 0.65
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_CC_LO",
+       "position": [
+        {
+         "r": 0.25,
+         "z": -0.65
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_TOP_IN",
+       "position": [
+        {
+         "r": 0.55,
+         "z": 1.28
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_TOP_OUT",
+       "position": [
+        {
+         "r": 1.02,
+         "z": 1.1
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_OUT_UP",
+       "position": [
+        {
+         "r": 1.5,
+         "z": 0.48
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_OUT_MID",
+       "position": [
+        {
+         "r": 1.51,
+         "z": 0.0
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_OUT_LO",
+       "position": [
+        {
+         "r": 1.5,
+         "z": -0.48
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_BOT_OUT",
+       "position": [
+        {
+         "r": 1.02,
+         "z": -1.1
+        }
+       ],
+       "weight": 1.0
+      },
+      {
+       "name": "FL_BOT_IN",
+       "position": [
+        {
+         "r": 0.55,
+         "z": -1.28
+        }
+       ],
+       "weight": 1.0
+      }
+     ],
+     "b_field_pol_probe": [
+      {
+       "name": "BP_01_OUT_MID",
+       "position": [
+        {
+         "r": 1.49,
+         "z": 0.0
+        }
+       ],
+       "poloidal_angle": 1.5707963267948966,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_02_OUT_UP",
+       "position": [
+        {
+         "r": 1.42,
+         "z": 0.54
+        }
+       ],
+       "poloidal_angle": 2.0943951023931953,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_03_TOP_OUT",
+       "position": [
+        {
+         "r": 1.08,
+         "z": 1.06
+        }
+       ],
+       "poloidal_angle": 2.6179938779914944,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_04_TOP",
+       "position": [
+        {
+         "r": 0.72,
+         "z": 1.26
+        }
+       ],
+       "poloidal_angle": 3.141592653589793,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_05_IN_UP2",
+       "position": [
+        {
+         "r": 0.36,
+         "z": 1.02
+        }
+       ],
+       "poloidal_angle": -2.356194490192345,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_06_IN_UP1",
+       "position": [
+        {
+         "r": 0.25,
+         "z": 0.52
+        }
+       ],
+       "poloidal_angle": -1.7453292519943295,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_07_IN_MID",
+       "position": [
+        {
+         "r": 0.25,
+         "z": 0.0
+        }
+       ],
+       "poloidal_angle": -1.5707963267948966,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_08_IN_LO1",
+       "position": [
+        {
+         "r": 0.25,
+         "z": -0.52
+        }
+       ],
+       "poloidal_angle": -1.3962634015954636,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_09_IN_LO2",
+       "position": [
+        {
+         "r": 0.36,
+         "z": -1.02
+        }
+       ],
+       "poloidal_angle": -0.7853981633974483,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_10_BOT",
+       "position": [
+        {
+         "r": 0.72,
+         "z": -1.26
+        }
+       ],
+       "poloidal_angle": 0.0,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_11_BOT_OUT",
+       "position": [
+        {
+         "r": 1.08,
+         "z": -1.06
+        }
+       ],
+       "poloidal_angle": 0.5235987755982988,
+       "weight": 1.0
+      },
+      {
+       "name": "BP_12_OUT_LO",
+       "position": [
+        {
+         "r": 1.42,
+         "z": -0.54
+        }
+       ],
+       "poloidal_angle": 1.0471975511965976,
+       "weight": 1.0
+      }
+     ]
+    }
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "device.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:d4e4f2a4197a9884c370022167489cfc37fc6a6a355141751dd4c2696dfc7638",
+    "byte_size": 8425
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "summary",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003947Z-plan/summary",
+    "type": "fyo:summary",
+    "comment": [
+     "ids_properties",
+     "time",
+     "global_quantities",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "summary.fyo.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:bb60250bd5895f59cbc7768af186c2d57980d291e34e05b03a08f34a141c59a0",
+    "byte_size": 2809
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "equilibrium",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003947Z-plan/equilibrium",
+    "type": "fyo:equilibrium",
+    "comment": [
+     "ids_properties",
+     "time",
+     "time_slice",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "equilibrium.fyo.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:4b1cfccf2f710397faf61fc392cf47a6b5414220415db39e144dd8636be02693",
+    "byte_size": 76336
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "core_profiles",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003947Z-plan/core_profiles",
+    "type": "fyo:core_profiles",
+    "comment": [
+     "ids_properties",
+     "time",
+     "profiles_1d",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "core_profiles.fyo.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:7891e2ecf9f584e39f8ec578781e3df9d6d90380fb715acf9a9c1e3f8d3b6269",
+    "byte_size": 66530
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "core_sources",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003947Z-plan/core_sources",
+    "type": "fyo:core_sources",
+    "comment": [
+     "ids_properties",
+     "time",
+     "source",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "core_sources.fyo.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:27713ef66358ecd787d2b146b9537260eb69ed75f955be84144975846ec8a4e3",
+    "byte_size": 23753
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "core_transport",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003947Z-plan/core_transport",
+    "type": "fyo:core_transport",
+    "comment": [
+     "ids_properties",
+     "time",
+     "model",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "core_transport.fyo.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:64debcc04b62183e5855b59c9b8cd8f18a6679ea5de10e3ca484a75f1daa6c84",
+    "byte_size": 1495
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "pf_active",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "id": "run/20261208T003947Z-plan/pf_active",
+    "type": "fyo:pf_active",
+    "comment": [
+     "ids_properties",
+     "time",
+     "coil",
+     "is_about"
+    ]
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "pf_active.fyo.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:980cbb537a9eeb791222b3806a24f6295241a26580b3d354ca1df3a73c755bb9",
+    "byte_size": 6708
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "entry",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "record": {
+     "fylite:scaling_closure_contract": {
+      "fyo_interface_revision": 31,
+      "fyo_interface_digest": "93c07aaf4eb4fa99",
+      "delivery_grade": "blind predictive",
+      "capped_reasons": ["synthetic_or_cross_code_only_no_experimental_shot_holdout"],
+      "missing_for_next_grade": ["continuous_pulse_free_boundary_sol_events_resume", "experimental_shot_holdout"],
+      "contract": {
+       "model_id": "fylite-universal-pulse",
+       "model_version": "1.0.0",
+       "family": "tokamak_0d_1.5d_universal_pulse",
+       "fidelity": "fast ({\"equilibrium\":\"fast\",\"current\":\"fast\",\"transport\":\"fast\",\"fast_ions\":\"fast\",\"pedestal_boundary\":\"fast\",\"mhd\":\"fast\",\"circuit\":\"fast\",\"fuelling_radiation\":\"fast\"})",
+       "source_reference": "docs/note/universal-pulse-gap-assessment-2026-11-25.md; FYL-SCAL-10",
+       "source_digest": "93c07aaf4eb4fa99",
+       "calibration_dataset": "native-conservation+analytic-manufactured+public-facts",
+       "applicability_machine": "urn:fylite:builtin:generic-st:device",
+       "wall_material": "W",
+       "plasma_regime": "0s-breakdown-to-Ip0-limiter-sn-dn-loc-soc-l-h-itb",
+       "input_units": "SI (m, s, A, Wb, eV, m^-3, V)",
+       "input_measure": "toroidal-flux rho_N & finite-volume material cells",
+       "flux_coordinate": "rho_N = sqrt((Phi - Phi_axis)/(Phi_LCFS - Phi_axis)), COCOS 17 full-turn Wb",
+       "output_units": "SI IMAS/fyo 6-IDS co-clocked",
+       "independent_inputs": ["device", "pulse_schedule", "universal_launch", "universal_integration"],
+       "prescribed_inputs": ["coil_limits", "wall_recycling", "impurity_species_fractions"],
+       "fitted_inputs": ["h98y2_confinement_scaling"],
+       "loss_power_definition": "P_loss = P_aux + P_ohm + P_alpha - P_rad - dW_th/dt",
+       "included_losses": ["conduction_convection", "adas_line_bremsstrahlung", "trubnikov_synchrotron", "fast_ion_prompt_orbit_cx"],
+       "energy_partition": "exact_electron_ion_fast_em_finite_volume_ledger",
+       "validity_domain": "q95 >= 1.7, f_GW <= 1.2, beta_N <= beta_N_limit, tokamak axisymmetric 0D/1.5D",
+       "ood_policy": "audits Greenwald/betaN/q95/VS/supply limits online and terminates physically or refuses",
+       "extrapolation_flag": false,
+       "normalization_multiplier": 1.0,
+       "clamp_details": "smooth C1 Hermite thermalization on [1.25, 1.75] Ti; anti-windup PF V_max/slew_max/I_max",
+       "uncertainty_model": "adaptive step-doubling + native conservation & manufactured twin bounds",
+       "validation_corpus": "facts/{cfedr-15ma,cfedr-20ma,iter-15ma,sparc-12t,jt60sa-5p5ma,mast-u-st}",
+       "validation_status": "verified"
+      }
+     },
+     "fylite:universal_summary": {
+      "t_end": 0.5,
+      "accepted_windows": 15.0,
+      "max_inventory_relative_defect": 2.2410242321113639e-13,
+      "max_flux_relative_defect": 2.265467752885883e-16,
+      "max_em_relative_defect": 9.652673514311054e-16,
+      "gs_recompute_count": 0.0
+     },
+     "fylite:channel_fidelity": {
+      "equilibrium": "fast",
+      "current": "fast",
+      "transport": "fast",
+      "fast_ions": "fast",
+      "pedestal_boundary": "fast",
+      "mhd": "fast",
+      "circuit": "fast",
+      "fuelling_radiation": "fast"
+     },
+     "fylite:pulse_budget": {
+      "max_equation_budget_ratio": 0.22410242321113638,
+      "max_interface_defect": 0.0,
+      "max_time_error_ratio": 0.9511488483000989,
+      "max_event_bracket_s": 0.0,
+      "max_inventory_conservation_rel": 2.2410242321113639e-13,
+      "max_flux_conservation_rel": 2.265467752885883e-16,
+      "total_accepted_steps": 15,
+      "total_rejected_trials": 6,
+      "total_event_evaluations": 0,
+      "total_jvp_evaluations": 0,
+      "total_gmres_iterations": 0
+     },
+     "fylite:pulse_events": [],
+     "fylite:trust_badge": {
+      "schema": "fylite.trust-badge/1",
+      "tier": "fast",
+      "status": "verified",
+      "conservation": {
+       "conserved": true,
+       "max_inventory_rel": 2.2410242321113639e-13,
+       "max_flux_rel": null,
+       "max_em_rel": 9.652673514311054e-16
+      },
+      "domain": {
+       "in_validity_domain": true,
+       "extrapolation_flag": false,
+       "surrogate_domain_policy": null,
+       "eped_in_domain": null
+      },
+      "solver": {
+       "accepted_steps": 15,
+       "rejected_trials": 6,
+       "max_equation_budget_ratio": 0.22410242321113638,
+       "max_interface_defect": 0.0,
+       "terminal_reason": null
+      },
+      "benchmark": {
+       "schema": "fy.vv-receipt/1",
+       "kernel_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+       "kernel_dirty": true,
+       "recorded": "2026-12-05T03:03:11Z",
+       "counts": {
+        "BLOCKED": 40,
+        "FAIL": 0,
+        "OPEN_DEFECT": 6,
+        "PASS": 27,
+        "STALE": 0
+       },
+       "reference_kernel_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+       "revalidation_commit": "2a25aca6dda95a56a20ac34338db56b59d2e0621",
+       "revalidation_dirty": true,
+       "revalidation_recorded": "2026-12-05T03:03:11Z",
+       "revalidation_pass": 27,
+       "revalidation_unevaluated": 46
+      }
+     },
+     "fylite:pulse_completion": {
+      "tier": "fast",
+      "reason": "schedule_end",
+      "scheduled_end_s": 0.5,
+      "accepted_end_s": 0.5
+     },
+     "fylite:pulse_summary_extensions": {
+      "fylite:ne_line_m3": {
+       "value": [3.2453849888972878e19, 3.2468201071688966e19, 3.248125147690697e19, 3.249678588081595e19, 3.2514379748493345e19, 3.2535781123908977e19, 3.2561145442039046e19, 3.2592529821051675e19, 3.2631942970936988e19, 3.268145667536944e19, 3.2710656024232133e19, 3.2739335549559435e19, 3.278259327086937e19, 3.2805128624034755e19, 3.2827293445885006e19, 3.284630892634103e19]
+      },
+      "fylite:beta_n_thermal": {
+       "value": [1.881899927637697, 2.4483116763299417, 3.0073090523749877, 3.5314825329952817, 4.256806143260786, 4.950805764271813, 5.8154263403671145, 6.639681643357342, 7.4173808389691605, 7.897947276878111, 13.025945668336735, 10.783046255017247, 10.590629244058126, 23.307103396791817, 24.050846356326495, 24.678297132936894]
+      },
+      "fylite:f_radiation": {
+       "value": [
+        null,
+        0.0051521527647051,
+        0.005387121294375996,
+        0.005621224151634435,
+        0.005939130287408236,
+        0.0062770497713256395,
+        0.006650817961755578,
+        0.007038543609324764,
+        0.0074633906194038575,
+        0.007916234144753346,
+        0.00868185326422905,
+        0.008790172374753106,
+        0.009061602614829481,
+        0.00959037083983577,
+        0.009766913771369049,
+        0.009943335195290328
+       ],
+       "fylite:time_sample": "last_substep"
+      },
+      "fylite:edge_psi_rate_wb_s": {
+       "value": [
+        null,
+        1.0790948921378853,
+        1.027469387943177,
+        0.9960285418246819,
+        1.0397156862370345,
+        1.0502913321959932,
+        1.1037779267621637,
+        1.1449629910525911,
+        1.2158289507026683,
+        1.2725139006661725,
+        0.22044020204830217,
+        1.0749472948170802,
+        1.270321589619763,
+        -0.5580191858837913,
+        -1.0509038604171206,
+        -1.0581013252000506
+       ],
+       "fylite:time_sample": "last_substep"
+      },
+      "fylite:last_substep_start_s": {
+       "value": [
+        null,
+        0.0073072585337272955,
+        0.021357821075272305,
+        0.036364780123166796,
+        0.05466934797801273,
+        0.07697163841473476,
+        0.10439670821469171,
+        0.1386355109287748,
+        0.18217103688415281,
+        0.23871270153356045,
+        0.2901428387741521,
+        0.3288406147951181,
+        0.378267752509819,
+        0.42430850637610107,
+        0.45623351470022955,
+        0.4860980094311469
+       ],
+       "fylite:time_sample": "last_substep"
+      },
+      "fylite:power_radiated_time_sample": "last_substep"
+     },
+     "fylite:pulse_transport_diagnostics": [
+      {
+       "identifier": {
+        "name": "fast_inventory",
+        "description": "Global thermal confinement"
+       },
+       "profiles_1d": [
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": null,
+          "ion": null
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": null,
+          "ion": null
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.0
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 48503.96795429776,
+          "ion": 27526.37207079587
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.014614517067454591
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 63011.130398611866,
+          "ion": 30257.328078715265
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.02810112508309002
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 80385.06193064737,
+          "ion": 33664.69138034054
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.04462843516324358
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 101205.7492896936,
+          "ion": 37698.201008226264
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.06471026079278189
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 126367.17631818193,
+          "ion": 42378.45850983458
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.08923301603668762
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 157251.68355708048,
+          "ion": 47782.425582546224
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.11956040039269579
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 195716.88053727814,
+          "ion": 54029.81467984221
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.15771062146485382
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 244521.77666627118,
+          "ion": 61270.38934257044
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.2066314523034518
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 307515.012944841,
+          "ion": 69682.19132117806
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.2707939507636691
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 342733.7411667021,
+          "ion": 74342.76335524688
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.3094917267846351
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 377763.2426207184,
+          "ion": 78694.915007802
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.3481895028056011
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 431990.0608083123,
+          "ion": 84864.00894938971
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.40834600221403683
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 459038.63531181216,
+          "ion": 87937.1259691158
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.4402710105381653
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 485842.1416564441,
+          "ion": 90860.38710881163
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.4721960188622938
+        },
+        {
+         "fylite:thermal_confinement_time": {
+          "units": "s",
+          "fylite:time_sample": "last_substep",
+          "electron": 1.5,
+          "ion": 1.5
+         },
+         "fylite:thermal_confinement_loss": {
+          "units": "W",
+          "fylite:time_sample": "last_substep",
+          "electron": 508738.7362816611,
+          "ion": 93296.32745687291
+         },
+         "grid": {
+          "rho_tor_norm": [0.0, 0.0837661138557076, 0.1681682506638462, 0.25340969475411185, 0.33971064425762965, 0.4273151513515997, 0.5164998790390438, 0.607585622002574, 0.7009530503175536, 0.797065029970039, 0.8964995009571669, 1.0]
+         },
+         "time": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    "id": "run/20261208T003947Z-plan/entry",
+    "type": "fyo:entry",
+    "comment": []
+   },
+   "bound_concretization": {
+    "type": "spo:Concretization",
+    "storage_uri": "entry.fyo.jsonld",
+    "format_iri": "https://www.iana.org/assignments/media-types/application/ld+json",
+    "checksum": "sha256:a40ac0d3a0408b53e8239c4fd27789897fc0015cc898111ea89ef861de7fdc97",
+    "byte_size": 18083
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "t_end",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 0.5,
+    "has_unit": "s"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "accepted_windows",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 15.0,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "max_inventory_relative_defect",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 2.2410242321113639e-13,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "max_flux_relative_defect",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 2.265467752885883e-16,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "max_em_relative_defect",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 9.652673514311054e-16,
+    "has_unit": "1"
+   }
+  },
+  {
+   "type": "spo:PortBinding",
+   "binds_port": {
+    "type": "spo:PortDefinition",
+    "port_name": "gs_recompute_count",
+    "port_direction": "output"
+   },
+   "bound_to": {
+    "type": "spo:QuantityValue",
+    "numeric_value": 0.0,
+    "has_unit": "1"
+   }
+  }
+ ],
+ "fylite:state": {
+  "type": "fylite:CarriedState",
+  "code": "code/universal_pulse",
+  "entry": "universal_pulse",
+  "t": 0.5,
+  "settings": {
+   "t_start": 0.5
+  },
+  "documents": {
+   "equilibrium": "equilibrium.fyo.jsonld",
+   "core_profiles": "core_profiles.fyo.jsonld"
+  },
+  "entry_block": "entry.fyo.jsonld",
+  "comment": "what a next run needs to continue this one: settings go on as they are (`resume` is set by the caller), documents bind to the ports they name. The names are the kernel's own (`X_out` -> `X_in`); see `resume.rs`."
+ }
+}
+

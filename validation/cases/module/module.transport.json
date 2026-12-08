@@ -1,0 +1,70 @@
+{
+  "id": "module.transport",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"transport\",\"inputs\":{\"transport/fylite:rho\":[0.0,0.25,0.5,0.75,1.0],\"transport/fylite:vprime\":[0.01,0.5,1.0,1.5,2.0],\"transport/fylite:source\":[0.0,0.0,0.0,0.0,0.0],\"transport/fylite:y_init\":[0.3,0.3,0.3,0.3,0.3]},\"settings\":{\"closure\":\"constant\",\"chi0\":1.0,\"edge\":0.3}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Exact constant steady solution with zero source and fixed matching edge",
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/y",
+      "op": "length",
+      "limit": 5
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/y/0",
+      "op": "approx",
+      "limit": 0.3,
+      "atol": 1e-10,
+      "unit": "1"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/y/1",
+      "op": "approx",
+      "limit": 0.3,
+      "atol": 1e-10,
+      "unit": "1"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/y/2",
+      "op": "approx",
+      "limit": 0.3,
+      "atol": 1e-10,
+      "unit": "1"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/y/3",
+      "op": "approx",
+      "limit": 0.3,
+      "atol": 1e-10,
+      "unit": "1"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/y/4",
+      "op": "approx",
+      "limit": 0.3,
+      "atol": 1e-10,
+      "unit": "1"
+    }
+  ],
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "target": "code/transport",
+  "physics": true
+}

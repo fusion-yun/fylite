@@ -1,0 +1,27 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "scenarios/eq/generic-d-solovev",
+  "type": "fyo:ScenarioSpecification",
+  "title": {
+    "zh": "通用 D 形装置 Solov'ev 固定边界平衡求解与几何分析",
+    "en": "Generic D-shaped tokamak Solov'ev fixed-boundary equilibrium solve and analysis"
+  },
+  "device": "generic-d",
+  "format": "jsonld",
+  "command": [
+    "run",
+    "{repo}/scenario/eq/generic-d-solovev/input/workflow.jsonld",
+    "-o",
+    "{out}"
+  ],
+  "inputs": [
+    "input/workflow.jsonld"
+  ],
+  "outputs": [
+    "workflow_record.jsonld"
+  ],
+  "tolerances": {
+    "rtol": 1e-05,
+    "atol": 1e-07
+  }
+}
