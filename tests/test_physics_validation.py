@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from tools import aggregate_vv_receipts as agg
+from tools import run_live_cross_code as cross_code
 from tools import validate_physics as physics
 
 
@@ -147,6 +148,160 @@ class PhysicsValidationTests(unittest.TestCase):
         md = agg.render_markdown(summary)
         self.assertIn("## Performance Benchmarks", md)
         self.assertIn("kernel.perf.gs_dirichlet_65x65", md)
+
+    def test_live_cross_code_registry_covers_kernel_receipt_and_emits_valid_schema(self):
+        cross_code.verify_registry_sync()
+        upstream_ids = set(cross_code.upstream_live_cross_code_ids())
+        registered_ids = {spec["id"] for spec in cross_code.LIVE_CROSS_CODE_SPECS}
+        self.assertEqual(registered_ids, upstream_ids)
+        receipt = cross_code.build_cross_code_receipt(None, tier="merge")
+        self.assertEqual(agg.validate_receipt(receipt, "fylite"), [])
+        self.assertEqual(receipt["counts"]["BLOCKED"], len(upstream_ids))
+        self.assertEqual(receipt["counts"]["FAIL"], 0)
+
+    def test_external_cases_dir_and_fyfacts_expansion(self):
+        fyfacts_dir = self.directory / "fyfacts"
+        facts_root = self.directory / "managed" / "facts"
+        cases_dir = self.directory / "external_cases"
+        (fyfacts_dir / "scenarios" / "benchmarks").mkdir(parents=True)
+        (facts_root / "device" / "demo").mkdir(parents=True)
+        cases_dir.mkdir(parents=True)
+
+        payload_path = fyfacts_dir / "scenarios" / "benchmarks" / "input.json"
+        payload = {"operator": "evolve", "value": 1}
+        payload_path.write_text(json.dumps(payload), encoding="utf-8")
+        digest = physics.digest(payload_path)
+        device_file = facts_root / "device" / "demo" / "tf.jsonld"
+        device_file.write_text("{}", encoding="utf-8")
+
+        case_def = {
+            "id": "benchmark.external-demo",
+            "suite": "benchmark",
+            "target": "code/evolve",
+            "reference": "external fyfacts benchmark contract",
+            "physics": True,
+            "argv": [
+                "run",
+                "-c",
+                "{\"operator\":\"evolve\",\"inputs\":{json:scenarios/benchmarks/input.json},\"device_ref\":\"{facts_root}/device/demo/tf.jsonld\",\"root\":\"{fyfacts}\"}",
+            ],
+            "expect_exit": 0,
+            "inputs": {"scenarios/benchmarks/input.json": digest},
+            "required_artifacts": ["record/report.json"],
+            "checks": [
+                {"artifact": "record/report.json", "pointer": "/error", "op": "lt", "limit": 0.02},
+            ],
+        }
+        case_file = cases_dir / "benchmark.external-demo.json"
+        physics.write_json(case_file, case_def)
+        loaded = physics.case_files(cases_dir)
+        self.assertIn("benchmark.external-demo", loaded)
+
+        captured_argv = []
+        run_dir = self.directory / "run_ok"
+        run_dir.mkdir()
+
+        def execute(command, directory, phase, timeout):
+            captured_argv.extend(command)
+            report = directory / "record" / "report.json"
+            report.parent.mkdir()
+            physics.write_json(report, {"error": 0.005})
+            return {"exit": 0, "seconds": 0.01}
+
+        with patch.object(physics, "invoke", side_effect=execute):
+            res = physics.run_case(
+                case_file, case_def, "fy", run_dir, None,
+                fyfacts_root=fyfacts_dir, facts_root=facts_root,
+            )
+        self.assertEqual(res["status"], "PASS")
+        joined = " ".join(captured_argv)
+        self.assertIn(str(fyfacts_dir), joined)
+        self.assertIn(str(facts_root), joined)
+        self.assertIn('{"operator":"evolve","value":1}', joined)
+
+        receipt = physics.build_vv_receipt(
+            {"cases": [res], "counts": {"PASS": 1, "FAIL": 0, "OPEN_DEFECT": 0, "BLOCKED": 0, "STALE": 0}},
+            tier="merge",
+        )
+        self.assertEqual(agg.validate_receipt(receipt, "fylite"), [])
+        self.assertEqual(receipt["items"][0]["suite"], "benchmark")
+
+        run_missing = self.directory / "run_blocked"
+        run_missing.mkdir()
+        blocked = physics.run_case(case_file, case_def, "fy", run_missing, None, fyfacts_root=None)
+        self.assertEqual(blocked["status"], "BLOCKED")
+        self.assertIn("missing input", blocked["reason"])
+
+    def test_fyfacts_internal_expansion_and_missing_blocked(self):
+        internal_dir = self.directory / "internal_root"
+        (internal_dir / "benchmarks" / "demo-priv").mkdir(parents=True)
+        cases_dir = internal_dir / "validation-benchmarks"
+        cases_dir.mkdir(parents=True)
+
+        payload_path = internal_dir / "benchmarks" / "demo-priv" / "input.fyo.jsonld"
+        payload_path.write_text('{"operator":"zerod"}', encoding="utf-8")
+        digest = physics.digest(payload_path)
+
+        case_def = {
+            "id": "benchmark.internal-demo",
+            "suite": "benchmark",
+            "target": "code/zerod",
+            "reference": "internal restricted benchmark contract",
+            "physics": True,
+            "argv": [
+                "run",
+                "{fyfacts_internal}/benchmarks/demo-priv/input.fyo.jsonld",
+                "--offline",
+            ],
+            "expect_exit": 0,
+            "inputs": {
+                "{fyfacts_internal}/benchmarks/demo-priv/input.fyo.jsonld": digest,
+            },
+            "required_artifacts": ["record/report.json"],
+            "checks": [
+                {"artifact": "record/report.json", "pointer": "/ok", "op": "eq", "limit": True},
+            ],
+        }
+        case_file = cases_dir / "benchmark.internal-demo.json"
+        physics.write_json(case_file, case_def)
+
+        captured_argv = []
+        run_ok = self.directory / "internal_ok"
+        run_ok.mkdir()
+
+        def execute(command, directory, phase, timeout):
+            captured_argv.extend(command)
+            report = directory / "record" / "report.json"
+            report.parent.mkdir()
+            physics.write_json(report, {"ok": True})
+            return {"exit": 0, "seconds": 0.01}
+
+        with patch.object(physics, "invoke", side_effect=execute):
+            res = physics.run_case(
+                case_file, case_def, "fy", run_ok, None,
+                fyfacts_internal_root=internal_dir,
+            )
+        self.assertEqual(res["status"], "PASS")
+        self.assertIn(str(payload_path), captured_argv)
+
+        run_missing = self.directory / "internal_blocked"
+        run_missing.mkdir()
+        blocked = physics.run_case(
+            case_file, case_def, "fy", run_missing, None,
+            fyfacts_internal_root=None,
+        )
+        self.assertEqual(blocked["status"], "BLOCKED")
+        self.assertIn("FYFACTS_INTERNAL_ROOT", blocked["reason"])
+
+        argv_only_case = dict(case_def, inputs={})
+        run_argv_missing = self.directory / "internal_argv_blocked"
+        run_argv_missing.mkdir()
+        blocked_argv = physics.run_case(
+            case_file, argv_only_case, "fy", run_argv_missing, None,
+            fyfacts_internal_root=None,
+        )
+        self.assertEqual(blocked_argv["status"], "BLOCKED")
+        self.assertIn("FYFACTS_INTERNAL_ROOT", blocked_argv["reason"])
 
 
 if __name__ == "__main__":

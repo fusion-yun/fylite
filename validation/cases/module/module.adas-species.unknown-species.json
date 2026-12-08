@@ -1,0 +1,29 @@
+{
+  "id": "module.adas-species.unknown-species",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"adas_species\",\"inputs\":{},\"settings\":{\"species\":\"Unobtainium\"}}"
+  ],
+  "expect_exit": 1,
+  "reference": "Input bounds for code/adas_species species selection",
+  "target": "code/adas_species",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "rejected"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "unknown ADAS species"
+    }
+  ]
+}

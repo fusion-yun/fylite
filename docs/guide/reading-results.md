@@ -39,7 +39,7 @@ FyLite 每次运行（以及每次组合后拒绝）都会将输入快照、计�
 | `conservation` | 能量、粒子数与磁通守恒残差块 | 核查相对漂移是否落在当前求解器容差内 |
 | `domain` | 物理假设与有效域核查 | 识别参数或台基/密度极限是否越出模型有效范围 |
 | `solver` | 步长、迭代步数与收敛判定信息 | 判断是否出现步长压缩到底、上限截断或残差未达标 |
-| `benchmark` | 锚定的基准校验快照信息 | 引用 `fy/meta/benchmark/kernel.json` 与 `revalidation.json` 中的基准校验状态 |
+| `benchmark` | 锚定的基准校验快照信息 | 引用 [`fy/meta/benchmark/kernel.json`](../../fy/meta/benchmark/kernel.json) 与 [`fy/meta/benchmark/kernel-vv-receipt.json`](../../fy/meta/benchmark/kernel-vv-receipt.json) 中的单源基准校验状态 |
 
 :::{important}
 FyLite 的核心准则：**宁可在 `trust_badge` 中如实标明 `caution` / `degraded`，也绝不静默降级后伪装成全精度结果**。任何回退开关（例如 `allow_pedestal_fallback`）触发时，状态与回执都会显式留痕。

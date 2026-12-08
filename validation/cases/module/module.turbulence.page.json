@@ -1,0 +1,48 @@
+{
+  "id": "module.turbulence.page",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"turbulence\",\"inputs\":{\"transport/fylite:rho\":[0.0,0.2,0.4,0.6,0.8,1.0],\"transport/fylite:y\":[3.0,2.7,2.1,1.4,0.8,0.3]},\"settings\":{\"deck\":\"page\",\"rmaj\":3.0,\"amin\":0.5,\"b0\":2.0,\"q95\":3.5,\"kappa\":1.6,\"delta\":0.3,\"n_rad\":4,\"n_ky\":4}}"
+  ],
+  "expect_exit": 0,
+  "reference": "TGLF turbulent transport diffusivity evaluation on Miller-bar reduced page deck",
+  "target": "code/turbulence",
+  "physics": true,
+  "variants": {
+    "deck": "page"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n/numeric_value",
+      "op": "eq",
+      "limit": 6.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/chi_turb",
+      "op": "length",
+      "limit": 6
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/chi_turb/3",
+      "op": "approx",
+      "limit": 15.700365211911516,
+      "atol": 1e-06,
+      "rtol": 1e-05,
+      "unit": "m^2.s^-1"
+    }
+  ]
+}

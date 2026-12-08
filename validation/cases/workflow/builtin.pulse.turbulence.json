@@ -1,0 +1,53 @@
+{
+  "id": "builtin.pulse.turbulence",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:pulse/turbulence",
+    "--bind",
+    "equilibrium={repo}/validation/fixtures/turbulence-species-eq.jsonld",
+    "--bind",
+    "core_profiles={repo}/validation/fixtures/turbulence-species-cp.jsonld",
+    "deck=species",
+    "ion_populations=thermal:D,thermal:He",
+    "a=0.5",
+    "b0=2.0",
+    "n_rad=4",
+    "n_ky=4"
+  ],
+  "expect_exit": 0,
+  "reference": "Builtin pulse/turbulence workflow evaluating TGLF multi-species diffusivities on sampled equilibrium ladder",
+  "target": "pulse/turbulence",
+  "physics": true,
+  "cross_step": false,
+  "inputs": {
+    "validation/fixtures/turbulence-species-eq.jsonld": "e90eced14a540c28950439aabb16434989a7f3e278631f071ddb2c7cd01fe609",
+    "validation/fixtures/turbulence-species-cp.jsonld": "5587a2931a69f2aa22fc7f2b287c0944795c2707afda2e1e334c67d216afe7f9"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/deck_species/numeric_value",
+      "op": "eq",
+      "limit": 3.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/chi_turb_e/3",
+      "op": "approx",
+      "limit": 18.053147481006047,
+      "atol": 1e-06,
+      "rtol": 1e-05,
+      "unit": "m^2.s^-1"
+    }
+  ]
+}

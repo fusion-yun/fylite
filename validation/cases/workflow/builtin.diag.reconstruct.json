@@ -26,7 +26,7 @@
       "pointer": "/steps/step_1/record/record/observations_fit/0/predicted",
       "op": "approx",
       "limit": 300000.0,
-      "atol": 8000.0,
+      "atol": 1000.0,
       "unit": "A"
     },
     {
@@ -40,7 +40,7 @@
       "pointer": "/steps/step_1/record/record/observations_holdout/0/predicted",
       "op": "approx",
       "limit": 1050.0,
-      "atol": 300.0,
+      "atol": 150.0,
       "unit": "eV"
     },
     {

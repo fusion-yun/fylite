@@ -1,0 +1,58 @@
+{
+  "id": "builtin.pulse.fusion",
+  "suite": "workflow",
+  "argv": [
+    "run",
+    "builtin:pulse/fusion",
+    "--bind",
+    "core_profiles={repo}/validation/fixtures/fast-nuclear-observe-cp.json",
+    "--bind",
+    "equilibrium={repo}/validation/fixtures/fast-nuclear-observe-eq.json",
+    "--bind",
+    "fast_controls={repo}/validation/fixtures/fast-nuclear-observe-controls.json",
+    "t_start=0",
+    "t_stop=0"
+  ],
+  "expect_exit": 0,
+  "reference": "Builtin pulse/fusion workflow executing same-clock instantaneous observation on pure-decay fixture",
+  "target": "pulse/fusion",
+  "physics": true,
+  "cross_step": false,
+  "inputs": {
+    "validation/fixtures/fast-nuclear-observe-cp.json": "9c9d5da64cf8d9d944d95b2e390a048a289df096789c4588b82d57ecf55f9866",
+    "validation/fixtures/fast-nuclear-observe-eq.json": "6dab6f741f9ad2d80e73b2d8106086338afbe9731e406e8337175adc214d031e",
+    "validation/fixtures/fast-nuclear-observe-controls.json": "7b9e34cc3360dde804ba349a2b46549f70247fe168dbed210cd63936f1725c54"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/record/phase",
+      "op": "eq",
+      "limit": "observation"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/record/thermal_energy_rate_w/0",
+      "op": "approx",
+      "limit": -665723.617546608,
+      "atol": 1e-03,
+      "rtol": 1e-09,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/record/neutron_rate_per_s",
+      "op": "eq",
+      "limit": 0.0
+    }
+  ]
+}

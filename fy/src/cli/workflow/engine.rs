@@ -839,6 +839,215 @@ fn write_text_atomic(path: &Path, text: &str) -> Result<(), String> {
 }
 
 #[cfg(feature = "builtin-kernel")]
+fn ensure_device_identity(device_doc: &mut Node, fallback_name: &str) {
+    if let Node::Map(ref mut m) = device_doc {
+        let has_id = m
+            .get("@id")
+            .or_else(|| m.get("id"))
+            .and_then(Node::as_str)
+            .is_some_and(|s| !s.trim().is_empty());
+        if !has_id {
+            m.insert("@id", Node::Str(format!("urn:fylite:device:{fallback_name}")));
+        }
+    }
+}
+
+#[cfg(feature = "builtin-kernel")]
+fn resolve_universal_input_value(val: &Node, base_dir: Option<&Path>) -> Node {
+    if let Some(path_str) = val.as_str() {
+        if let Some(seed_doc) = resolve_seed_uri(path_str) {
+            return seed_doc;
+        }
+        let path = match base_dir {
+            Some(bd) if Path::new(path_str).is_relative() => bd.join(path_str),
+            _ => PathBuf::from(path_str),
+        };
+        if let Some(doc) = crate::data_ops::read_raw_path(&path) {
+            return doc;
+        }
+    }
+    val.clone()
+}
+
+#[cfg(feature = "builtin-kernel")]
+fn execute_universal_pulse(ctx: &StepContext<'_>) -> Result<StepResult, String> {
+    let (mut device_doc, device_name) = match ctx.inputs.get("device") {
+        Some(node) if node.as_map().is_some() => {
+            let name = node
+                .get("@id")
+                .or_else(|| node.get("id"))
+                .and_then(Node::as_str)
+                .filter(|s| !s.trim().is_empty())
+                .unwrap_or("generic-d")
+                .to_string();
+            (node.clone(), name)
+        }
+        other => {
+            let raw_spec = other
+                .and_then(Node::as_str)
+                .or_else(|| ctx.args.flag("device"))
+                .unwrap_or("generic-d");
+            let resolved_path = ctx
+                .base_dir
+                .map(|bd| bd.join(raw_spec))
+                .filter(|p| p.is_file());
+            let (_src, doc) = if let Some(ref p) = resolved_path {
+                let path_str = p.to_string_lossy();
+                crate::cli::validate::load_device_node(&path_str)?
+            } else {
+                crate::cli::validate::load_device_node(raw_spec)?
+            };
+            (doc, raw_spec.to_string())
+        }
+    };
+    ensure_device_identity(&mut device_doc, &device_name);
+
+    let has_prebound_pulse = ctx.inputs.contains_key("pulse_schedule")
+        && (ctx.inputs.contains_key("universal_launch") || ctx.inputs.contains_key("fast_launch"));
+
+    let (tree, plan_doc_to_write) = if has_prebound_pulse {
+        let mut inputs_map = Map::new();
+        inputs_map.insert("device", device_doc);
+        for (port, val) in ctx.inputs {
+            if port != "device" {
+                inputs_map.insert(
+                    port.as_str(),
+                    resolve_universal_input_value(val, ctx.base_dir),
+                );
+            }
+        }
+        let mut root = Map::new();
+        root.insert("inputs", Node::Map(inputs_map));
+        let tree_node = Node::Map(root);
+        (tree_node.clone(), tree_node)
+    } else {
+        let tier = ctx
+            .step
+            .settings
+            .get("tier")
+            .and_then(Node::as_str)
+            .unwrap_or("normal")
+            .trim();
+        let mode = match tier {
+            "fast" => crate::l1_config::Mode::ZeroDDesign,
+            "normal" => crate::l1_config::Mode::OneFiveDEvolve,
+            other => {
+                return Err(format!(
+                    "step `{}` (`universal_pulse`): unsupported tier `{other}`; expected `fast` or `normal`",
+                    ctx.step.id
+                ));
+            }
+        };
+        let cfg = crate::l1_config::default_for_mode(mode, Some(&device_name));
+        let l1_plan = crate::l1_config::compile_to_plan_node(&cfg, &device_doc)?;
+        let mut inputs_map = Map::new();
+        if let Some(bindings) = l1_plan.get("inputs").and_then(Node::as_list) {
+            for binding in bindings {
+                let Some(port_name) = binding
+                    .get("binds_port")
+                    .and_then(|p| p.get("port_name"))
+                    .and_then(Node::as_str)
+                else {
+                    continue;
+                };
+                if let Some(bound_to) = binding.get("bound_to") {
+                    inputs_map.insert(port_name.to_string(), bound_to.clone());
+                }
+            }
+        }
+        for (port, val) in ctx.inputs {
+            if port != "device" {
+                inputs_map.insert(
+                    port.as_str(),
+                    resolve_universal_input_value(val, ctx.base_dir),
+                );
+            }
+        }
+        let mut root = Map::new();
+        root.insert("inputs", Node::Map(inputs_map));
+        (Node::Map(root), l1_plan)
+    };
+
+    if let Some(dir) = ctx.out_dir {
+        let plan_text = json::to_string(&plan_doc_to_write, true);
+        if ctx.is_single_step {
+            write_text_file(&dir.join("plan.jsonld"), &(plan_text + "\n"));
+        } else {
+            let pfile = dir
+                .join("steps")
+                .join(format!("{}.plan.jsonld", safe_step_filename(&ctx.step.id)));
+            write_text_file(&pfile, &(plan_text + "\n"));
+        }
+    }
+
+    static TMP_SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let (step_record_dir, temp_cleanup): (PathBuf, Option<PathBuf>) = if let Some(dir) = ctx.out_dir {
+        let target = if ctx.is_single_step {
+            dir.to_path_buf()
+        } else {
+            dir.join("steps").join(safe_step_filename(&ctx.step.id))
+        };
+        std::fs::create_dir_all(&target).map_err(|e| format!("{}: {e}", target.display()))?;
+        (target, None)
+    } else {
+        let seq = TMP_SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let target = std::env::temp_dir()
+            .join(format!("fy-wf-universal-{}-{}", std::process::id(), seq));
+        std::fs::create_dir_all(&target).map_err(|e| format!("{}: {e}", target.display()))?;
+        (target.clone(), Some(target))
+    };
+
+    let fingerprint = std::env::current_exe()
+        .ok()
+        .and_then(|exe| crate::pulse_snapshot::executable_fingerprint(&exe).ok())
+        .unwrap_or_else(|| sha256_hex(b"workflow-native"));
+
+    let run_res = crate::pulse_snapshot::run_bound_universal(
+        &tree,
+        &step_record_dir,
+        &format!("workflow/{}", ctx.step.id),
+        &fingerprint,
+        crate::pulse_snapshot::DEFAULT_INTERVAL,
+        None,
+    );
+    if let Some(ref tmp) = temp_cleanup {
+        let _ = std::fs::remove_dir_all(tmp);
+    }
+    let (outcome, _raw) = run_res.map_err(|e| {
+        format!(
+            "step `{}` (`universal_pulse`): [{}] {}",
+            ctx.step.id, e.code, e.message
+        )
+    })?;
+
+    let mut outputs = Map::new();
+    for (name, unit, value) in &outcome.facts {
+        let mut qv = Map::new();
+        qv.insert("@type", Node::Str("spo:QuantityValue".to_string()));
+        qv.insert("numeric_value", Node::Float(*value));
+        qv.insert("has_unit", Node::Str(unit.clone()));
+        outputs.insert(name.as_str(), Node::Map(qv));
+    }
+
+    let mut step_record = Map::new();
+    step_record.insert("@type", Node::Str("spo:ExecutionRecord".to_string()));
+    step_record.insert("run_state", Node::Str("succeeded".to_string()));
+    let mut exec_code = Map::new();
+    exec_code.insert("id", Node::Str("code/universal_pulse".to_string()));
+    step_record.insert("executed_code", Node::Map(exec_code));
+    if let Some(rec) = outcome.record.clone() {
+        outputs.insert("entry", rec.clone());
+        step_record.insert("record", rec);
+    }
+
+    Ok(StepResult {
+        record: Node::Map(step_record),
+        outputs,
+        refused: false,
+    })
+}
+
+#[cfg(feature = "builtin-kernel")]
 pub(crate) struct KernelExecutor;
 
 #[cfg(feature = "builtin-kernel")]
@@ -855,6 +1064,9 @@ impl OperatorExecutor for KernelExecutor {
             .strip_prefix("code/")
             .unwrap_or(&ctx.step.operator)
             .trim();
+        if clean_name == "universal_pulse" {
+            return execute_universal_pulse(ctx);
+        }
         let settings: Vec<(String, Node)> = ctx
             .step
             .settings

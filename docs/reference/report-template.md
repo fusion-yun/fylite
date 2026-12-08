@@ -14,7 +14,7 @@ title: 运行报告体例与溯源规范 (Report Format & Provenance)
 2. **方法（Methods）**：精确 `plan.jsonld` 规划内容、`[fidelity]` 与 `[physics_closure]` 开关状态、输入文件或语料绑定引用（仅引用摘要/句柄，不复制大型数组原文）。
 3. **结果（Results）**：IDS 输出量统计摘要（形状、维度、最小/最大/均值与内容摘要）、标量对照表、关键物理时程图与极向截面图。**正本永远保存在运行目录的数据文件（`.fyo.jsonld` / `.h5` / `.nc`）中**，报告正文只做投影而不内联庞大原始数组。
 4. **验收（Acceptance / Receipts）**：直接逐字引用记录中生成的 `fylite:trust_badge`、`conservation` / `domain` / `solver` 检查项以及 `sol_receipt` / `quench_receipt`；任何未评估项保持原样输出，不补算、不美化。
-5. **复现性（Reproducibility）**：`fy --version` 完整构建标识（含 Git commit、特性列表、`sp-data` 与内核版本）、基准锚点日期（`kernel.json` / `revalidation.json`）、原始运行命令行/L1 配置文件与检查点状态。
+5. **复现性（Reproducibility）**：`fy --version` 完整构建标识（含 Git commit、特性列表、`sp-data` 与内核版本）、基准锚点回执（[`kernel.json`](../../fy/meta/benchmark/kernel.json) / [`kernel-vv-receipt.json`](../../fy/meta/benchmark/kernel-vv-receipt.json)）、原始运行命令行/L1 配置文件与检查点状态。
 
 ## 2. 图表与数值排版约定
 

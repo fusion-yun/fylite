@@ -6,14 +6,9 @@
     "builtin:pulse/adas"
   ],
   "expect_exit": 0,
-  "reference": "ADAS21 species catalogue from fylite_kernel/tests/test_adas_species_code.py",
+  "reference": "ADAS21 species catalogue and argon coronal radiative cooling curve Lz(Te) from OpenADAS / Puetterich 2019",
   "target": "pulse/adas",
-  "physics": false,
-  "open_defect": {
-    "owner": "fylite",
-    "date": "2026-12-04",
-    "reason": "code/adas_species currently returns species catalog metadata without cooling-rate physics output"
-  },
+  "physics": true,
   "cross_step": false,
   "required_artifacts": [
     "record/workflow_record.jsonld"
@@ -30,6 +25,27 @@
       "pointer": "/steps/step_1/outputs/n_species/numeric_value",
       "op": "eq",
       "limit": 22.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/te_ev/numeric_value",
+      "op": "eq",
+      "limit": 1000.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/lz_w_m3/numeric_value",
+      "op": "approx",
+      "limit": 3.712165795992542e-33,
+      "atol": 1e-38,
+      "rtol": 1e-06,
+      "unit": "W.m^3"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/lz_curve",
+      "op": "length",
+      "limit": 5
     },
     {
       "artifact": "record/workflow_record.jsonld",

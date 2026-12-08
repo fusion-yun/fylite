@@ -1,0 +1,29 @@
+{
+  "id": "module.fast-nuclear-observe.missing-input",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"fast_nuclear_observe\",\"inputs\":{},\"settings\":{}}"
+  ],
+  "expect_exit": 1,
+  "reference": "Input bounds for code/fast_nuclear_observe missing t_start",
+  "target": "code/fast_nuclear_observe",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "rejected"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "t_start"
+    }
+  ]
+}

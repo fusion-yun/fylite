@@ -23,6 +23,8 @@ function checkAll(errors) {
     "tools/validate_calibration_cert.py",
     "delivery",
     "fy/src/workbench",
+    "tests/test_playwright_workbench.py",
+    "tests/test_workbench_browser.py",
   ];
   for (const rel of retiredPaths) {
     if (fs.existsSync(path.join(ROOT, rel))) {

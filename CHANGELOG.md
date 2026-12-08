@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.1-alpha.3] - 2026-12-08
+
+- Added external physics validation cases via `--cases-dir` and external fyFACTS inputs via `--fyfacts-internal` and `FYFACTS_INTERNAL_ROOT`.
+- Expanded workflow physics gates and refreshed benchmark fixtures and the kernel V&V receipt.
+- Updated the locked dependencies to `fyKernel@13d1280d2` and `fyDIDA@21a3cf09`, retaining `spdata@21295d86`.
+
 ## [0.0.1-alpha.2] - 2026-12-08
 
 - **Explicit 16-COCOS Transformation & Device/Diagnostic Scaffolding (P0.2)**: Added Sauter & Medvedev (2013) 16-COCOS coordinate convention transforms (`--from-cocos`, `--to-cocos`, `--cocos-q-abs`) in `spdata`/`fy data` and `code/spdata_convert`, plus `fy data facts init-device` (`fyo:DeviceDescription` extraction of `tf`/`wall` with explicit empty `pf_active`/`magnetics` placeholders) and `fy run diag init-request`.

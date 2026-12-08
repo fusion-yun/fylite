@@ -1,0 +1,337 @@
+{
+  "@type": "fyo:core_profiles",
+  "time": [
+    0.0
+  ],
+  "label": "explicit synthetic initial state",
+  "profiles_1d": [
+    {
+      "grid": {
+        "rho_tor": [
+          0.0,
+          0.8,
+          2.0
+        ],
+        "rho_tor_norm": [
+          0.0,
+          0.4,
+          1.0
+        ]
+      },
+      "electrons": {
+        "density": [
+          1e+20,
+          1e+20,
+          1e+20
+        ],
+        "temperature": [
+          10000.0,
+          7350.399999999999,
+          1000.0
+        ]
+      },
+      "t_i_average": [
+        10000.0,
+        7350.399999999999,
+        1000.0
+      ],
+      "n_i_thermal_total": [
+        1e+20,
+        1e+20,
+        1e+20
+      ],
+      "zeff": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ion": [
+        {
+          "name": "D",
+          "z_ion": 1.0,
+          "element": [
+            {
+              "a": 2.0,
+              "z_n": 1
+            }
+          ],
+          "density_thermal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density_fast": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_parallel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_perpendicular": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "T",
+          "z_ion": 1.0,
+          "element": [
+            {
+              "a": 3.0,
+              "z_n": 1
+            }
+          ],
+          "density_thermal": [
+            1e+20,
+            1e+20,
+            1e+20
+          ],
+          "density_fast": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_parallel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_perpendicular": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "He4",
+          "z_ion": 2.0,
+          "element": [
+            {
+              "a": 4.0,
+              "z_n": 2
+            }
+          ],
+          "density_thermal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density_fast": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_parallel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_perpendicular": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "He3",
+          "z_ion": 2.0,
+          "element": [
+            {
+              "a": 3.0,
+              "z_n": 2
+            }
+          ],
+          "density_thermal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density_fast": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_parallel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_perpendicular": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "H",
+          "z_ion": 1.0,
+          "element": [
+            {
+              "a": 1.0,
+              "z_n": 1
+            }
+          ],
+          "density_thermal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density_fast": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_parallel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pressure_fast_perpendicular": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "fylite:fast_inventory": {
+    "format": 1.0,
+    "network": "dt_dd",
+    "state_time": 0.0,
+    "thermal_nuclei": [
+      0.0,
+      6e+20,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fast_particles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fast_energy_j": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "fylite:fast_model": {
+    "format": 1.0,
+    "model": "dt_dd_stix_analytic",
+    "thermal_shapes": [
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      },
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      },
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      },
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      },
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      }
+    ],
+    "fast_shapes": [
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      },
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      },
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      },
+      {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_fraction": 1.0
+      }
+    ],
+    "analytic_heat": {
+      "format": 1.0,
+      "coordinate": "rho_tor_norm",
+      "electron": {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_ev": 1000.0
+      },
+      "ion": {
+        "mode": "l",
+        "core_exponent": 2.0,
+        "edge_ev": 1000.0
+      }
+    }
+  },
+  "fylite:cell_geometry": {
+    "model": "integrated_nodal_cells",
+    "coordinate": "rho_tor",
+    "volume_units": "m^3",
+    "material_coordinate": "material_fraction",
+    "last_cell": "pinned_reservoir",
+    "model_format": 1.0,
+    "state_time": 0.0,
+    "equilibrium_time": 0.0,
+    "rho_boundary": 2.0,
+    "rho": [
+      0.0,
+      0.8,
+      2.0
+    ],
+    "vprime": [
+      0.0,
+      2.0,
+      4.0
+    ],
+    "gm3": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "material_faces": [
+      0.0,
+      0.25,
+      0.75,
+      1.0
+    ],
+    "volume_faces": [
+      0.0,
+      1.0,
+      3.0,
+      6.0
+    ]
+  },
+  "fylite:material_faces": [
+    0.0,
+    0.25,
+    0.75,
+    1.0
+  ]
+}

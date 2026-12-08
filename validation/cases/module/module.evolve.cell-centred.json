@@ -1,0 +1,53 @@
+{
+  "id": "module.evolve.cell-centred",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"evolve\",\"inputs\":{json:validation/fixtures/evolve-cell-centred-inputs.json},\"settings\":{\"geometry\":\"ladder\",\"grid\":\"cell_centred\",\"closure\":\"0\",\"te_axis\":1000.0,\"ti_axis\":1000.0,\"ne_axis\":5e+19,\"edge_te\":1000.0,\"edge_ti\":1000.0,\"edge_ne\":5e+19,\"dt\":0.05,\"n_steps\":3,\"chi0\":1.0,\"chiratio\":1.0,\"r0\":6.0,\"amin\":2.0,\"q95\":3.0,\"kappa\":1.0,\"delta\":0.0,\"ip_a\":500000.0,\"bunit\":5.0,\"b0\":5.0,\"zeff\":1.0,\"pe\":0.0,\"pi\":0.0,\"ohmic\":0.0,\"brem\":0.0,\"alpha\":0.0}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Constant uniform 1000 eV initial/edge state on 8-cell finite-volume cell-centred ladder remains stationary",
+  "target": "code/evolve",
+  "physics": true,
+  "variants": {
+    "grid": "cell_centred"
+  },
+  "inputs": {
+    "validation/fixtures/evolve-cell-centred-inputs.json": "6cc4b8bd22fcd81e1c1c0490ad856307974e5d342cd7fff80f30c36c50c5a142"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/summary/local/magnetic_axis/t_e/value/0",
+      "op": "approx",
+      "limit": 1000.0,
+      "atol": 1e-09,
+      "unit": "eV"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/summary/local/magnetic_axis/t_i_average/value/0",
+      "op": "approx",
+      "limit": 1000.0,
+      "atol": 1e-09,
+      "unit": "eV"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/balance/0",
+      "op": "approx",
+      "limit": 1.0,
+      "atol": 1e-09
+    }
+  ]
+}

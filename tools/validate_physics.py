@@ -18,7 +18,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE_ROOT = ROOT / "validation" / "cases"
-SUITES = ("module", "workflow", "special")
+SUITES = ("module", "workflow", "special", "benchmark")
 VV_STATES = ("PASS", "FAIL", "OPEN_DEFECT", "BLOCKED", "STALE")
 
 
@@ -42,14 +42,38 @@ def relative_path(raw):
     return path
 
 
-def case_files():
+def resolve_input(raw, fyfacts_root=None, facts_root=None, fyfacts_internal_root=None):
+    if raw.startswith("{fyfacts_internal}/"):
+        if fyfacts_internal_root is None:
+            return None
+        rel = relative_path(raw.removeprefix("{fyfacts_internal}/"))
+        candidate = fyfacts_internal_root / rel
+        return candidate if candidate.is_file() else None
+    if raw.startswith("{fyfacts}/"):
+        if fyfacts_root is None:
+            return None
+        rel = relative_path(raw.removeprefix("{fyfacts}/"))
+        candidate = fyfacts_root / rel
+        return candidate if candidate.is_file() else None
+    rel = relative_path(raw)
+    for base in (fyfacts_internal_root, fyfacts_root, facts_root, ROOT):
+        if base is not None:
+            candidate = base / rel
+            if candidate.is_file():
+                return candidate
+    return None
+
+
+def case_files(cases_dir=None):
     cases = {}
-    for path in sorted(CASE_ROOT.glob("*/*.json")):
+    root_dir = cases_dir.resolve() if cases_dir is not None else CASE_ROOT
+    paths = sorted(root_dir.rglob("*.json")) if cases_dir is not None else sorted(root_dir.glob("*/*.json"))
+    for path in paths:
         case = read_json(path)
         case_id = case["id"]
         if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", case_id) or case_id in cases:
             raise ValueError(f"{path}: invalid or duplicate case ID {case_id!r}")
-        if case["suite"] not in SUITES or case["suite"] != path.parent.name:
+        if case["suite"] not in SUITES or (cases_dir is None and case["suite"] != path.parent.name):
             raise ValueError(f"{path}: incorrect suite")
         if not case["reference"] or not isinstance(case["reference"], str):
             raise ValueError(f"{path}: a reference is required")
@@ -256,7 +280,10 @@ def coverage(fy, directory, cases):
     }
 
 
-def run_case(path, case, fy, root, identity_error):
+def run_case(
+    path, case, fy, root, identity_error,
+    fyfacts_root=None, facts_root=None, fyfacts_internal_root=None,
+):
     directory = root / case["id"]
     directory.mkdir()
     result = {
@@ -267,8 +294,17 @@ def run_case(path, case, fy, root, identity_error):
     if identity_error:
         return result | {"reason": identity_error}
     for name, expected in case.get("inputs", {}).items():
-        source = ROOT / relative_path(name)
-        if not source.is_file():
+        source = resolve_input(
+            name,
+            fyfacts_root=fyfacts_root,
+            facts_root=facts_root,
+            fyfacts_internal_root=fyfacts_internal_root,
+        )
+        if source is None:
+            if name.startswith("{fyfacts_internal}/") and fyfacts_internal_root is None:
+                return result | {"reason": "case requires --fyfacts-internal (or FYFACTS_INTERNAL_ROOT)"}
+            if name.startswith("{fyfacts}/") and fyfacts_root is None:
+                return result | {"reason": "case requires --fyfacts (or FYFACTS_DIR)"}
             return result | {"reason": f"missing input {name}"}
         actual = digest(source)
         result["inputs"][name] = actual
@@ -281,9 +317,32 @@ def run_case(path, case, fy, root, identity_error):
             name = match[1]
             if name not in case.get("inputs", {}):
                 raise ValueError(f"JSON argument input has no pinned digest: {name}")
-            return json.dumps(read_json(ROOT / name), separators=(",", ":"), allow_nan=False)
+            source = resolve_input(
+                name,
+                fyfacts_root=fyfacts_root,
+                facts_root=facts_root,
+                fyfacts_internal_root=fyfacts_internal_root,
+            )
+            if source is None:
+                raise ValueError(f"missing input {name}")
+            return json.dumps(read_json(source), separators=(",", ":"), allow_nan=False)
 
-        return re.sub(r"\{json:([^{}]+)\}", expand_json, arg.replace("{repo}", str(ROOT)))
+        expanded = arg.replace("{repo}", str(ROOT))
+        if "{fyfacts}" in expanded:
+            if fyfacts_root is None:
+                raise ValueError("case requires --fyfacts (or FYFACTS_DIR)")
+            expanded = expanded.replace("{fyfacts}", str(fyfacts_root))
+        if "{fyfacts_internal}" in expanded:
+            if fyfacts_internal_root is None:
+                raise ValueError("case requires --fyfacts-internal (or FYFACTS_INTERNAL_ROOT)")
+            expanded = expanded.replace("{fyfacts_internal}", str(fyfacts_internal_root))
+            if arg.startswith("{fyfacts_internal}/") and not Path(expanded).exists():
+                raise ValueError(f"missing internal file: {expanded}")
+        if "{facts_root}" in expanded:
+            if facts_root is None:
+                raise ValueError("case requires --facts-root")
+            expanded = expanded.replace("{facts_root}", str(facts_root))
+        return re.sub(r"\{json:([^{}]+)\}", expand_json, expanded)
 
     try:
         args = [expand_argument(arg) for arg in case["argv"]]
@@ -452,6 +511,11 @@ def main():
     running.add_argument("--tier", choices=("pr", "merge", "release"), default="merge")
     running.add_argument("--receipt-out", type=Path)
     running.add_argument("--strict-release", action="store_true")
+    for subparser in (listing, running):
+        subparser.add_argument("--cases-dir", type=Path, default=None)
+        subparser.add_argument("--fyfacts", type=Path, default=None)
+        subparser.add_argument("--fyfacts-internal", type=Path, default=None)
+        subparser.add_argument("--facts-root", type=Path, default=None)
     selection = running.add_mutually_exclusive_group()
     selection.add_argument("--suite", choices=SUITES)
     selection.add_argument("--case", action="append")
@@ -459,15 +523,30 @@ def main():
     selection.add_argument("--coverage-only", action="store_true")
     args = parser.parse_args()
 
+    fyfacts_env = os.environ.get("FYFACTS_DIR", "").strip()
+    fyfacts_root = args.fyfacts.resolve() if args.fyfacts else (Path(fyfacts_env).resolve() if fyfacts_env else None)
+    fyfacts_internal_env = os.environ.get("FYFACTS_INTERNAL_ROOT", "").strip()
+    fyfacts_internal_root = (
+        args.fyfacts_internal.resolve()
+        if args.fyfacts_internal
+        else (Path(fyfacts_internal_env).resolve() if fyfacts_internal_env else None)
+    )
+    facts_root = args.facts_root.resolve() if args.facts_root else None
+
     try:
-        cases = case_files()
+        cases = case_files(args.cases_dir)
         selected_cases = set(getattr(args, "case", None) or [])
         selected = sorted(
             (
                 (path, case) for path, case in cases.values()
                 if (not args.suite or case["suite"] == args.suite)
                 and (not selected_cases or case["id"] in selected_cases)
-                and (args.suite == "special" or selected_cases or case["suite"] != "special")
+                and (
+                    args.cases_dir is not None
+                    or args.suite in ("special", "benchmark")
+                    or selected_cases
+                    or case["suite"] not in ("special", "benchmark")
+                )
             ),
             key=lambda item: (SUITES.index(item[1]["suite"]), item[1]["id"]),
         )
@@ -521,7 +600,12 @@ def main():
             print(f"         {suite}: {len(targets)}/{coverage_result['expected'][suite]} registered")
     if not args.coverage_only:
         for path, case in selected:
-            result = run_case(path, case, fy, directory, error)
+            result = run_case(
+                path, case, fy, directory, error,
+                fyfacts_root=fyfacts_root,
+                facts_root=facts_root,
+                fyfacts_internal_root=fyfacts_internal_root,
+            )
             write_json(directory / case["id"] / "result.json", result)
             summary["cases"].append(result)
             print(f"{result['status']:8} {case['id']}", flush=True)

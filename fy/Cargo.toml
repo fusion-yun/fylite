@@ -55,7 +55,7 @@ name = "diag_cli"
 required-features = ["cli"]
 
 [dependencies]
-fy-dida = { git = "ssh://git@github.com/simpla-fusion/fyDIDA.git", rev = "4e6993ece6cff28164c1fcc9141b0bddc93c36ac", default-features = false, optional = true }
+fy-dida = { git = "ssh://git@github.com/simpla-fusion/fyDIDA.git", rev = "21a3cf09ff123bfcb5aa8b82ae9323905ea58ba5", default-features = false, optional = true }
 sp-doc = { git = "ssh://git@github.com/simpla-fusion/spdata.git", rev = "21295d86044c60b9369f7368ec6964103c0e8129", version = "=0.4.1", features = ["serde-json", "coupling"] }
 sp-data = { git = "ssh://git@github.com/simpla-fusion/spdata.git", rev = "21295d86044c60b9369f7368ec6964103c0e8129", version = "=0.4.1", default-features = false }
 ring = "=0.17.14"
@@ -65,4 +65,4 @@ serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 toml_edit = { version = "0.25", default-features = false, features = ["parse"] }
 # Optional built-in physics kernel (`builtin-kernel` / `kernel`).
-fy-kernel = { git = "ssh://git@github.com/simpla-fusion/fyKernel.git", rev = "402d8818b1ed62fdd9e0b665a956ce95e436d5e7", default-features = false, features = ["core", "documents", "equilibrium", "parallel", "tglf", "dke"], optional = true }
+fy-kernel = { git = "ssh://git@github.com/simpla-fusion/fyKernel.git", rev = "13d1280d2b193857da076139788fa236ffdb0bab", default-features = false, features = ["core", "documents", "equilibrium", "parallel", "tglf", "dke"], optional = true }

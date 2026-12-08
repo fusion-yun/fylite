@@ -1,0 +1,44 @@
+{
+  "@type": "fyo:equilibrium",
+  "time": [
+    0.0
+  ],
+  "fylite:cell_geometry": {
+    "model": "integrated_nodal_cells",
+    "coordinate": "rho_tor",
+    "volume_units": "m^3",
+    "material_coordinate": "material_fraction",
+    "last_cell": "pinned_reservoir",
+    "model_format": 1.0,
+    "state_time": 0.0,
+    "equilibrium_time": 0.0,
+    "rho_boundary": 2.0,
+    "rho": [
+      0.0,
+      0.8,
+      2.0
+    ],
+    "vprime": [
+      0.0,
+      2.0,
+      4.0
+    ],
+    "gm3": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "material_faces": [
+      0.0,
+      0.25,
+      0.75,
+      1.0
+    ],
+    "volume_faces": [
+      0.0,
+      1.0,
+      3.0,
+      6.0
+    ]
+  }
+}

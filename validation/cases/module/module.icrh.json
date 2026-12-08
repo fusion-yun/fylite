@@ -4,7 +4,7 @@
   "argv": [
     "run",
     "-c",
-    "{\"operator\":\"icrh\",\"inputs\":{},\"settings\":{\"minority\":\"H\",\"gas\":\"D\",\"frequency\":50000000.0,\"c_min\":0.05,\"r0\":1.8,\"a\":0.5,\"kappa\":1.6,\"b0\":3.3,\"q0\":1.1,\"q_min\":1.1,\"q_a\":3.5,\"volume\":14.0,\"area_pol\":1.2,\"te\":3500,\"ti\":3200,\"ne\":5e+19,\"n_background\":4.5e+19,\"zeff\":1.6,\"p_launched\":2000000.0}}"
+    "{\"operator\":\"icrh\",\"inputs\":{},\"settings\":{\"minority\":\"H\",\"gas\":\"D\",\"frequency\":50000000.0,\"c_min\":0.05,\"partition_mode\":\"minority\",\"r0\":1.8,\"a\":0.5,\"kappa\":1.6,\"b0\":3.3,\"q0\":1.1,\"q_min\":1.1,\"q_a\":3.5,\"volume\":14.0,\"area_pol\":1.2,\"te\":3500,\"ti\":3200,\"ne\":5e+19,\"n_background\":4.5e+19,\"zeff\":1.6,\"p_launched\":2000000.0}}"
   ],
   "expect_exit": 0,
   "reference": "ICRH electron/ion absorption must sum to total absorbed power",
@@ -13,6 +13,9 @@
   "required_artifacts": [
     "record/workflow_record.jsonld"
   ],
+  "variants": {
+    "partition_mode": "minority"
+  },
   "checks": [
     {
       "artifact": "record/workflow_record.jsonld",

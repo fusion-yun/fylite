@@ -1,0 +1,65 @@
+{
+  "id": "module.fast-nuclear-observe",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"fast_nuclear_observe\",\"inputs\":{\"core_profiles\":{json:validation/fixtures/fast-nuclear-observe-cp.json},\"equilibrium\":{json:validation/fixtures/fast-nuclear-observe-eq.json},\"fast_controls\":{json:validation/fixtures/fast-nuclear-observe-controls.json}},\"settings\":{\"t_start\":0.0,\"t_stop\":0.0}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Same-clock instantaneous observation on pure-decay fixture (t_start = t_stop = 0): exact -W/tau rates with zero fusion reaction",
+  "target": "code/fast_nuclear_observe",
+  "physics": true,
+  "inputs": {
+    "validation/fixtures/fast-nuclear-observe-cp.json": "9c9d5da64cf8d9d944d95b2e390a048a289df096789c4588b82d57ecf55f9866",
+    "validation/fixtures/fast-nuclear-observe-eq.json": "6dab6f741f9ad2d80e73b2d8106086338afbe9731e406e8337175adc214d031e",
+    "validation/fixtures/fast-nuclear-observe-controls.json": "7b9e34cc3360dde804ba349a2b46549f70247fe168dbed210cd63936f1725c54"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/record/phase",
+      "op": "eq",
+      "limit": "observation"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/record/state_time",
+      "op": "eq",
+      "limit": 0.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/record/thermal_energy_rate_w/0",
+      "op": "approx",
+      "limit": -665723.617546608,
+      "atol": 1e-03,
+      "rtol": 1e-09,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/record/thermal_energy_rate_w/1",
+      "op": "approx",
+      "limit": -332861.808773304,
+      "atol": 1e-03,
+      "rtol": 1e-09,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/record/neutron_rate_per_s",
+      "op": "eq",
+      "limit": 0.0
+    }
+  ]
+}

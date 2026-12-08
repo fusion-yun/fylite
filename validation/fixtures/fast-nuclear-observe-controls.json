@@ -1,0 +1,40 @@
+{
+  "@type": "spo:InformationContentEntity",
+  "model_format": 1.0,
+  "model": "prescribed_sources",
+  "fuel_per_s": [
+    0.0,
+    0.0
+  ],
+  "thermal_loss_rate_per_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "heat_tau_s": [
+    1.0,
+    2.0
+  ],
+  "prompt_loss": [
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "electron_power_w_m3": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ion_power_w_m3": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "exchange_multiplier": 0.0,
+  "equation_tolerance": 1e-11,
+  "interface_tolerance": 1e-10,
+  "max_sweeps": 100.0
+}

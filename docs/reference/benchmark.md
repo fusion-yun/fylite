@@ -13,8 +13,7 @@ FyLite 把基准溯源与物理校验分为清晰的三层：**基准元信息�
 | 文件 | 记录内容（当前检出快照） | 用途 |
 | :--- | :--- | :--- |
 | [`fy/meta/benchmark/kernel.json`](../../fy/meta/benchmark/kernel.json) | 内核基准锚点提交（`f138931cf...`，日期 `2026-12-08`） | 锁定标定对照所对应的物理核修订版本 |
-| [`fy/meta/benchmark/kernel-vv-receipt.json`](../../fy/meta/benchmark/kernel-vv-receipt.json) | 上游 `fyKernel` `vv_ledger` 回执（`f138931cf...`，`PASS: 57, FAIL: 0, OPEN_DEFECT: 3, BLOCKED: 13`） | 编译期嵌入上游 `fyKernel` 各项集成与基准门状态 |
-| [`fy/meta/benchmark/revalidation.json`](../../fy/meta/benchmark/revalidation.json) | 复核快照同步至 `f138931cf...`（日期 `2026-12-08`），历史统计摘要 `{"pass": 22, "unevaluated": 44}` | 记录代表性验证项的实测通过数与未评估数 |
+| [`fy/meta/benchmark/kernel-vv-receipt.json`](../../fy/meta/benchmark/kernel-vv-receipt.json) | 上游 `fyKernel` `vv_ledger` 单源回执（`402d8818b...`，`PASS: 60, FAIL: 0, OPEN_DEFECT: 0, BLOCKED: 14, STALE: 0`；已淘汰旧 `revalidation.json` 快照） | 编译期嵌入上游 `fyKernel` 各项集成与基准门五态结果，并与 [`tools/aggregate_vv_receipts.py`](../../tools/aggregate_vv_receipts.py) 汇总跨仓 `vv-summary.{json,md}` |
 
 :::{important}
 **“未评估”不折算为“通过”**：任何因缺乏外部装置语料、第三方闭源参考库或对应实测数据而未执行的对照项，统一记为 `unevaluated` 并单列统计，绝不伪装成已通过。

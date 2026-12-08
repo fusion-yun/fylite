@@ -477,7 +477,7 @@ dependencies = [
 [[package]]
 name = "fy-dida"
 version = "0.1.0"
-source = "git+ssh://git@github.com/simpla-fusion/fyDIDA.git?rev=4e6993ece6cff28164c1fcc9141b0bddc93c36ac#4e6993ece6cff28164c1fcc9141b0bddc93c36ac"
+source = "git+ssh://git@github.com/simpla-fusion/fyDIDA.git?rev=21a3cf09ff123bfcb5aa8b82ae9323905ea58ba5#21a3cf09ff123bfcb5aa8b82ae9323905ea58ba5"
 dependencies = [
  "base64 0.22.1",
  "fy-kernel",
@@ -488,7 +488,7 @@ dependencies = [
 [[package]]
 name = "fy-kernel"
 version = "0.0.1"
-source = "git+ssh://git@github.com/simpla-fusion/fyKernel.git?rev=402d8818b1ed62fdd9e0b665a956ce95e436d5e7#402d8818b1ed62fdd9e0b665a956ce95e436d5e7"
+source = "git+ssh://git@github.com/simpla-fusion/fyKernel.git?rev=13d1280d2b193857da076139788fa236ffdb0bab#13d1280d2b193857da076139788fa236ffdb0bab"
 dependencies = [
  "rayon",
  "serde",

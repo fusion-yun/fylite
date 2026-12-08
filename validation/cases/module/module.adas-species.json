@@ -1,0 +1,60 @@
+{
+  "id": "module.adas-species",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"adas_species\",\"inputs\":{},\"settings\":{\"species\":\"Ar\",\"te_ev\":1000.0}}"
+  ],
+  "expect_exit": 0,
+  "reference": "ADAS21 argon coronal radiative cooling rate Lz(Te=1 keV) and cooling curve from OpenADAS / Puetterich 2019",
+  "target": "code/adas_species",
+  "physics": true,
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_species/numeric_value",
+      "op": "eq",
+      "limit": 22.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/te_ev/numeric_value",
+      "op": "eq",
+      "limit": 1000.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/lz_w_m3/numeric_value",
+      "op": "approx",
+      "limit": 3.712165795992542e-33,
+      "atol": 1e-38,
+      "rtol": 1e-06,
+      "unit": "W.m^3"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/lz_curve",
+      "op": "length",
+      "limit": 5
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/lz_curve/2",
+      "op": "approx",
+      "limit": 3.712165795992542e-33,
+      "atol": 1e-38,
+      "rtol": 1e-06,
+      "unit": "W.m^3"
+    }
+  ]
+}

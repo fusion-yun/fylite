@@ -1,0 +1,53 @@
+{
+  "id": "module.icrh.self-consistent",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"icrh\",\"inputs\":{},\"settings\":{\"minority\":\"H\",\"gas\":\"D\",\"frequency\":50000000.0,\"c_min\":0.05,\"partition_mode\":\"self_consistent\",\"r0\":1.8,\"a\":0.5,\"kappa\":1.6,\"b0\":3.3,\"q0\":1.1,\"q_min\":1.1,\"q_a\":3.5,\"volume\":14.0,\"area_pol\":1.2,\"te\":3500,\"ti\":3200,\"ne\":5e+19,\"n_background\":4.5e+19,\"zeff\":1.6,\"p_launched\":2000000.0}}"
+  ],
+  "expect_exit": 0,
+  "reference": "ICRH self-consistent multi-channel Budden mode-conversion power balance",
+  "target": "code/icrh",
+  "physics": true,
+  "variants": {
+    "partition_mode": "self_consistent"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_el/numeric_value",
+      "op": "sum_approx",
+      "limit": null,
+      "terms": [
+        "/steps/step_1/outputs/p_ion/numeric_value"
+      ],
+      "atol": 1e-06,
+      "unit": "W",
+      "other_artifact": "record/workflow_record.jsonld",
+      "other_pointer": "/steps/step_1/outputs/p_absorbed/numeric_value"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_absorbed/numeric_value",
+      "op": "le",
+      "limit": 2000000.000001,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/budden_transmission/numeric_value",
+      "op": "ge",
+      "limit": 0.0
+    }
+  ]
+}

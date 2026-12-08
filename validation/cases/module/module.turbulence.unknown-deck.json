@@ -1,0 +1,29 @@
+{
+  "id": "module.turbulence.unknown-deck",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"turbulence\",\"inputs\":{\"transport/fylite:rho\":[0.0,0.3,0.6,1.0],\"transport/fylite:y\":[3.0,2.0,1.0,0.3]},\"settings\":{\"deck\":\"bogus\",\"rmaj\":3.0,\"amin\":0.5,\"b0\":2.0,\"q95\":3.5}}"
+  ],
+  "expect_exit": 1,
+  "reference": "Input bounds for code/turbulence deck selection",
+  "target": "code/turbulence",
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "rejected"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/record/comment/0",
+      "op": "contains",
+      "limit": "deck"
+    }
+  ]
+}

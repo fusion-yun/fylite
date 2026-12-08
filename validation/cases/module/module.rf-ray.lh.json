@@ -1,0 +1,52 @@
+{
+  "id": "module.rf-ray.lh",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"rf_ray\",\"inputs\":{\"equilibrium\":\"seed:solovev-eq\",\"core_profiles\":\"seed:core-profiles\",\"lh_antennas\":{\"@type\":\"fyo:lh_antennas\",\"antenna\":[{\"name\":\"LH1\",\"frequency\":2450000000.0,\"power_launched\":{\"data\":[1000000.0]},\"row\":[{\"position\":{\"r\":[2.05],\"z\":[0.0],\"phi\":[0.0]},\"n_phi\":[3.5],\"power_density_spectrum_1d\":[1.0]}]}]}},\"settings\":{\"mode\":\"lh\",\"lh_density\":\"n_i_thermal_total\",\"deposit\":true,\"current_drive\":true}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Lower-hybrid slow-wave ray trace on Solov'ev seed: launched = absorbed + escaped power balance",
+  "target": "code/rf_ray",
+  "physics": true,
+  "variants": {
+    "mode": "lh"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_launched/numeric_value",
+      "op": "approx",
+      "limit": 1000000.0,
+      "atol": 1e-06,
+      "unit": "W"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/p_absorbed/numeric_value",
+      "op": "sum_approx",
+      "limit": 1000000.0,
+      "atol": 1e-03,
+      "unit": "W",
+      "terms": [
+        "/steps/step_1/outputs/p_left/numeric_value"
+      ]
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_traced/numeric_value",
+      "op": "eq",
+      "limit": 1.0
+    }
+  ]
+}

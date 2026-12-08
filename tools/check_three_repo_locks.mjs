@@ -243,6 +243,10 @@ function checkDocsSingleSource(errors) {
 }
 
 function checkKernelReceipt(errors) {
+  const retiredRevalidationPath = path.join(FYLITE_ROOT, "fy/meta/benchmark/revalidation.json");
+  if (fs.existsSync(retiredRevalidationPath)) {
+    errors.push(`retired duplicate benchmark snapshot must not exist: ${retiredRevalidationPath}`);
+  }
   const receiptPath = path.join(FYLITE_ROOT, "fy/meta/benchmark/kernel-vv-receipt.json");
   if (!fs.existsSync(receiptPath)) {
     errors.push(`missing single-source kernel receipt: ${receiptPath}`);

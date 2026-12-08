@@ -1,0 +1,48 @@
+{
+  "id": "module.forward.mapped",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"forward\",\"inputs\":{\"device\":\"generic-d\",\"equilibrium\":{\"@type\":\"fyo:equilibrium\",\"time_slice\":[{\"time\":0.0,\"profiles_1d\":{\"psi_norm\":[0.0,0.5,1.0],\"dpressure_dpsi\":[50000.0,50000.0,50000.0],\"f_df_dpsi\":[0.05,0.05,0.05]}}]},\"discharge\":\"seed:pf-currents\"},\"settings\":{\"method\":\"mapped\",\"mapped_grid_external\":1.0,\"mapped_nr\":33,\"mapped_ntheta\":64,\"mapped_max_outer\":10,\"mapped_free_tol\":0.01,\"ip\":500000,\"r0\":1.8,\"r_min\":1.0,\"r_max\":2.5,\"z_min\":-1.2,\"z_max\":1.2,\"nw\":49,\"nh\":49}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Mapped free-boundary solver parity against prescribed 500 kA current target",
+  "target": "code/forward",
+  "physics": true,
+  "variants": {
+    "method": "mapped"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/method/numeric_value",
+      "op": "eq",
+      "limit": 2.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/ip/numeric_value",
+      "op": "approx",
+      "limit": 500000.0,
+      "atol": 0,
+      "rtol": 1e-06,
+      "unit": "A"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/converged/numeric_value",
+      "op": "eq",
+      "limit": 1.0
+    }
+  ]
+}

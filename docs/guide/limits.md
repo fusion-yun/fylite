@@ -36,6 +36,6 @@ title: 能力与边界 (Capabilities & Limits)
 
 ## 3. 基准覆盖的诚实度量
 
-`fy/meta/benchmark/revalidation.json` 记录最近一次对内核与代表性算例的静态与运行复核快照（更多说明见[基准测试与校准参考](../reference/benchmark.md)）：
-- 当前快照统计为 `pass: 22`、`unevaluated: 44`。
-- 任何因缺参考数据、缺外部装置语料或本地构建未覆盖而未测的条目均计为 `unevaluated` 并单列统计，绝不混入通过率或通过数。
+[`fy/meta/benchmark/kernel-vv-receipt.json`](../../fy/meta/benchmark/kernel-vv-receipt.json) 与统一回执聚合器 [`tools/aggregate_vv_receipts.py`](../../tools/aggregate_vv_receipts.py) 采用 `fy.vv-receipt/1` 五态模型（`PASS` / `FAIL` / `OPEN_DEFECT` / `BLOCKED` / `STALE`）记录最新单源复验结果（更多说明见[基准测试与校准参考](../reference/benchmark.md)）：
+- 当前上游 `fyKernel` 回执统计为 `PASS: 60`、`FAIL: 0`、`OPEN_DEFECT: 0`、`BLOCKED: 14`、`STALE: 0`（已替代历史 `revalidation.json` 静态快照）；其中宿主跨代码对拍与受限 L3 语料项交由 `fylite` 与 `fyDIDA` 回执单独跟踪。
+- 任何因缺参考数据、缺外部装置语料或本地构建未覆盖而未测的条目均严格计为 `BLOCKED`（或由宿主消费端按规范标注未评估），绝不混入通过率或通过数。

@@ -1,0 +1,45 @@
+{
+  "id": "module.scenario-design.optimize",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"scenario_design\",\"inputs\":{\"device\":\"generic-d\"},\"settings\":{\"mode\":\"optimize\"}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Pareto operating-point optimization sweep over generic-d operating space",
+  "target": "code/scenario_design",
+  "physics": true,
+  "variants": {
+    "mode": "optimize"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_evals/numeric_value",
+      "op": "eq",
+      "limit": 24.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/n_pareto/numeric_value",
+      "op": "ge",
+      "limit": 1.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/q_fusion_best/numeric_value",
+      "op": "ge",
+      "limit": 0.01
+    }
+  ]
+}

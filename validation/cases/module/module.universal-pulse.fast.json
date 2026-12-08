@@ -1,0 +1,59 @@
+{
+  "id": "module.universal-pulse.fast",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"universal_pulse\",\"inputs\":{\"device\":\"generic-d\"},\"settings\":{\"tier\":\"fast\"}}"
+  ],
+  "expect_exit": 0,
+  "reference": "Universal pulse fast tier (0D/L1 generic-d): conservation defects and verified trust badge",
+  "target": "code/universal_pulse",
+  "physics": true,
+  "variants": {
+    "tier": "fast"
+  },
+  "required_artifacts": [
+    "record/workflow_record.jsonld"
+  ],
+  "checks": [
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/run_state",
+      "op": "eq",
+      "limit": "succeeded"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/t_end/numeric_value",
+      "op": "approx",
+      "limit": 0.1,
+      "atol": 1e-09,
+      "unit": "s"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/accepted_windows/numeric_value",
+      "op": "eq",
+      "limit": 3.0
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/max_inventory_relative_defect/numeric_value",
+      "op": "lt",
+      "limit": 1e-10
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/fylite:trust_badge/status",
+      "op": "eq",
+      "limit": "verified"
+    },
+    {
+      "artifact": "record/workflow_record.jsonld",
+      "pointer": "/steps/step_1/outputs/entry/fylite:trust_badge/tier",
+      "op": "eq",
+      "limit": "fast"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "module.universal-pulse.unknown-tier",
+  "suite": "module",
+  "argv": [
+    "run",
+    "-c",
+    "{\"operator\":\"universal_pulse\",\"inputs\":{\"device\":\"generic-d\"},\"settings\":{\"tier\":\"bogus\"}}"
+  ],
+  "expect_exit": 2,
+  "reference": "Input bounds for code/universal_pulse tier selection",
+  "stderr_contains": "unsupported tier",
+  "required_artifacts": [],
+  "checks": [],
+  "target": "code/universal_pulse"
+}

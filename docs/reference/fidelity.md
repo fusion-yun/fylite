@@ -48,7 +48,7 @@ FyLite 在配置层（`[fidelity]` / `[physics_closure]` / `[startup]`）与结�
 - **`conservation`**：热能、粒子数与磁通等宏观守恒量残差；
 - **`domain`**：有效物理参数区间核对状态；
 - **`solver`**：数值求解器步进、残差与截断指标；
-- **`benchmark`**：绑定的 [`fy/meta/benchmark/kernel.json`](../../fy/meta/benchmark/kernel.json) 与 [`revalidation.json`](../../fy/meta/benchmark/revalidation.json) 基准锚点快照。
+- **`benchmark`**：绑定的 [`fy/meta/benchmark/kernel.json`](../../fy/meta/benchmark/kernel.json) 与 [`fy/meta/benchmark/kernel-vv-receipt.json`](../../fy/meta/benchmark/kernel-vv-receipt.json) 单源基准校验回执快照。
 
 ## 4. 构建配置与运行能力矩阵
 

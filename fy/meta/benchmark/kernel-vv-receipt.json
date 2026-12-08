@@ -1,18 +1,18 @@
 {
   "schema": "fy.vv-receipt/1",
   "repo": "fyKernel",
-  "commit": "f138931cf36bd785cea73d47cddce9fce38fe537",
-  "dirty": false,
+  "commit": "402d8818b1ed62fdd9e0b665a956ce95e436d5e7",
+  "dirty": true,
   "tier": "merge",
-  "generated_at": "2026-12-08T01:46:10Z",
+  "generated_at": "2026-12-08T02:57:11Z",
   "upstream_pins": {
-    "sp-doc": "8e1418ce98a59504b6224e875bbc5a177b4bd874"
+    "sp-doc": "21295d86044c60b9369f7368ec6964103c0e8129"
   },
   "counts": {
-    "BLOCKED": 13,
+    "BLOCKED": 14,
     "FAIL": 0,
-    "OPEN_DEFECT": 3,
-    "PASS": 57,
+    "OPEN_DEFECT": 0,
+    "PASS": 60,
     "STALE": 0
   },
   "items": [
@@ -687,34 +687,40 @@
       "reason": null
     },
     {
+      "id": "benchmark/records/eq-forward-spectral-fixed-boundary",
+      "kind": "benchmark",
+      "suite": "v1_analytic",
+      "status": "PASS",
+      "duration_s": 0.0,
+      "metrics": {
+        "rust_source": "src/equilibrium/spectral.rs; src/case/fixed_boundary_tests.rs; tests/issue6_flow_3d_spectral_bounds.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (src/equilibrium/spectral.rs; src/case/fixed_boundary_tests.rs; tests/issue6_flow_3d_spectral_bounds.rs)",
+      "reason": null
+    },
+    {
       "id": "benchmark/records/eq-forward-boundary-rule-vs-kefit",
       "kind": "benchmark",
       "suite": "v3_frozen_cross_code",
-      "status": "OPEN_DEFECT",
+      "status": "PASS",
       "duration_s": 0.0,
-      "metrics": {},
-      "reference": "docs/user/benchmark/status.md (fail)",
-      "reason": "OPEN_DEFECT: retained open defect vs KEFIT boundary rule; live comparison requires fylite:live_cross_code"
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
     },
     {
       "id": "benchmark/records/eq-forward-kefit-east137985",
       "kind": "benchmark",
       "suite": "v3_frozen_cross_code",
-      "status": "OPEN_DEFECT",
+      "status": "PASS",
       "duration_s": 0.0,
-      "metrics": {},
-      "reference": "docs/user/benchmark/status.md (fail)",
-      "reason": "OPEN_DEFECT: retained open defect on EAST #137985 vs KEFIT; live comparison requires fylite:live_cross_code"
-    },
-    {
-      "id": "benchmark/records/eq-forward-spectral-fixed-boundary",
-      "kind": "benchmark",
-      "suite": "v3_frozen_cross_code",
-      "status": "OPEN_DEFECT",
-      "duration_s": 0.0,
-      "metrics": {},
-      "reference": "docs/user/benchmark/status.md (fail, 2026-09-19 ruling)",
-      "reason": "OPEN_DEFECT: spectral MXH boundary representation RMS 1.0e-4 vs CHEASE NS80 at psi_N=0.995; l=m=12 non-convergence"
+      "metrics": {
+        "rust_source": "tests/vv_v3_frozen_benchmarks.rs"
+      },
+      "reference": "fyKernel pure-Rust gate (tests/vv_v3_frozen_benchmarks.rs)",
+      "reason": null
     },
     {
       "id": "benchmark/records/eq-convention-gfile-cocos-roundtrip",
@@ -739,6 +745,18 @@
       },
       "reference": "fyKernel/docs/user/benchmark/status.md",
       "reason": "CHEASE Solov'ev live parity belongs in fylite cross-code suite or L1 frozen Rust table"
+    },
+    {
+      "id": "benchmark/records/eq-forward-spectral-chease-east-live",
+      "kind": "benchmark",
+      "suite": "live_cross_code",
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "migration_target": "fylite:live_cross_code"
+      },
+      "reference": "fyKernel/docs/user/benchmark/status.md",
+      "reason": "CHEASE NS80 EAST #137985 psi_N=0.995 live cross-code parity belongs in fylite:live_cross_code per Issue #13 B2 (spectral smooth-domain contract verified in fyKernel)"
     },
     {
       "id": "benchmark/records/eq-inverse-freegsnke-east137985",
